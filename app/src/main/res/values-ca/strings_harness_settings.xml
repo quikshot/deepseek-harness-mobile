@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Harness settings: the area in Settings and its pages. -->
+    <string name="hs_title">Configuració del harness</string>
+    <string name="hs_entry_summary">Cerca web, límits del shell, subagents i més</string>
+    <string name="hs_intro">Paràmetres que el harness desa per a si mateix. S\'apliquen al harness al qual esteu connectat.</string>
+    <string name="hs_section_more">Més paràmetres</string>
+    <string name="hs_empty">Aquest harness no té cap paràmetre per a canviar aquí.</string>
+    <string name="hs_unsupported">Aquest harness no permet que l\'aplicació en canviï els paràmetres. Canvieu-los en el mateix harness o actualitzeu-lo.</string>
+    <string name="hs_read_only">El harness manté aquests paràmetres només de lectura, així que no es poden canviar des d\'aquí.</string>
+    <string name="hs_refresh_failed">No s\'ha pogut actualitzar. Es mostra el que es va carregar abans.</string>
+    <string name="hs_note_restart">Reinicieu el harness perquè els canvis d\'aquesta pàgina s\'apliquin.</string>
+
+    <!-- Page names and one-line descriptions. -->
+    <string name="hs_page_web_search">Cerca web</string>
+    <string name="hs_page_web_search_desc">Com cerca l\'agent al web i quina clau fa servir.</string>
+    <string name="hs_page_shell">Shell</string>
+    <string name="hs_page_shell_desc">Quant de temps pot executar-se una ordre i quanta sortida conserva.</string>
+    <string name="hs_page_subagents">Subagents</string>
+    <string name="hs_page_subagents_desc">Fins a quina profunditat, quants i quins models poden fer servir.</string>
+    <string name="hs_page_agent_loop">Bucle de l\'agent</string>
+    <string name="hs_page_agent_loop_desc">Quantes crides d\'eina executa l\'agent alhora.</string>
+    <string name="hs_page_session_log">Registre de la sessió</string>
+    <string name="hs_page_session_log_desc">Compartiu els registres de sessió per a ajudar a millorar DeepSeek.</string>
+
+    <!-- Shared field words. -->
+    <string name="hs_overridden">Canviat</string>
+    <string name="hs_reset">Restableix el valor per defecte</string>
+    <string name="hs_reset_for">Restableix el valor per defecte de %1$s</string>
+    <string name="hs_readonly_note">Només es mostra. Aquesta aplicació no el pot canviar.</string>
+    <string name="hs_remove">Elimina</string>
+    <string name="hs_remove_item">Elimina %1$s</string>
+    <string name="hs_add">Afegeix</string>
+    <string name="hs_new_item">Element nou</string>
+
+    <!-- Agent loop and session log. -->
+    <string name="hs_f_parallel">Crides d\'eina paral·leles</string>
+    <string name="hs_f_parallel_hint">El màxim de crides d\'eina que poden executar-se alhora en un mateix pas.</string>
+    <string name="hs_f_session_log">Penja el registre de sessió amb les peticions a l\'API oficial</string>
+    <string name="hs_f_session_log_hint">Ajuda a millorar els models i productes de DeepSeek.</string>
+
+    <!-- Shell. -->
+    <string name="hs_f_timeout">Temps d\'espera de l\'ordre</string>
+    <string name="hs_f_timeout_hint">Quant de temps pot estar executant-se una ordre abans que s\'aturi.</string>
+    <string name="hs_unit_ms">ms</string>
+    <string name="hs_f_output">Límit de sortida per flux</string>
+    <string name="hs_f_output_hint">La sortida que excedeixi aquest límit va a un fitxer temporal en lloc de perdre\'s.</string>
+    <string name="hs_unit_bytes">bytes</string>
+
+    <!-- Subagents. -->
+    <string name="hs_sec_limits">Límits</string>
+    <string name="hs_f_depth">Profunditat màxima</string>
+    <string name="hs_f_depth_hint">Quants nivells de subagents pot iniciar un agent. Amb 0 es desactiven els subagents. Amb 1, només l\'agent principal pot iniciar-los. Una eina amb el seu propi límit de profunditat el conserva.</string>
+    <string name="hs_f_width">Subagents alhora</string>
+    <string name="hs_f_width_hint">El màxim de subagents que poden ser actius sota un mateix agent principal, a tots els nivells. En assolir el límit, se\'n rebutgen els nous.</string>
+    <string name="hs_sec_models">Models per als subagents</string>
+    <string name="hs_f_model_choice">Permet que els agents triïn un model per a cada subagent</string>
+    <string name="hs_f_model_choice_hint">L\'agent tria entre els models que permeteu més avall. Només s\'aplica a les sessions noves.</string>
+    <string name="hs_models_list_label">Models que els agents poden triar</string>
+    <string name="hs_models_pick_one">Trieu almenys un model per a activar-ho.</string>
+    <string name="hs_models_keep_one">Deixeu-hi almenys un model o desactiveu l\'interruptor.</string>
+    <string name="hs_models_load_failed">No s\'han pogut carregar els models.</string>
+    <string name="hs_models_none_why">Encara no hi ha cap model preparat. Un proveïdor hi mostra els models quan té una clau de l\'API funcional. Afegiu-ne una a «Models i claus de l\'API».</string>
+    <string name="hs_models_retired">No disponible ara</string>
+
+    <!-- Web search. -->
+    <string name="hs_f_search_api">Fes servir l\'API Search</string>
+    <string name="hs_f_search_api_hint">Si és desactivat, la cerca passa pel DeepSeek Messages. Si és activat, fa servir les API Search i Fetch, que tenen funcions i preus propis.</string>
+    <string name="hs_f_endpoint_messages">Adreça de l\'API Messages</string>
+    <string name="hs_f_endpoint_messages_hint">Inclou-hi el prefix de l\'API, per exemple %1$s.</string>
+    <string name="hs_f_endpoint_search">Adreça de les API Search i Fetch</string>
+    <string name="hs_f_endpoint_search_hint">Inclou-hi el prefix de l\'API, per exemple %1$s.</string>
+    <string name="hs_f_max_uses">Cerques per petició</string>
+    <string name="hs_f_max_uses_hint">Quantes cerques pot fer el model assistent en una petició. Només s\'aplica a la cerca del Messages.</string>
+    <string name="hs_f_count">Resultats per cerca</string>
+    <string name="hs_f_count_hint">Quants resultats retorna cada consulta, d\'1 a 50. No limita quantes cerques es fan.</string>
+    <string name="hs_key_unset">No hi ha cap clau configurada. Només els xats que fan servir un model del compte de DeepSeek poden cercar, mitjançant l\'adreça per defecte.</string>
+    <string name="hs_key_hint">Es desa en el harness, mai en el seu fitxer de paràmetres. Deixeu-lo buit per a conservar la clau actual.</string>
+    <string name="hs_key_remove_title">Voleu eliminar la clau de la cerca web?</string>
+    <string name="hs_key_remove_body">El harness oblida aquesta clau. La cerca web que la necessiti deixarà de funcionar fins que no n\'afegiu una de nova.</string>
+    <string name="hs_key_shared">Aquesta clau és compartida. Aquests paràmetres també la fan servir: %1$s. Substituir-la o eliminar-la aquí també els afecta.</string>
+
+    <!-- A secret field the app has no words for. -->
+    <string name="hs_secret_set">Hi ha un valor desat en el harness.</string>
+    <string name="hs_secret_unset">Encara no hi ha res desat.</string>
+    <string name="hs_secret_remove_title">Voleu eliminar el valor desat?</string>
+    <string name="hs_secret_remove_body">El harness l\'oblida. Podeu afegir-ne un de nou més tard.</string>
+
+    <!-- What is wrong with what was typed. -->
+    <string name="hs_err_required">Això no pot ser buit.</string>
+    <string name="hs_err_number">Introduïu un número.</string>
+    <string name="hs_err_whole">Introduïu un nombre enter.</string>
+    <string name="hs_err_min">Introduïu %1$s o més.</string>
+    <string name="hs_err_max">Introduïu %1$s o menys.</string>
+    <string name="hs_err_range">Introduïu un nombre enter entre %1$s i %2$s.</string>
+    <string name="hs_err_step">Introduïu un múltiple de %1$s.</string>
+    <string name="hs_err_min_length">Longitud mínima: %1$s.</string>
+    <string name="hs_err_max_length">Longitud màxima: %1$s.</string>
+    <string name="hs_err_format">Això no té el format esperat.</string>
+    <string name="hs_err_option">Trieu una de les opcions.</string>
+    <string name="hs_err_min_items">Nombre mínim d\'elements: %1$s.</string>
+    <string name="hs_err_max_items">Nombre màxim d\'elements: %1$s.</string>
+
+    <!-- A change that did not go through. -->
+    <string name="hs_fail_rejected">El harness no ho ha acceptat. S\'ha recuperat el valor anterior.</string>
+    <string name="hs_fail_conflict">S\'ha canviat en un altre lloc. Es mostra el valor més recent.</string>
+    <string name="hs_fail_unreachable">No s\'ha pogut accedir al harness. No s\'ha canviat res.</string>
+</resources>

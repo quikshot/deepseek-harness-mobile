@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The microphone in the message box. -->
+    <string name="voice_start">Comença el dictat</string>
+    <string name="voice_stop">Atura el dictat</string>
+    <string name="voice_in_progress">Dictat en curs</string>
+    <string name="voice_listening">S\'està escoltant…</string>
+    <string name="voice_starting">S\'està preparant…</string>
+    <string name="voice_finishing">S\'està acabant…</string>
+    <string name="voice_shortcut_toggle">Dicta (inicia o atura)</string>
+
+    <!-- Which language to listen for: the sheet from holding the microphone, and the Settings row. -->
+    <string name="voice_language_title">Idioma del dictat</string>
+    <string name="voice_language_hold_label">Trieu l\'idioma del dictat</string>
+    <string name="voice_language_follow_app">Igual que l\'aplicació</string>
+    <string name="voice_language_device">Predeterminat del telèfon</string>
+
+    <!-- Settings, Chat. -->
+    <string name="voice_setting_title">Botó de dictat</string>
+    <string name="voice_setting_hint">Afegeix un micròfon al compositor. El servei de veu del telèfon converteix la veu en text.</string>
+    <string name="voice_unavailable_hint">Aquest telèfon no té cap servei de reconeixement de la veu, per això no es mostra el micròfon.</string>
+
+    <!-- Shown once, before the first use. -->
+    <string name="voice_notice_title">Dictat</string>
+    <string name="voice_notice_body">La veu la processa el servei del telèfon, que pot ser un servei en línia del fabricant. No s\'envia al harness.</string>
+    <string name="voice_notice_continue">Continua</string>
+
+    <!-- Short messages under the message box. None of them touch the draft. -->
+    <string name="voice_err_no_match">No s\'ha reconegut cap veu. Torneu-ho a provar.</string>
+    <string name="voice_err_timeout">No s\'ha sentit res. Torneu-ho a provar.</string>
+    <string name="voice_err_network">No es pot contactar amb el servei de veu. Comproveu la connexió.</string>
+    <string name="voice_err_busy">El servei de veu està ocupat. Torneu-ho a provar d\'aquí una estona.</string>
+    <string name="voice_err_audio">No s\'ha pogut fer servir el micròfon.</string>
+    <string name="voice_err_service">El servei de veu no està disponible ara mateix.</string>
+    <string name="voice_err_language">El dictat no està disponible en aquesta llengua.</string>
+    <string name="voice_err_failed">El dictat s\'ha aturat. Torneu-ho a provar.</string>
+    <string name="voice_err_interrupted">El dictat s\'ha interromput. Torneu-ho a provar.</string>
+    <string name="voice_perm_denied">El dictat necessita el micròfon.</string>
+    <string name="voice_perm_blocked">L\'accés al micròfon està desactivat en aquesta aplicació.</string>
+    <string name="voice_open_settings">Obre la configuració</string>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The workspace Browser tab. -->
+<resources>
+    <string name="browser_tab">Navegador</string>
+    <string name="browser_address">Adreça</string>
+    <string name="browser_forward">Endavant</string>
+    <string name="browser_reload">Torna a carregar</string>
+    <string name="browser_stop">Atura la càrrega</string>
+    <string name="browser_secure">Connexió segura</string>
+    <string name="browser_not_secure">No és segura</string>
+    <string name="browser_open_external">Obre en el navegador</string>
+    <string name="browser_copy_link">Copia l\'enllaç</string>
+    <string name="browser_clear_data">Esborra les dades dels llocs d\'aquesta pestanya</string>
+    <string name="browser_data_cleared">S\'han esborrat les dades dels llocs</string>
+    <string name="browser_no_app">Cap aplicació pot obrir aquest enllaç</string>
+
+    <string name="browser_start_title">Obriu una pàgina</string>
+    <string name="browser_start_body">Escriviu una adreça a dalt o toqueu un enllaç local al xat.</string>
+    <string name="browser_note_this_device">El harness s\'executa en aquest telèfon, així que les adreces de localhost s\'obren aquí.</string>
+    <string name="browser_note_lan">Els llocs públics i les adreces de la vostra xarxa s\'obren aquí. El localhost de l\'ordinador del harness no és accessible des d\'aquest telèfon.</string>
+    <string name="browser_note_relay">Els llocs públics s\'obren aquí. El relay només transporta el harness, així que no es pot accedir a les pàgines del localhost de l\'ordinador del harness.</string>
+    <string name="browser_from_chat">D\'aquest xat</string>
+    <string name="browser_last_page">Última pàgina</string>
+    <string name="browser_open_again">Torna-la a obrir</string>
+
+    <string name="browser_loopback_title">Aquesta pàgina és a l\'ordinador del harness</string>
+    <string name="browser_loopback_lan">Aquí localhost vol dir l\'ordinador del harness, i aquest telèfon no pot arribar al seu loopback per la xarxa. Si el servidor també escolta a la xarxa, proveu l\'adreça de l\'ordinador.</string>
+    <string name="browser_loopback_relay">Aquí localhost vol dir l\'ordinador del harness. El relay només transporta el harness mateix, no les altres pàgines d\'aquest ordinador.</string>
+    <string name="browser_try_on">Prova-ho en %1$s</string>
+    <string name="browser_open_on_phone">Obre-la en aquest telèfon</string>
+    <string name="browser_harness_title">Aquest és el harness mateix</string>
+    <string name="browser_harness_body">L\'aplicació ja mostra aquest harness, així que les seves pàgines pròpies no s\'obren en aquesta pestanya.</string>
+    <string name="browser_scheme_title">Aquesta pestanya només obre pàgines web</string>
+    <string name="browser_scheme_body">Les adreces que comencen per %1$s: no s\'obren aquí.</string>
+    <string name="browser_refused_title">Aquesta adreça no es pot obrir aquí</string>
+    <string name="browser_credentials_body">Les adreces amb nom d\'usuari o contrasenya no s\'obren aquí.</string>
+    <string name="browser_invalid_body">Això no sembla una adreça web.</string>
+    <string name="browser_load_title">La pàgina no s\'ha carregat</string>
+    <string name="browser_load_body">Comproveu que el servidor està en execució i que aquest telèfon hi pot accedir.</string>
+    <string name="browser_tls_title">La connexió no és privada</string>
+    <string name="browser_tls_body">No s\'ha pogut comprovar el certificat del lloc, així que la pàgina no s\'ha carregat.</string>
+    <string name="browser_crashed">La pàgina ha deixat de funcionar. Torneu a carregar-la per a tornar-ho a provar.</string>
+
+    <string name="browser_other_app_title">Voleu obrir una altra aplicació?</string>
+    <string name="browser_other_app_body">Aquesta pàgina vol obrir un enllaç fora d\'aquesta pestanya:</string>
+    <string name="browser_other_app_open">Obre</string>
+    <string name="browser_download_notice">Les baixades no funcionen en aquesta pestanya. Obriu la pàgina en el vostre navegador per a obtenir el fitxer.</string>
+    <string name="browser_file_notice">Aquesta pestanya no pot triar fitxers. Obriu la pàgina en el vostre navegador per a penjar-los.</string>
+    <string name="browser_dismiss_notice">Descarta</string>
+</resources>

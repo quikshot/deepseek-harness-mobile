@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_jump_latest">Ves al més recent</string>
+    <string name="chat_queue_placement_queued">Torn següent</string>
+    <string name="chat_queue_placement_steering">Conducció</string>
+    <plurals name="trajectory_step_count">
+        <item quantity="one">%d pas</item>
+        <item quantity="other">%d passos</item>
+    </plurals>
+    <plurals name="chat_stats_turn_count">
+        <item quantity="one">%d torn</item>
+        <item quantity="other">%d torns</item>
+    </plurals>
+    <plurals name="chat_changed_files">
+        <item quantity="one">S\'ha modificat %d fitxer</item>
+        <item quantity="other">S\'han modificat %d fitxers</item>
+    </plurals>
+</resources>

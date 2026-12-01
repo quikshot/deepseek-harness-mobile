@@ -1,0 +1,22 @@
+<resources>
+    <string name="preset_comp_open">Mostra el contingut</string>
+    <string name="preset_comp_open_for">Mostra el contingut de %1$s</string>
+    <string name="preset_comp_subtitle">Només de lectura. Aquest amfitrió canvia les configuracions predefinides mitjançant paquets de connectors.</string>
+    <string name="preset_comp_plugins">Connectors: %1$d</string>
+    <string name="preset_comp_conditional">Condicionals: %1$d</string>
+    <string name="preset_comp_off">Desactivats: %1$d</string>
+    <string name="preset_comp_always_on">Sempre activats</string>
+    <string name="preset_comp_state_off">Desactivat</string>
+    <string name="preset_comp_state_conditional">Condicional</string>
+    <string name="preset_comp_condition">Es carrega llevat que això sigui cert en l\'amfitrió: %1$s</string>
+    <string name="preset_comp_entry_unnamed">Connector %1$d</string>
+    <string name="preset_comp_settings">Paràmetres (YAML)</string>
+    <string name="preset_comp_raw">Connectors d\'aquesta configuració predefinida</string>
+    <string name="preset_comp_copy_all">Copia-ho tot com a YAML</string>
+    <string name="preset_comp_loading">S\'està llegint la configuració predefinida</string>
+    <string name="preset_comp_failed">No s\'ha pogut llegir aquesta configuració predefinida: %1$s</string>
+    <string name="preset_comp_missing">Aquesta configuració predefinida ja no és a l\'amfitrió.</string>
+    <string name="preset_comp_unsupported">Aquest amfitrió no pot mostrar què conté una configuració predefinida.</string>
+    <string name="preset_comp_retry">Torna-ho a provar</string>
+    <string name="preset_comp_empty">Aquesta configuració predefinida no inclou cap connector.</string>
+</resources>

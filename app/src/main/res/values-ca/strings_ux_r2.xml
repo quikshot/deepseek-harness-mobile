@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_failed_rename">No s\'ha pogut canviar el nom d\'aquesta sessió.</string>
+    <string name="details_failed_fork">No s\'ha pogut bifurcar aquesta sessió.</string>
+    <string name="details_failed_archive">No s\'ha pogut arxivar aquesta sessió.</string>
+    <string name="details_archived">Sessió arxivada.</string>
+    <string name="details_failed_stop_job">No s\'ha pogut aturar aquella feina.</string>
+    <string name="details_failed_queue_remove">No s\'ha pogut treure de la cua.</string>
+    <string name="details_failed_goal">No s\'ha pogut actualitzar l\'objectiu.</string>
+    <string name="details_failed_plan">No s\'ha pogut canviar el mode de pla.</string>
+    <string name="details_fork_done_title">Bifurcació feta</string>
+    <string name="details_fork_done_body">S\'ha fet una còpia d\'aquesta sessió. Voleu obrir-la ara?</string>
+    <string name="details_fork_open">Obre la còpia</string>
+    <string name="details_fork_stay">Queda\'t aquí</string>
+    <string name="details_open_output">Obre la sortida</string>
+    <string name="models_switch_failed">No s\'ha pogut canviar el model.</string>
+    <string name="settings_forget_hosts_confirm_title">Voleu oblidar tots els harness?</string>
+    <string name="settings_forget_hosts_confirm_action">Oblida\'ls tots</string>
+    <string name="settings_clear_last_sessions_confirm_title">Voleu oblidar quina sessió s\'ha d\'obrir?</string>
+    <string name="settings_clear_last_sessions_confirm_body">La pròxima vegada l\'aplicació obrirà la sessió més recent de cada harness en lloc de l\'última que vau fer servir. No se\'n suprimeix cap sessió.</string>
+    <string name="settings_clear_last_sessions_confirm_action">Oblida</string>
+    <string name="feedback_error_conflict">Aquesta valoració s\'ha canviat en un altre lloc. La vostra nota es conserva, així que podeu enviar-la de nou.</string>
+    <string name="feedback_error_generic">No s\'han pogut desar els vostres comentaris. Torneu-ho a provar d\'aquí una estona.</string>
+    <string name="toolcard_section_in">Entrada</string>
+    <plurals name="settings_forget_hosts_confirm_body">
+        <item quantity="one">S\'eliminarà d\'aquest telèfon %d harness desat i la seva vinculació de relay. Per a tornar-lo a fer servir, torneu a connectar-lo o a vincular-lo.</item>
+        <item quantity="other">S\'eliminaran d\'aquest telèfon %d harness desats i les seves vinculacions de relay. Per a tornar-los a fer servir, torneu a connectar-los o a vincular-los.</item>
+    </plurals>
+</resources>

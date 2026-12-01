@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Add-ons: desktop web plugin items over the chat (Settings card, the Add-ons page). -->
+    <string name="ua_title">Complements</string>
+    <string name="ua_entry">Trieu on es mostra cada complement</string>
+    <string name="ua_switch">Mostra els complements dels connectors</string>
+    <string name="ua_switch_hint">Dibuixa elements dels connectors de l\'harness sobre el xat, com una mascota o botons addicionals. Fa servir uns 250 MB de memòria mentre hi ha un xat obert.</string>
+    <string name="ua_switch_low_memory">Ve desactivat per defecte en aquest telèfon perquè té menys de 6 GB de memòria.</string>
+    <string name="ua_intro">Trieu on es mostra cada element del connector. L\'harness desa la vostra tria, així que l\'escriptori també la segueix.</string>
+    <string name="ua_target_both">Ambdós</string>
+    <string name="ua_target_phone">Telèfon</string>
+    <string name="ua_target_desktop">Escriptori</string>
+    <string name="ua_target_off">Desactivat</string>
+    <string name="ua_target_both_long">Telèfon i escriptori</string>
+    <string name="ua_target_phone_long">Només el telèfon</string>
+    <string name="ua_target_desktop_long">Només l\'escriptori</string>
+    <string name="ua_target_show_desktop">Mostra a l\'escriptori</string>
+    <string name="ua_target_group">On es mostra %1$s</string>
+    <string name="ua_slot_overlay">Sobre el xat</string>
+    <string name="ua_slot_message_box">Botó del compositor</string>
+    <string name="ua_slot_session_header">Botó de la capçalera de la sessió</string>
+    <string name="ua_slot_plugin_row">Fila de la llista de connectors</string>
+    <string name="ua_slot_sidebar_footer">Botó del peu de la barra lateral</string>
+    <string name="ua_slot_other">En un altre lloc de l\'harness</string>
+    <string name="ua_place_none">Només l\'escriptori té lloc per a aquest element.</string>
+    <string name="ua_empty">Les mascotes, els botons addicionals i altres elements dels connectors de l\'harness apareixeran aquí quan la pàgina de l\'harness els hagi enumerat.</string>
+    <string name="ua_off_notice">Els complements estan ocults en aquest telèfon. Les vostres trias s\'apliquen igualment a l\'escriptori.</string>
+    <string name="ua_read_only">L\'harness manté aquests paràmetres només de lectura, així que no es poden canviar des d\'aquí.</string>
+    <string name="ua_missing">L\'harness ja no té el connector dsh-ui-sync.</string>
+    <string name="ua_refresh_failed">No s\'ha pogut actualitzar. Es mostra el que es va carregar abans.</string>
+    <string name="ua_err_conflict">Algú altre ha canviat aquests paràmetres al mateix temps. Torneu-ho a provar.</string>
+    <string name="ua_err_rejected">L\'harness no ha acceptat aquest canvi.</string>
+    <string name="ua_err_unreachable">No s\'ha pogut contactar amb l\'harness. No s\'ha desat res.</string>
+    <string name="ua_err_unavailable">Aquesta connexió no pot canviar els complements.</string>
+    <!-- Finding add-ons when the harness has not listed them yet. -->
+    <string name="ua_empty_title">Encara no hi ha complements</string>
+    <string name="ua_stale">S\'ha afegit o canviat un connector des que es va fer aquesta llista, així que és possible que hi falti alguna cosa.</string>
+    <string name="ua_find">Cerca complements</string>
+    <string name="ua_find_more">Cerca complements nous</string>
+    <string name="ua_find_again">Torna-ho a buscar</string>
+    <string name="ua_find_hint">Això obre la pàgina de l\'harness sense mostrar-la durant uns segons perquè els seus connectors enumerin què afegeixen. Es tanca quan ha acabat.</string>
+    <string name="ua_finding">S\'estan cercant complements</string>
+    <string name="ua_found">S\'han trobat complements. Trieu on es mostra cadascun.</string>
+    <string name="ua_nothing_title">No s\'ha trobat res</string>
+    <string name="ua_nothing">Cap connector d\'aquest harness no afegeix una mascota, un botó ni res més que el telèfon o l\'escriptori puguin mostrar.</string>
+    <string name="ua_find_failed">No s\'ha pogut obrir la pàgina de l\'harness per a cercar. Comproveu la connexió i torneu-ho a provar.</string>
+    <!-- An add-on over the chat: the hold menu on one, and the switch in the chat's Details. -->
+    <string name="ua_hold_hide">Amaga els complements en aquest xat</string>
+    <string name="ua_hold_hide_detail">Feu-los tornar des dels detalls d\'aquest xat.</string>
+    <string name="ua_hold_settings">Configuració dels complements</string>
+    <string name="ua_here_switch">Mostra els complements en aquest xat</string>
+    <string name="ua_here_hint">Desactiveu-ho si algun complement us tapa alguna cosa que necessiteu.</string>
+</resources>

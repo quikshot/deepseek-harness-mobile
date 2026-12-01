@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="balance_currency_title">Mostra també el saldo en</string>
+    <string name="balance_currency_hint">Afegeix una estimació al costat del vostre saldo de DeepSeek. Els tipus de canvi es consulten una vegada al dia a un servei públic i no s\'envia cap dada vostra.</string>
+    <string name="balance_currency_off">Desactivat</string>
+    <string name="balance_currency_region">La de la meva regió</string>
+    <string name="balance_currency_region_hint">La regió del vostre telèfon fa servir %1$s</string>
+    <string name="balance_currency_region_none">No s\'ha trobat cap moneda per a la vostra regió</string>
+    <string name="balance_estimate">≈ %1$s</string>
+    <string name="balance_rates_source">Tipus de canvi d\'ExchangeRate-API, actualitzats %1$s</string>
+    <string name="balance_rates_source_fallback">Tipus de canvi de Currency API, actualitzats %1$s</string>
+    <string name="balance_rates_credit">Tipus de canvi d\'ExchangeRate-API</string>
+</resources>

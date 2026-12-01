@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Projects of the built-in harness: the Files app root, the Projects page, new, clone, import, export. -->
+    <string name="projects_provider_summary">Projectes del harness integrat</string>
+    <string name="projects_title">Projectes en aquest telèfon</string>
+    <string name="projects_intro">Les carpetes dels projectes en aquest telèfon. També les podeu veure a l\'aplicació Fitxers, a %1$s.</string>
+    <string name="projects_files_hint">Les carpetes dels projectes també apareixen a l\'aplicació Fitxers, a %1$s, per copiar fitxers d\'un costat a l\'altre.</string>
+    <string name="projects_section_list">Projectes</string>
+    <plurals name="projects_count">
+        <item quantity="one">%1$d projecte</item>
+        <item quantity="other">%1$d projectes</item>
+    </plurals>
+    <string name="projects_space_label">Espai utilitzat</string>
+    <string name="projects_space_used">%1$s utilitzats</string>
+    <string name="projects_counting">S\'està comptant…</string>
+    <string name="projects_row_detail">%1$s · %2$s</string>
+    <string name="projects_empty">Encara no hi ha cap projecte. Creeu-ne un a dalt o importeu-ne un des del telèfon.</string>
+    <string name="projects_more_for">Més opcions per a %1$s</string>
+    <string name="projects_manage">Gestiona els projectes</string>
+    <string name="projects_open_files">Obre a Fitxers</string>
+    <string name="projects_no_files_app">No s\'ha trobat cap aplicació Fitxers en aquest telèfon.</string>
+
+    <string name="projects_start_header">Inicia un projecte</string>
+    <string name="projects_new_empty">Projecte nou i buit</string>
+    <string name="projects_new_empty_hint">Una carpeta buida per començar de zero</string>
+    <string name="projects_clone">Clona un repositori Git</string>
+    <string name="projects_clone_hint">Copia un repositori de GitHub o d\'un altre amfitrió</string>
+    <string name="projects_import_folder">Importa una carpeta</string>
+    <string name="projects_import_folder_hint">Copia una carpeta d\'aquest telèfon a l\'aplicació</string>
+    <string name="projects_import_zip">Importa un .zip</string>
+    <string name="projects_import_zip_hint">Descomprimeix un fitxer zip en un projecte nou</string>
+
+    <string name="projects_name_label">Nom del projecte</string>
+    <string name="projects_name_taken">Ja existeix un projecte amb aquest nom.</string>
+    <string name="projects_name_invalid">Feu servir un nom sense barres.</string>
+    <string name="projects_create">Crea</string>
+    <string name="projects_change_failed">No s\'ha pogut fer. Torneu-ho a provar.</string>
+    <string name="projects_in_use">Una altra tasca de projectes encara s\'està executant. Espereu que acabi.</string>
+
+    <string name="projects_clone_url">Adreça del repositori</string>
+    <string name="projects_clone_branch">Branca o etiqueta (opcional)</string>
+    <string name="projects_clone_private">Repositori privat</string>
+    <string name="projects_clone_private_hint">Cal un token d\'accés que el pugui llegir</string>
+    <string name="projects_clone_token">Token d\'accés</string>
+    <string name="projects_clone_token_hint">Només es fa servir per a aquesta clonació. No es desa enlloc i Git no el conserva.</string>
+    <string name="projects_clone_start">Clona</string>
+    <string name="projects_clone_bad_url">Introduïu l\'adreça web del repositori, que ha de començar per https://</string>
+    <string name="projects_clone_ssh">Les adreces SSH encara no són compatibles. Feu servir l\'adreça https:// del repositori.</string>
+    <string name="projects_clone_credentials">Traieu el nom d\'usuari i la contrasenya de l\'adreça. Per a un repositori privat, feu servir el camp del token de sota.</string>
+    <string name="projects_clone_token_https">Un token només es pot enviar a una adreça https://.</string>
+    <string name="projects_clone_bad_branch">Git no ho accepta com a nom de branca o etiqueta.</string>
+
+    <string name="projects_share_title">Comparteix %1$s com a .zip</string>
+    <string name="projects_save_title">Desa una còpia de %1$s</string>
+    <string name="projects_export_skip">Omet les carpetes pesades</string>
+    <string name="projects_export_skip_hint">Deixa fora node_modules, les memòries cau i la sortida de compilació ignorada. Es poden tornar a generar.</string>
+    <string name="projects_export_git">Inclou l\'historial de Git</string>
+    <string name="projects_export_git_hint">La carpeta .git. Pot ser molt més gran que el projecte.</string>
+    <string name="projects_export_note">El zip conserva fitxers i carpetes. Els enllaços i els permisos dels fitxers no es conserven.</string>
+    <string name="projects_save_note">Trieu una carpeta del telèfon, i una còpia del projecte s\'hi desa. Els canvis posteriors no se sincronitzen.</string>
+    <string name="projects_export_make">Crea el zip</string>
+    <string name="projects_save_choose">Tria una carpeta</string>
+    <string name="projects_share_chooser">Comparteix %1$s</string>
+    <string name="projects_action_session">Inicia una sessió aquí</string>
+    <string name="projects_action_share_zip">Comparteix com a .zip</string>
+    <string name="projects_action_save_copy">Desa una còpia al telèfon</string>
+
+    <string name="projects_rename_title">Canvia el nom del projecte</string>
+    <string name="projects_rename_note">Les sessions que fan servir aquesta carpeta conserven el nom antic i no la trobaran després del canvi de nom.</string>
+    <string name="projects_delete_title">Voleu suprimir %1$s?</string>
+    <string name="projects_delete_body">La carpeta i tots els fitxers que conté se suprimiran d\'aquest telèfon. Les sessions que la feien servir es queden a la llista, però ja no hi poden treballar. Això no es pot desfer.</string>
+
+    <string name="projects_job_clone">S\'està clonant %1$s</string>
+    <string name="projects_job_import_folder">S\'està copiant %1$s a l\'aplicació</string>
+    <string name="projects_job_import_zip">S\'està descomprimint %1$s</string>
+    <string name="projects_job_export">S\'està creant %1$s.zip</string>
+    <string name="projects_job_save">S\'està desant una còpia de %1$s</string>
+    <string name="projects_job_preparing">S\'està preparant…</string>
+    <string name="projects_job_bytes">%1$s de %2$s</string>
+    <string name="projects_job_hide">Continua en segon pla</string>
+    <string name="projects_job_share">Comparteix</string>
+    <string name="projects_job_cancelled">Aturada. No hi ha quedat res.</string>
+    <string name="projects_job_skipped_links">S\'han omès els enllaços que apuntaven fora del projecte: %1$d</string>
+    <string name="projects_phase_connecting">S\'està connectant…</string>
+    <string name="projects_phase_counting">S\'està obtenint la llista de fitxers…</string>
+    <string name="projects_phase_receiving">S\'està descarregant…</string>
+    <string name="projects_phase_resolving">S\'està reconstruint l\'historial…</string>
+    <string name="projects_phase_writing">S\'estan escrivint fitxers…</string>
+
+    <string name="projects_done_clone">S\'ha clonat a %1$s.</string>
+    <string name="projects_done_import_folder">S\'ha copiat a %1$s. És una còpia, així que els canvis aquí no afecten la carpeta original.</string>
+    <string name="projects_done_import_zip">S\'ha descomprimit a %1$s.</string>
+    <string name="projects_done_export">%1$s.zip està a punt.</string>
+    <string name="projects_done_save">S\'ha desat una còpia de %1$s.</string>
+
+    <string name="projects_fail_no_space">No hi ha prou espai lliure en aquest telèfon per a això.</string>
+    <string name="projects_fail_not_zip">Aquest fitxer no és un zip o està danyat.</string>
+    <string name="projects_fail_unsafe_zip">Aquest zip intenta posar fitxers fora de la seva pròpia carpeta, així que no s\'ha descomprimit res.</string>
+    <string name="projects_fail_unsupported_zip">Aquest zip està xifrat o fa servir un format que l\'aplicació no pot llegir.</string>
+    <string name="projects_fail_damaged_zip">Aquest zip està danyat o el contingut no coincideix amb el que indica.</string>
+    <string name="projects_fail_too_many">Aquest zip té massa fitxers per descomprimir-los aquí.</string>
+    <string name="projects_fail_not_readable">L\'aplicació no ho ha pogut llegir. Torneu a triar-lo.</string>
+    <string name="projects_fail_not_writable">L\'aplicació no hi ha pogut escriure.</string>
+    <string name="projects_fail_runtime_busy">El harness integrat s\'està instal·lant, actualitzant o eliminant. Torneu-ho a provar quan hagi acabat.</string>
+    <string name="projects_fail_other">S\'ha produït un error. Torneu-ho a provar.</string>
+    <string name="projects_fail_clone_not_found">No s\'ha trobat el repositori. Si és privat, activeu «Repositori privat» i afegiu-hi un token.</string>
+    <string name="projects_fail_clone_auth">El token no s\'ha acceptat. Comproveu que pot llegir aquest repositori.</string>
+    <string name="projects_fail_clone_network">No s\'ha pogut arribar al servidor. Comproveu la connexió i l\'adreça.</string>
+    <string name="projects_fail_clone_branch">Aquest repositori no té cap branca ni etiqueta amb aquest nom.</string>
+    <string name="projects_fail_clone_not_repo">Aquesta adreça no és un repositori Git.</string>
+    <string name="projects_fail_clone_timeout">La clonació ha trigat massa i s\'ha aturat.</string>
+    <string name="projects_fail_clone_other">Git no ha pogut clonar aquest repositori.</string>
+    <string name="projects_fail_git_said">Git ha dit: %1$s</string>
+    <string name="projects_session_folder_gone">La carpeta d\'aquesta sessió ja no hi és. S\'ha suprimit o se li ha canviat el nom. Inicieu una sessió nova en un projecte per seguir treballant.</string>
+</resources>

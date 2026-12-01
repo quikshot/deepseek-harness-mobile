@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_b_no_models">No hi ha cap model que hi coincideixi</string>
+    <string name="ux_b_no_references">No hi ha cap referència disponible</string>
+    <string name="ux_b_no_matches">No hi ha cap referència que hi coincideixi</string>
+    <string name="ux_b_reference_error">Algunes referències no s\'han carregat. Torneu-ho a provar.</string>
+    <string name="ux_b_file">Fitxer</string>
+    <string name="ux_b_session">Conversa</string>
+    <string name="ux_b_browse_folder">Navega per la carpeta %1$s</string>
+    <string name="ux_b_open_reference">Obre %1$s: %2$s</string>
+    <string name="ux_b_view_questions">Mostra les preguntes</string>
+    <string name="ux_b_automation_unavailable">Aquest harness no admet les tasques d\'automatització.</string>
+    <string name="ux_b_select_reference">Afegeix una referència de %1$s: %2$s</string>
+    <string name="ux_b_expanded">Expandit</string>
+    <string name="ux_b_collapsed">Replegat</string>
+</resources>

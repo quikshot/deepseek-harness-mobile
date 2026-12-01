@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preview_md_web_images">Mostra imatges del web</string>
+    <string name="preview_md_image_label">Imatge</string>
+    <string name="preview_link_title">Voleu obrir aquest enllaç?</string>
+    <string name="preview_link_open">Obre</string>
+    <string name="preview_link_body">S\'obre en el navegador.</string>
+</resources>

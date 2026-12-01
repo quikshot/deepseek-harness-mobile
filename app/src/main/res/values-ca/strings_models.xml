@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Models and API keys: the screen. -->
+    <string name="models_keys_title">Models i claus de l\'API</string>
+    <string name="models_intro">Afegiu una clau de l\'API d\'un proveïdor de models perquè el harness pugui respondre. La clau s\'envia al harness i s\'hi conserva, no en aquesta aplicació.</string>
+    <string name="models_section_yours">Els vostres proveïdors</string>
+    <string name="models_section_add">Afegeix un proveïdor</string>
+    <string name="models_add_hint">Proveïdors que el harness coneix i que encara no estan configurats.</string>
+    <string name="models_status_ready">Preparat</string>
+    <string name="models_status_needs_key">Cal una clau de l\'API</string>
+    <string name="models_status_signed_in">Sessió iniciada</string>
+    <string name="models_status_not_active">Encara no disponible</string>
+    <string name="models_status_not_set_up">Sense configurar</string>
+    <string name="models_provider_error">El harness informa: %1$s</string>
+    <string name="models_key_label">Clau de l\'API</string>
+    <string name="models_key_placeholder">Enganxeu la clau de l\'API</string>
+    <string name="models_key_placeholder_saved">Deixeu-lo buit per a conservar la clau desada</string>
+    <string name="models_key_show">Mostra la clau</string>
+    <string name="models_key_hide">Amaga la clau</string>
+    <string name="models_key_paste">Enganxa</string>
+    <string name="models_key_saved_line">Hi ha una clau desada en el harness.</string>
+    <string name="models_key_blank">Només hi ha espais. Enganxeu la clau o deixeu el camp buit.</string>
+    <string name="models_key_format">Això no sembla una clau de l\'API. Comproveu-la i torneu-la a enganxar.</string>
+    <string name="models_key_from_env">Aquesta clau ve de l\'entorn propi del harness, així que no es pot canviar aquí.</string>
+    <string name="models_endpoint_toggle">Fes servir una altra adreça</string>
+    <string name="models_endpoint_label">URL base</string>
+    <string name="models_endpoint_hint">Deixeu-lo buit per a usar l\'adreça pròpia del proveïdor.</string>
+    <string name="models_endpoint_default">Deixeu-lo buit per a usar %1$s</string>
+    <string name="models_endpoint_invalid">Introduïu una adreça que comenci per http:// o https://.</string>
+    <string name="models_save">Desa</string>
+    <string name="models_saving">S\'està desant…</string>
+    <string name="models_check">Comprova aquesta adreça</string>
+    <string name="models_checking">S\'està comprovant…</string>
+    <string name="models_check_found">L\'adreça ha respost. Models que ofereix: %1$d</string>
+    <string name="models_check_none">L\'adreça ha respost, però no ha llistat cap model.</string>
+    <string name="models_failed">El harness ha dit: %1$s</string>
+    <string name="models_conflict">Aquests paràmetres s\'han canviat en un altre lloc. Tanqueu-ho i torneu-ho a obrir per veure\'ls.</string>
+    <string name="models_remove_key">Elimina la clau</string>
+    <string name="models_remove_key_title">Voleu eliminar la clau de %1$s?</string>
+    <string name="models_remove_key_body">El harness oblida aquesta clau. %1$s deixa de respondre fins que no n\'afegiu una de nova.</string>
+    <string name="models_remove_provider">Elimina el proveïdor</string>
+    <string name="models_remove_provider_title">Voleu eliminar %1$s?</string>
+    <string name="models_remove_provider_body">Això elimina els paràmetres i la clau desada del harness.</string>
+    <string name="models_removing">S\'està eliminant…</string>
+    <string name="models_saved">S\'ha desat %1$s.</string>
+    <string name="models_saved_restart">S\'ha desat %1$s. El harness l\'usarà després del següent reinici.</string>
+    <string name="models_key_removed">S\'ha eliminat la clau de %1$s.</string>
+    <string name="models_provider_removed">S\'ha eliminat %1$s.</string>
+    <string name="models_cleartext_plate">S\'accedeix a aquest harness per HTTP sense xifrar. La clau que envieu des d\'aquí travessa la xarxa sense xifrar.</string>
+    <string name="models_cleartext_title">Voleu enviar la clau sense xifrar?</string>
+    <string name="models_cleartext_body">La connexió amb %1$s és HTTP sense xifrar, així que qualsevol de la mateixa xarxa podria llegir la clau en el trajecte. Voleu enviar-la igualment?</string>
+    <string name="models_cleartext_send">Envia-la igualment</string>
+    <string name="models_read_only">El fitxer de paràmetres del harness és només de lectura aquí, així que només s\'hi poden desar claus.</string>
+    <string name="models_unsupported">Aquest harness no permet que l\'aplicació gestioni els models. Afegiu una clau en el mateix harness.</string>
+    <string name="models_load_failed">No s\'han pogut llegir els proveïdors.</string>
+    <string name="models_empty">El harness no llista cap proveïdor de models.</string>
+    <string name="models_credentials_unknown">No s\'ha pogut comprovar quines claus estan desades, així que no es mostren.</string>
+
+    <!-- Models and API keys: the ways in. -->
+    <string name="models_open">Configura els models</string>
+    <string name="models_hint_none">Encara no hi ha cap proveïdor de models preparat. Afegiu una clau de l\'API perquè el harness pugui respondre.</string>
+    <string name="models_hint_ready">Hi ha un proveïdor de models preparat, així que el harness pot respondre.</string>
+    <string name="models_hint_unknown">Abans del primer xat, el harness necessita una clau de l\'API d\'un proveïdor de models.</string>
+    <string name="models_chat_missing_key">L\'últim missatge no ha arribat a cap model perquè no hi ha cap clau de l\'API desada per a aquest model.</string>
+    <string name="models_chat_invalid_key">La clau de l\'API desada no té un format que el proveïdor accepti. Substituïu-la per continuar.</string>
+    <string name="models_chat_sign_in">El compte de DeepSeek no té la sessió iniciada en el harness. Inicieu-hi la sessió o afegiu una clau de l\'API d\'un altre proveïdor.</string>
+    <string name="models_chat_no_provider">Aquest xat fa servir un proveïdor de models al qual el harness no pot accedir. Trieu un altre model o configureu-ne un.</string>
+    <string name="models_chat_none_ready">Encara no hi ha cap proveïdor de models preparat, així que no es poden respondre els missatges. Primer afegiu una clau de l\'API.</string>
+    <string name="models_picker_none">No hi ha cap model preparat. Afegiu una clau de l\'API d\'un proveïdor per veure aquí els seus models.</string>
+    <string name="models_settings_none">Encara no hi ha cap proveïdor preparat</string>
+</resources>

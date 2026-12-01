@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The built-in harness: the Connect card, the set-up page and the control page. -->
+<resources>
+
+    <string name="runtime_action_show_progress_label">obre la pàgina de configuració</string>
+
+    <string name="runtime_card_title">Harness integrat</string>
+    <string name="runtime_card_address">127.0.0.1:%1$s · harness %2$s</string>
+    <string name="runtime_card_intro">La manera més fàcil de començar: el harness s\'executa dins d\'aquesta aplicació, sense ordinador i sense Termux.</string>
+    <string name="runtime_card_sizes">Cal descarregar %1$s, unes %2$s al telèfon</string>
+    <string name="runtime_card_setting_up">S\'està configurant…</string>
+    <string name="runtime_card_stopped">Instal·lat i a punt per iniciar.</string>
+    <string name="runtime_card_starting">S\'està iniciant el harness…</string>
+    <string name="runtime_card_stopping">S\'està aturant el harness…</string>
+    <string name="runtime_card_running">En execució en el port %1$s</string>
+    <string name="runtime_card_signed_out">S\'està executant, però l\'aplicació no té la sessió iniciada. Un reinici ho resol.</string>
+    <string name="runtime_card_update">Actualització disponible</string>
+    <string name="runtime_card_updating">S\'està actualitzant…</string>
+    <string name="runtime_card_rolled_back">L\'última actualització no s\'ha iniciat, així que ha tornat la versió anterior.</string>
+    <string name="runtime_use_termux">Fes servir Termux en comptes d\'això</string>
+    <string name="runtime_state_expanded">Expandit</string>
+    <string name="runtime_state_collapsed">Replegat</string>
+
+
+    <string name="runtime_step_done">Fet</string>
+    <string name="runtime_step_active">En curs</string>
+    <string name="runtime_step_pending">No s\'ha començat</string>
+    <string name="runtime_step_failed">No s\'ha acabat</string>
+
+    <string name="runtime_progress_speed">%1$s per segon</string>
+    <string name="runtime_progress_minutes_left">queden uns %1$s min</string>
+    <string name="runtime_progress_seconds_left">queden uns %1$s s</string>
+
+    <string name="runtime_setup_title">Configura el harness integrat</string>
+    <string name="runtime_setup_intro">El DSH descarrega un sistema Linux petit que inclou el harness i l\'executa dins de l\'aplicació. Tot es queda en aquest telèfon, tret del que envieu al proveïdor de models.</string>
+    <string name="runtime_beta_badge">Beta</string>
+    <string name="runtime_setup_beta_note">Això és nou i és possible que encara no funcioni en tots els telèfons. Executar el harness en l\'ordinador o en Termux continua funcionant com abans.</string>
+    <string name="runtime_setup_start">Descarrega i configura</string>
+    <string name="runtime_setup_start_sized">Descarrega i configura (%1$s)</string>
+    <string name="runtime_setup_working_title">S\'està configurant</string>
+    <string name="runtime_setup_leave_hint">Podeu sortir d\'aquesta pàgina. La configuració continua en segon pla.</string>
+    <string name="runtime_setup_no_space_title">No hi ha prou espai</string>
+    <string name="runtime_setup_failed_title">La configuració s\'ha aturat</string>
+    <string name="runtime_setup_failed_body">No ha quedat res a mig fer.</string>
+    <string name="runtime_setup_done_title">El harness ja està a punt</string>
+    <string name="runtime_setup_done_body">Funciona en aquest telèfon sempre que el necessiteu.</string>
+    <string name="runtime_setup_connecting">S\'està connectant…</string>
+    <string name="runtime_setup_metered_title">Voleu fer servir les dades mòbils?</string>
+    <string name="runtime_setup_metered_body">Esteu en una connexió amb límit de dades. La configuració descarrega %1$s.</string>
+    <string name="runtime_setup_metered_confirm">Descarrega-ho igualment</string>
+    <string name="runtime_setup_cancel_title">Voleu aturar la configuració?</string>
+    <string name="runtime_setup_cancel_body">Se\'n suprimirà el que s\'hagi descarregat fins ara. Podeu tornar a configurar-lo quan vulgueu.</string>
+    <string name="runtime_setup_cancel_confirm">Atura i suprimeix</string>
+    <string name="runtime_setup_keep_going">Continua</string>
+    <string name="runtime_space_needed">Necessari</string>
+    <string name="runtime_space_free">Lliure ara</string>
+
+    <string name="runtime_section_status">Estat</string>
+    <string name="runtime_section_options">Opcions</string>
+    <string name="runtime_section_update">Actualitzacions del harness</string>
+    <string name="runtime_section_storage">Emmagatzematge</string>
+    <string name="runtime_section_log">Registre</string>
+    <string name="runtime_section_reliability">Que es mantingui en execució</string>
+    <string name="runtime_status_not_set_up">Sense configurar</string>
+    <string name="runtime_status_stopped">Aturat</string>
+    <string name="runtime_status_needs_attention">Cal una revisió</string>
+    <string name="runtime_info_uptime">En execució des de fa</string>
+    <string name="runtime_info_harness">Harness</string>
+    <string name="runtime_info_release">Publicació de l\'entorn d\'execució</string>
+    <string name="runtime_info_port">Port</string>
+    <string name="runtime_uptime_just_now">Menys d\'un minut</string>
+    <string name="runtime_uptime_minutes">%1$s min</string>
+    <string name="runtime_uptime_hours">%1$s h %2$s min</string>
+
+    <string name="runtime_switch_auto_start">Inicia el harness integrat en obrir l\'aplicació</string>
+    <string name="runtime_switch_auto_start_hint">Només en el mode Aquest telèfon, i només si encara no s\'està executant.</string>
+    <string name="runtime_switch_wake_lock">Mantén el telèfon actiu mentre s\'executa</string>
+    <string name="runtime_switch_wake_lock_hint">Les respostes llargues continuen amb la pantalla apagada. Gasta més bateria.</string>
+    <string name="runtime_switch_fast_start">Inici ràpid</string>
+    <string name="runtime_switch_fast_start_hint">Carrega el harness des d\'un paquet comprimit. Desactiva\'l si falla l\'inici. S\'aplica la propera vegada que s\'iniciï.</string>
+
+    <string name="runtime_update_available">El harness %1$s ja està disponible</string>
+    <string name="runtime_update_what_harness">Actualitza el harness. Cal descarregar %1$s.</string>
+    <string name="runtime_update_what_both">Actualitza el sistema i el harness. Cal descarregar %1$s.</string>
+    <string name="runtime_update_versions">%1$s → %2$s</string>
+    <string name="runtime_update_button">Actualitza</string>
+    <string name="runtime_update_check">Cerca actualitzacions</string>
+    <string name="runtime_update_checking">S\'està comprovant…</string>
+    <string name="runtime_update_none">Ja esteu al dia.</string>
+    <string name="runtime_update_rolled_back">El harness %1$s no s\'ha iniciat, així que ha tornat la versió anterior.</string>
+
+    <string name="runtime_storage_runtime">Entorn d\'execució</string>
+    <string name="runtime_storage_data">Sessions i paràmetres</string>
+    <string name="runtime_storage_other">Baixades i registres</string>
+    <string name="runtime_remove">Elimina l\'entorn d\'execució</string>
+    <string name="runtime_remove_title">Voleu eliminar l\'entorn d\'execució?</string>
+    <string name="runtime_remove_body">S\'alliberen uns %1$s. Les sessions i els paràmetres del harness es conserven, de manera que en tornar a configurar-lo continueu on ho vau deixar.</string>
+    <string name="runtime_delete_all">Suprimeix-ho tot</string>
+    <string name="runtime_delete_all_title">Voleu suprimir-ho tot?</string>
+    <string name="runtime_delete_all_body">S\'elimina l\'entorn d\'execució i totes les sessions, els paràmetres i els espais de treball del harness en aquest telèfon. No es pot desfer.</string>
+
+    <string name="runtime_log_empty">Encara no hi ha res al registre.</string>
+    <string name="runtime_log_share">Comparteix</string>
+    <string name="runtime_log_copied">Registre copiat</string>
+
+    <string name="runtime_check_notifications">Notificacions</string>
+    <string name="runtime_check_notifications_on">Activades. Veureu quan el harness està en execució.</string>
+    <string name="runtime_check_notifications_off">Desactivades. Activeu-les per veure quan el harness està en execució.</string>
+    <string name="runtime_check_battery">Optimització de la bateria</string>
+    <string name="runtime_check_battery_on">Sense restriccions.</string>
+    <string name="runtime_check_battery_off">Restringida. És possible que Android aturi el harness en segon pla.</string>
+    <string name="runtime_check_child">Límit de processos en segon pla</string>
+    <string name="runtime_check_child_body_12">Android 12 i 13 poden aturar aplicacions que executen molts processos en segon pla. Si el harness s\'atura sol, mantingueu el DSH obert mentre treballa.</string>
+    <string name="runtime_check_child_body_14">Android pot aturar aplicacions que executen molts processos. Si el harness s\'atura sol, activeu «Desactiva les restriccions dels processos fills» a les Opcions per a desenvolupadors.</string>
+    <string name="runtime_check_child_off">Les restriccions dels processos fills estan desactivades.</string>
+    <string name="runtime_check_open">obre el paràmetre del sistema</string>
+    <string name="runtime_check_footer">Cada fila obre la pantalla del sistema on es canvia.</string>
+
+    <string name="runtime_termux_heading">Harness en Termux</string>
+
+    <!-- Harness updates (M3b): the control page, notifications and the chat notice. -->
+    <string name="runtime_update_updating_to">S\'està actualitzant a la publicació %1$s…</string>
+    <string name="runtime_update_going_back_to">S\'està tornant a la publicació %1$s…</string>
+    <string name="runtime_update_rolled_back_title">La versió nova no s\'ha iniciat, així que ha tornat l\'anterior.</string>
+    <string name="runtime_update_rolled_back_detail">La publicació %1$s no tornarà a instal·lar-se sola. Sou a la publicació %2$s.</string>
+    <string name="runtime_update_needs_app_title">Una actualització del harness necessita una aplicació més recent</string>
+    <string name="runtime_update_skipped">Heu tornat des de la publicació %1$s</string>
+    <string name="runtime_update_skipped_hint">No s\'instal·larà sola ni us avisarà. Les publicacions més recents s\'ofereixen com sempre.</string>
+    <string name="runtime_update_anyway">Actualitza igualment</string>
+    <string name="runtime_update_done">Ara sou a la publicació %1$s.</string>
+    <string name="runtime_update_went_back_done">Heu tornat a la publicació %1$s.</string>
+    <string name="runtime_update_previous">Versió anterior</string>
+    <string name="runtime_update_go_back">Torna-hi</string>
+    <string name="runtime_go_back_title">Voleu tornar a la publicació %1$s?</string>
+    <string name="runtime_go_back_body">El harness torna a la versió %1$s. Si s\'està executant, es reinicia i l\'aplicació es torna a connectar sola. Les sessions i els paràmetres es mantenen. La publicació %2$s no s\'instal·larà sola fins que en surti una de més nova.</string>
+    <string name="runtime_switch_notify_updates">Avisa\'m de les versions noves del harness</string>
+    <string name="runtime_switch_notify_updates_hint">Un avís per a cada publicació nova.</string>
+    <string name="runtime_switch_auto_update">Instal·la les actualitzacions soles</string>
+    <string name="runtime_switch_auto_update_hint">Només amb Wi-Fi o una altra xarxa sense límit de dades, i només mentre el harness està aturat o inactiu. Us direm què ha canviat.</string>
+    <string name="runtime_notif_channel_updates">Actualitzacions del harness</string>
+    <string name="runtime_notif_update_title">Actualització del harness disponible</string>
+    <string name="runtime_notif_update_text">Publicació %1$s, harness %2$s. Toqueu per veure què canvia.</string>
+    <string name="runtime_notif_updated_title">Harness actualitzat</string>
+    <string name="runtime_notif_updated_text">Ara a la publicació %1$s, harness %2$s.</string>
+    <string name="runtime_notif_rolled_back_title">L\'actualització del harness no s\'ha iniciat</string>
+    <string name="runtime_notif_rolled_back_text">Ha tornat la publicació %1$s. Toqueu per veure\'n el motiu.</string>
+    <string name="runtime_chat_crashed">El harness d\'aquest telèfon s\'ha aturat de manera inesperada. Les sessions no s\'han perdut.</string>
+    <string name="runtime_chat_stopped">El harness d\'aquest telèfon no està en execució.</string>
+    <string name="runtime_chat_restarting">S\'està iniciant el harness d\'aquest telèfon…</string>
+    <string name="runtime_chat_updating">S\'està actualitzant el harness d\'aquest telèfon. El xat torna quan acabi.</string>
+    <string name="runtime_update_nothing_to_download">No hi ha res a descarregar: ja és al telèfon des d\'abans.</string>
+    <string name="runtime_update_metered_body">Esteu en una connexió amb límit de dades. Aquesta actualització descarrega %1$s.</string>
+    <string name="cmdperm_v1_update">Aquesta versió del harness pot escurçar una ordre llarga quan us la pregunti, així que potser no la veieu sencera. Actualitzeu el harness abans de fiar-vos d\'«Ho pregunta primer».</string>
+</resources>

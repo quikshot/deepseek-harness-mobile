@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Account: DeepSeek sign-in, in Harness settings. -->
+    <string name="acct_title">Compte</string>
+    <string name="acct_summary">Inicieu la sessió a DeepSeek i vegeu el vostre saldo.</string>
+    <string name="acct_unavailable">Aquest harness no pot iniciar la sessió a DeepSeek. Potser és una versió antiga o el connector de compte està desactivat.</string>
+
+    <!-- Signed out. -->
+    <string name="acct_signed_out_title">Sessió no iniciada</string>
+    <string name="acct_signed_out_body">Inicieu la sessió amb el vostre compte de DeepSeek per a fer-lo servir en aquest harness. Els vostres projectes i fitxers es queden on són.</string>
+    <string name="acct_sign_in">Inicia la sessió</string>
+    <string name="acct_sign_in_again">Torna a iniciar la sessió</string>
+    <string name="acct_session_ended">La vostra sessió a DeepSeek s\'ha acabat. Torneu a iniciar la sessió per a continuar.</string>
+
+    <!-- How the last sign-in ended, and why. -->
+    <string name="acct_outcome_failed">L\'últim inici de sessió no s\'ha completat.</string>
+    <string name="acct_outcome_expired">S\'ha esgotat el temps de l\'últim inici de sessió. Torneu a començar quan estigueu a punt.</string>
+    <string name="acct_outcome_cancelled">L\'últim inici de sessió s\'ha cancel·lat.</string>
+    <string name="acct_reason_platform">El harness no ha pogut contactar amb DeepSeek. Comproveu la connexió a internet i torneu-ho a provar.</string>
+    <string name="acct_reason_storage">El harness no ha pogut desar la sessió. Comproveu que tingui espai lliure i que pugui escriure a la seva carpeta.</string>
+    <string name="acct_reason_generic">La resposta de DeepSeek no era una que el harness pogués utilitzar. Torneu-ho a provar.</string>
+
+    <!-- A harness on another device: the browser cannot be sent back to it from this phone. -->
+    <string name="acct_remote_title">Inicieu la sessió a l\'ordinador del harness</string>
+    <string name="acct_remote_body">L\'inici de sessió acaba tornant el navegador al harness mitjançant una adreça que només funciona en el mateix dispositiu. Des d\'aquest telèfon, el dispositiu és el telèfon, no el harness. Acabeu l\'inici de sessió a l\'ordinador on s\'executa el harness: obriu-hi l\'aplicació, aneu a Configuració, després a Compte, i inicieu la sessió. Aquesta pàgina s\'actualitzarà quan hagi acabat.</string>
+    <string name="acct_check_again">Torna-ho a comprovar</string>
+
+    <!-- A sign-in in progress. -->
+    <string name="acct_progress_title">S\'està iniciant la sessió</string>
+    <string name="acct_progress_starting">S\'està iniciant la sessió…</string>
+    <string name="acct_progress_browser">Acabeu d\'iniciar la sessió al navegador i torneu a aquesta aplicació.</string>
+    <string name="acct_progress_remote">A l\'espera que l\'inici de sessió acabi a l\'ordinador del harness.</string>
+    <string name="acct_progress_finishing">S\'està acabant d\'iniciar la sessió…</string>
+    <string name="acct_open_browser">Obre el navegador</string>
+    <string name="acct_copy_link">Copia l\'enllaç d\'inici de sessió</string>
+    <string name="acct_link_copied">S\'ha copiat l\'enllaç</string>
+    <string name="acct_browser_missing">No s\'ha obert cap navegador. Copieu l\'enllaç i obriu-lo vosaltres mateixos en un navegador.</string>
+    <string name="acct_link_refused">L\'enllaç d\'inici de sessió no es pot utilitzar. Torneu-ho a provar per a obtenir-ne un de nou.</string>
+    <string name="acct_cancel_sign_in">Cancel·la l\'inici de sessió</string>
+    <string name="acct_try_again">Torna-ho a provar</string>
+
+    <!-- Signed in: profile, balance, bonus notices, sign out. -->
+    <string name="acct_signed_in">Sessió iniciada</string>
+    <string name="acct_name_fallback">Compte de DeepSeek</string>
+    <string name="acct_profile_unavailable">Ara mateix no es disposa de les dades del compte.</string>
+    <string name="acct_balance_none">Sense saldo disponible a mostrar.</string>
+    <string name="acct_bonus_title">Bonificació ingressada</string>
+    <string name="acct_bonus_dismiss">D\'acord</string>
+    <string name="acct_sign_out">Tanca la sessió</string>
+    <string name="acct_sign_out_title">Voleu tancar la sessió a DeepSeek?</string>
+    <string name="acct_sign_out_idle">Tancar la sessió no elimina cap dada. Podreu tornar a iniciar-la.</string>
+    <string name="acct_sign_out_running">Hi ha tasques en execució amb aquest compte. Si tanqueu la sessió, s\'aturaran.</string>
+    <string name="acct_sign_out_unknown">No s\'han pogut comprovar les tasques en execució. Si tanqueu la sessió, es poden aturar les tasques que fan servir aquest compte.</string>
+
+    <!-- A call that did not go through. -->
+    <string name="acct_fail_rejected">El harness no ha pogut fer això. Torneu-ho a provar.</string>
+    <string name="acct_fail_unreachable">No s\'ha pogut contactar amb el harness. No s\'ha canviat res.</string>
+</resources>

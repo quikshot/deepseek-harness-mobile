@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ink launch screen (design 01) -->
+    <string name="splash_tagline">El vostre DeepSeek Harness, a la butxaca.</string>
+    <string name="splash_connecting">S\'està connectant a %1$s…</string>
+    <string name="splash_reconnecting">S\'està reconectant a %1$s…</string>
+
+    <!-- Appearance: customizable theme -->
+    <string name="appearance_customize_hint">Els colors i els efectes hàptics s\'apliquen a l\'instant.</string>
+    <string name="appearance_accent">Color d\'accent</string>
+    <string name="appearance_accent_ink">Blau tinta</string>
+    <string name="appearance_accent_violet">Violeta</string>
+    <string name="appearance_accent_teal">Verd blavós</string>
+    <string name="appearance_accent_green">Verd</string>
+    <string name="appearance_accent_amber">Ambre</string>
+    <string name="appearance_accent_rose">Rosa</string>
+    <string name="appearance_accent_mono">Monocrom</string>
+    <string name="appearance_amoled">Negre pur</string>
+    <string name="appearance_amoled_hint">Fons negre pur per a pantalles OLED</string>
+    <string name="appearance_text_size">Mida del text</string>
+    <string name="appearance_text_size_compact">Compacta</string>
+    <string name="appearance_text_size_default">Per defecte</string>
+    <string name="appearance_text_size_large">Gran</string>
+    <string name="appearance_text_size_larger">Més gran</string>
+    <string name="appearance_haptics">Efectes hàptics</string>
+    <string name="appearance_haptics_hint">Una vibració curta quan toqueu o trieu alguna cosa</string>
+    <string name="appearance_reset">Restableix l\'aparença</string>
+
+    <!-- Appearance: custom accent colour -->
+    <string name="appearance_accent_custom">Personalitzat</string>
+    <string name="appearance_accent_custom_value">Personalitzat, %1$s</string>
+    <string name="appearance_custom_title">Accent personalitzat</string>
+    <string name="appearance_custom_hint">Trieu un color. Se\'n ajusta la lluminositat en cada esquema perquè el text es mantingui llegible.</string>
+    <string name="appearance_custom_preview">Previsualització</string>
+    <string name="appearance_custom_sample_button">Botó</string>
+    <string name="appearance_custom_sample_chip">Xip</string>
+    <string name="appearance_custom_sample_link">Enllaç</string>
+    <string name="appearance_custom_area">Saturació i brillantor</string>
+    <string name="appearance_custom_area_state">Saturació %1$d%%, brillantor %2$d%%</string>
+    <string name="appearance_custom_more_saturation">Més saturació</string>
+    <string name="appearance_custom_less_saturation">Menys saturació</string>
+    <string name="appearance_custom_more_brightness">Més brillantor</string>
+    <string name="appearance_custom_less_brightness">Menys brillantor</string>
+    <string name="appearance_custom_hue">To</string>
+    <string name="appearance_custom_hue_state">%1$d°</string>
+    <string name="appearance_custom_hex">Color hexadecimal</string>
+    <string name="appearance_custom_hex_invalid">Feu servir sis xifres hexadecimals, com ara #6E9BFF</string>
+    <string name="appearance_custom_quick_picks">Seleccions ràpides</string>
+    <string name="appearance_custom_quick_pick">Fes servir %1$s</string>
+    <string name="appearance_custom_apply">Aplica</string>
+</resources>

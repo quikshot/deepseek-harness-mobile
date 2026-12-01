@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Agent Teams (experimental): the team chip in the chat header and its sheet. -->
+    <string name="team_title">Equip d\'agents</string>
+    <string name="team_beta_badge">Beta</string>
+    <string name="team_tab_members">Membres (%1$d)</string>
+    <string name="team_tab_tasks">Tasques (%1$d)</string>
+    <string name="team_read_only_note">Els agents mantenen aquesta llista actualitzada. Per a canviar l\'equip o les tasques, demaneu-ho al líder en aquest xat.</string>
+    <string name="team_failure">No s\'ha pogut llegir part del registre de l\'equip, per això la informació pot no estar al dia.</string>
+    <string name="team_members_empty_title">Encara no hi ha cap company d\'equip</string>
+    <string name="team_members_empty_body">Demaneu a l\'agent que incorpori un company d\'equip per a una part de la feina.</string>
+    <string name="team_member_running">En execució</string>
+    <string name="team_member_idle">Inactiu</string>
+    <string name="team_member_starting">S\'està iniciant</string>
+    <string name="team_member_failed">No s\'ha pogut iniciar</string>
+    <string name="team_member_status_tasks">%1$s · Tasques obertes: %2$d</string>
+    <string name="team_lead">Líder</string>
+    <string name="team_open_chat">Obre el xat</string>
+    <string name="team_this_chat">Aquest xat</string>
+    <string name="team_tasks_empty_title">Encara no hi ha cap tasca compartida</string>
+    <string name="team_tasks_empty_body">Quan els agents es reparteixen la feina, les seves tasques apareixen aquí.</string>
+    <string name="team_group_in_progress">En curs</string>
+    <string name="team_group_ready">A punt per a començar</string>
+    <string name="team_group_waiting">En espera</string>
+    <string name="team_group_other">Altres</string>
+    <string name="team_group_done">Fet</string>
+    <string name="team_task_unassigned">Sense assignar</string>
+    <string name="team_task_waiting_on">En espera de: %1$s</string>
+    <string name="team_task_no_details">Sense detalls.</string>
+    <string name="team_task_depends_on">Depèn de</string>
+    <string name="team_task_dependency_done">%1$s (feta)</string>
+    <string name="team_task_dependency_open">%1$s (encara no feta)</string>
+    <string name="team_task_files">Fitxers que modificarà</string>
+    <string name="team_task_overlap">Toca els mateixos fitxers que «%1$s», que està en curs</string>
+    <string name="team_task_in_this_chat">El líder hi està treballant en aquest xat.</string>
+    <string name="team_task_open_owner">Obre un xat amb %1$s</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="haptics_strength">Intensitat</string>
+    <string name="haptics_strength_light">Suau</string>
+    <string name="haptics_strength_normal">Normal</string>
+    <string name="haptics_strength_strong">Forta</string>
+    <string name="haptics_try">Prova-ho</string>
+    <string name="haptics_try_tap">Toca</string>
+    <string name="haptics_try_switch">Interruptor</string>
+    <string name="haptics_try_confirm">Confirma</string>
+    <string name="haptics_try_reject">Rebutja</string>
+    <string name="haptics_try_alert">Avís</string>
+    <string name="haptics_try_hold">Mantén</string>
+    <string name="haptics_wheel_hint">Gireu la roda per a notar cada marca</string>
+    <string name="haptics_wheel_description">Roda de prova</string>
+    <string name="haptics_status_rich">El vostre telèfon pot reproduir efectes hàptics detallats.</string>
+    <string name="haptics_status_standard">El vostre telèfon reproduceix els efectes hàptics estàndard.</string>
+    <string name="haptics_status_basic">El vostre telèfon només admet la vibració bàsica.</string>
+    <string name="haptics_status_none">Aquest telèfon no té motor de vibració, així que no hi ha res a sentir.</string>
+    <string name="haptics_system_off">La resposta tàctil està desactivada al vostre telèfon, així que no vibrarà res. Activeu-la als paràmetres de so i vibració.</string>
+    <string name="haptics_system_open">Obre la configuració</string>
+</resources>

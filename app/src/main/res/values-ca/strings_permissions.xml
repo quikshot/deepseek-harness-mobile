@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Commands on the built-in harness: the choice, its one-time explanation, the approval panel\'s
+     command view, the permission sheet\'s two Android presets and the chat\'s sandbox notice. -->
+<resources>
+
+    <string name="runtime_section_commands">Ordres</string>
+    <string name="cmdperm_title">Quan l\'agent vol executar una ordre</string>
+    <string name="cmdperm_run">Executa les ordres de seguida</string>
+    <string name="cmdperm_run_desc">Les ordres s\'executen de seguida. No se us preguntarà.</string>
+    <string name="cmdperm_ask">Ho pregunta primer</string>
+    <string name="cmdperm_ask_desc">Veieu cada ordre i decideixiu si la permeteu o la rebutgeu.</string>
+    <string name="cmdperm_explain_title">En un telèfon les ordres funcionen d\'una altra manera</string>
+    <string name="cmdperm_explain_body">En un ordinador el harness pot executar ordres en un entorn aïllat. Android no ho permet, així que aquí una ordre pot canviar qualsevol cosa de l\'emmagatzematge propi del harness.</string>
+    <string name="cmdperm_explain_safe_label">Protecció que es manté</string>
+    <string name="cmdperm_explain_safe">El harness es queda dins d\'aquesta aplicació. No pot veure les vostres fotos, els contactes, els missatges ni les altres aplicacions.</string>
+    <string name="cmdperm_explain_risk_label">Sense protecció</string>
+    <string name="cmdperm_explain_risk">Pot fer servir internet, i una ordre podria suprimir el vostre espai de treball o la configuració del harness i les claus de l\'API desades.</string>
+    <string name="cmdperm_explain_later">Podeu canviar-ho més tard a la pàgina del harness, i canviar qualsevol xat des del seu botó de permisos.</string>
+    <string name="cmdperm_got_it">D\'acord</string>
+    <string name="cmdperm_restart_title">Voleu reiniciar el harness?</string>
+    <string name="cmdperm_restart_body">La vostra elecció s\'aplica als xats que inicieu després de reiniciar. Els xats que ja teniu conserven el seu paràmetre, i en podeu canviar qualsevol des del botó de permisos.</string>
+    <string name="cmdperm_restart_now">Reinicia ara</string>
+    <string name="cmdperm_later">Més tard</string>
+    <string name="cmdperm_pending">El harness encara s\'executa amb «%1$s». Reinicieu-lo perquè els xats nous facin servir la vostra elecció.</string>
+    <string name="cmdperm_unsupported">Aquesta versió del harness no pot preguntar abans de les ordres. Actualitzeu-la per a triar si les ordres s\'executen de seguida o se us pregunta primer.</string>
+
+
+    <string name="approval_command_title">Voleu executar aquesta ordre?</string>
+    <string name="approval_show_less">Mostra\'n menys</string>
+
+    <string name="sandbox_notice_builtin">Aquest xat fa servir un paràmetre que necessita un entorn aïllat, i un telèfon no n\'ofereix cap, així que aquella ordre no s\'ha executat. Canvieu el xat i torneu-ho a demanar.</string>
+    <string name="sandbox_notice_switch">Canvia a «%1$s»</string>
+    <string name="sandbox_notice_other">Aquella ordre no s\'ha executat perquè el paràmetre d\'aquest xat necessita un entorn aïllat i el harness no en té cap on s\'executa. Podeu triar un altre paràmetre des del botó de permisos del xat.</string>
+</resources>

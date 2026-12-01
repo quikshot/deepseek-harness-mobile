@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ink redesign: details panel, trajectory and sheets (design 09-16) -->
+    <string name="ink_panel_model_title">Model</string>
+    <string name="ink_panel_model_permission">Model i permisos</string>
+    <string name="ink_panel_model_default">Per defecte del harness</string>
+    <string name="ink_panel_model_available">Disponible en %1$s</string>
+    <string name="ink_panel_effort_default">Per defecte</string>
+    <string name="ink_panel_permission_readonly_desc">Llegeix fitxers i respon. No es canvia res.</string>
+    <string name="ink_panel_permission_workspace_desc">Edita dins de l\'espai de treball. Les ordres demanen permís igualment.</string>
+    <string name="ink_panel_permission_full_desc">Qualsevol cosa de l\'ordinador. Sense peticions d\'aprovació.</string>
+    <string name="ink_panel_subagent_followup">Fes una altra pregunta a aquest subagent</string>
+    <string name="ink_panel_trajectory_empty_hint">Les crides d\'eina apareixeran aquí a mesura que l\'agent treballi.</string>
+    <string name="ink_panel_open_session">Obre la sessió</string>
+</resources>

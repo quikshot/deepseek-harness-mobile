@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Workspace: files, preview, terminal (Ink redesign) -->
+    <string name="ink_files_search_files">Cerca fitxers</string>
+    <string name="ink_files_filter_files">Filtra aquesta carpeta</string>
+    <string name="ink_files_no_matches">No hi ha cap fitxer que hi coincideixi</string>
+    <string name="ink_files_all_files">Tots els fitxers</string>
+    <string name="ink_files_copy_contents">Copia\'n el contingut</string>
+    <string name="ink_files_rendered">Renderitzat</string>
+    <string name="ink_files_source">Font</string>
+    <string name="ink_files_output">Sortida</string>
+    <!-- Terminal key row -->
+    <string name="ink_files_key_tab">Tab</string>
+    <string name="ink_files_key_esc">Esc</string>
+    <string name="ink_files_key_up">Fletxa amunt</string>
+    <string name="ink_files_key_down">Fletxa avall</string>
+    <string name="ink_files_key_ctrl_c">Ctrl C</string>
+    <string name="ink_files_clear_terminal">Esborra el terminal</string>
+    <string name="ink_files_send_enter">Envia Retorn</string>
+    <!-- Automations -->
+    <string name="ink_files_automations_intro">Tasques programades que el harness executa en el vostre ordinador, fins i tot quan el telèfon no hi és.</string>
+    <string name="ink_files_new_automation">Nova tasca d\'automatització</string>
+    <!-- Plugins -->
+    <string name="ink_files_plugins_intro">Els connectors s\'instal·len en l\'ordinador del harness. Els canvis s\'apliquen a les sessions noves.</string>
+    <!-- Archived -->
+    <string name="ink_files_archived_search">Cerca sessions arxivades</string>
+    <string name="ink_files_this_week">Aquesta setmana</string>
+    <string name="ink_files_this_month">Aquest mes</string>
+    <string name="ink_files_changed_session">Canviats en aquesta sessió</string>
+</resources>

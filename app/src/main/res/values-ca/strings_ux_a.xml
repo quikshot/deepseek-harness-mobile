@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_a_refresh">Actualitza</string>
+    <string name="ux_a_details">Detalls tècnics</string>
+    <string name="ux_a_every">Cada %1$s</string>
+    <string name="ux_a_daily">Cada dia a les %1$s · %2$s</string>
+    <string name="ux_a_daily_clock">Cada dia a les %1$s</string>
+    <string name="ux_a_weekly">Tots els %1$s a les %2$s · %3$s</string>
+    <string name="ux_a_cron">%1$s · %2$s</string>
+    <string name="ux_a_cron_expression">Cron: %1$s</string>
+    <string name="ux_a_next_run">Propera execució: %1$s (%2$s)</string>
+    <string name="ux_a_due_now">venç ara</string>
+    <string name="ux_a_in">d\'aquí %1$s</string>
+    <string name="ux_a_overdue">fa %1$s de retard</string>
+    <string name="ux_a_retention">L\'historial conserva com a màxim %1$s i %2$s.</string>
+    <string name="ux_a_load_error">No s\'ha pogut carregar la llista. Torneu-ho a provar.</string>
+    <string name="ux_a_action_error">Això no ha funcionat. Actualitzeu i torneu-ho a provar.</string>
+    <string name="ux_a_session_archived">Aquest xat està arxivat.</string>
+    <string name="ux_a_session_unavailable">Aquest xat ja no és disponible.</string>
+    <string name="ux_a_date">Data</string>
+    <string name="ux_a_precise_time">Hora (HH:mm:ss, fraccions opcionals)</string>
+    <string name="ux_a_time_error">Trieu una hora local vàlida per a aquesta data i zona horària.</string>
+    <string name="ux_a_interval_amount">Quantitat de l\'interval</string>
+    <string name="ux_a_interval_error">Introduïu un nombre enter. L\'interval ha de ser d\'almenys 60 segons.</string>
+    <string name="ux_a_weekdays_error">Trieu almenys un dia de la setmana.</string>
+    <string name="ux_a_cron_advanced">Cron (avançat)</string>
+    <string name="ux_a_cron_error">Introduïu cinc camps cron vàlids: minut, hora, dia, mes i dia de la setmana.</string>
+    <string name="ux_a_zone_search">Cerca zones horàries</string>
+    <string name="ux_a_manage_plugins">Gestió dels connectors</string>
+    <string name="ux_a_update">Actualitza</string>
+    <string name="ux_a_installed">Instal·lats</string>
+    <string name="ux_a_available">Disponibles</string>
+    <string name="ux_a_installed_version">Versió instal·lada: %1$s</string>
+    <string name="ux_a_previous_install">Instal·lació anterior (paquet no registrat)</string>
+    <string name="ux_a_unknown">No es pot saber si la instal·lació s\'ha acabat. Comproveu-ne l\'estat o actualitzeu la llista d\'instal·lats abans de tornar-ho a provar. Si descarteu aquest avís, la instal·lació no es desfarà.</string>
+    <string name="ux_a_check_status">Comprova l\'estat</string>
+    <string name="ux_a_approve_retry">Aprova i torna-ho a provar</string>
+    <string name="ux_a_inspected">S\'ha inspeccionat el paquet. Reviseu-ne la versió abans d\'instal·lar-lo.</string>
+    <string name="ux_a_inspect_notice">Reviseu els detalls del paquet abans d\'instal·lar-lo.</string>
+    <string name="ux_a_phase_starting">S\'està preparant la instal·lació…</string>
+    <string name="ux_a_phase_installing">S\'està instal·lant el paquet…</string>
+    <string name="ux_a_phase_applying">S\'estan aplicant els canvis…</string>
+    <string name="ux_a_phase_cancelling">S\'està cancel·lant la instal·lació…</string>
+    <string name="ux_a_reason_required">La gestió de connectors necessita aquest component. No es pot desactivar ni suprimir.</string>
+    <string name="ux_a_reason_unaddressable">La configuració del harness no pot distingir aquesta entrada de les altres.</string>
+    <string name="ux_a_reason_missing">Aquest connector ja no és disponible. Actualitzeu la llista.</string>
+    <string name="ux_a_reason_spec">Introduïu un nom de paquet o una adreça vàlids.</string>
+    <string name="ux_a_reason_ambiguous">No s\'ha pogut identificar el paquet instal·lat. Actualitzeu la llista d\'instal·lats.</string>
+    <string name="ux_a_reason_bundle">Aquest paquet no conté cap bundle de connectors, per això no es pot gestionar aquí.</string>
+    <string name="ux_a_reason_removable">Aquest paquet pertany a un altre perfil o és necessari per a la gestió de connectors.</string>
+    <string name="ux_a_reason_stop">Atureu aquest perfil del harness i després desinstal·leu el paquet amb dsh plugin.</string>
+    <string name="ux_a_reason_in_use">Altres paràmetres fan servir els components d\'aquest bundle; desactiveu-los primer.</string>
+    <string name="ux_a_reason_approval">Els scripts pendents han canviat. Torneu a instal·lar per a revisar la nova llista d\'aprovació.</string>
+    <string name="ux_a_reason_version">Aquest connector no funciona amb aquesta versió del DSH. Instal·leu una versió compatible del connector.</string>
+    <plurals name="ux_a_days">
+        <item quantity="one">%1$s dia</item>
+        <item quantity="other">%1$s dies</item>
+    </plurals>
+    <plurals name="ux_a_hours">
+        <item quantity="one">%1$s hora</item>
+        <item quantity="other">%1$s hores</item>
+    </plurals>
+    <plurals name="ux_a_minutes">
+        <item quantity="one">%1$s minut</item>
+        <item quantity="other">%1$s minuts</item>
+    </plurals>
+    <plurals name="ux_a_seconds">
+        <item quantity="one">%1$s segon</item>
+        <item quantity="other">%1$s segons</item>
+    </plurals>
+    <plurals name="ux_a_records">
+        <item quantity="one">%1$s lliurament</item>
+        <item quantity="other">%1$s lliuraments</item>
+    </plurals>
+    <string name="ux_a_reason_installed">Aquest paquet ja està instal·lat. Feu servir «Actualitza» a la fila de la llista d\'instal·lats.</string>
+    <string name="ux_a_reason_network">No s\'ha pogut contactar amb l\'origen del paquet. Comproveu la connexió i torneu-ho a provar.</string>
+    <string name="ux_a_reason_package">Aquesta adreça no conté cap paquet. Comproveu el nom o el camí del paquet.</string>
+    <string name="ux_a_time">Hora</string>
+    <string name="ux_a_zone">Zona horària</string>
+    <string name="ux_a_save_error">No s\'ha pogut desar aquesta automatització. Actualitzeu la regla i torneu-ho a provar.</string>
+    <string name="ux_a_delete_error">No s\'ha pogut suprimir aquesta automatització. Actualitzeu la llista i torneu-ho a provar.</string>
+    <string name="ux_a_last_run">Darrera execució: %1$s</string>
+    <string name="plugins_filter_on">Activats %1$d</string>
+    <string name="plugins_filter_off">Desactivats %1$d</string>
+    <string name="plugins_count_on">%1$d&#160;de&#160;%2$d&#160;activats</string>
+    <string name="plugins_open_details">Obre els detalls</string>
+    <string name="plugins_more_matches">+%1$d més</string>
+    <string name="plugins_no_matches">Cap coincidència</string>
+    <string name="plugins_modules_need_bundle_on">Aquest bundle està desactivat. Activeu-lo per a activar-ne o desactivar-ne els mòduls un per un.</string>
+    <string name="plugins_modules_need_install">Aquest bundle no està instal·lat. Instal·leu-lo per a activar-ne o desactivar-ne els mòduls un per un.</string>
+</resources>

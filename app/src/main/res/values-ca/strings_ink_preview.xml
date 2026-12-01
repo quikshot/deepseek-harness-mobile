@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- File viewer: header and actions -->
+    <string name="preview_open_full">Vista prèvia completa</string>
+    <string name="preview_save_copy">Desa\'n una còpia</string>
+    <string name="preview_saved">S\'ha desat al dispositiu</string>
+    <string name="preview_save_failed">No s\'ha pogut desar el fitxer</string>
+    <string name="preview_copy_path">Copia el camí</string>
+    <string name="preview_refresh">Torna a carregar</string>
+    <string name="preview_more_actions">Més accions</string>
+    <string name="preview_kind_text">Text</string>
+    <string name="preview_kind_binary">Binari</string>
+    <!-- View modes -->
+    <string name="preview_mode_pretty">Amb format</string>
+    <string name="preview_mode_tree">Arbre</string>
+    <string name="preview_mode_raw">En brut</string>
+    <string name="preview_mode_table">Taula</string>
+    <!-- States -->
+    <string name="preview_too_large_title">Massa gran per a la vista prèvia</string>
+    <string name="preview_too_large_body">Aquest fitxer ocupa %1$s. Encara podeu desar-ne una còpia al dispositiu.</string>
+    <string name="preview_binary_title">No es pot mostrar aquest fitxer</string>
+    <string name="preview_binary_body">És un fitxer binari. Aquests en són els primers bytes. Deseu-ne una còpia per a obrir-lo en una altra aplicació.</string>
+    <string name="preview_hex_note">Els primers %1$s de %2$s</string>
+    <string name="preview_empty_file">Aquest fitxer és buit</string>
+    <string name="preview_cant_show_title">No es pot mostrar aquest fitxer</string>
+    <string name="preview_image_unsupported">Aquest telèfon no pot mostrar aquest tipus d\'imatge. Deseu-ne una còpia per a obrir-la en una altra aplicació.</string>
+    <string name="preview_media_unsupported">Aquest telèfon no pot reproduir aquest fitxer. Deseu-ne una còpia per a obrir-lo en una altra aplicació.</string>
+    <string name="preview_text_truncated">Es mostren els primers %1$s. Deseu-ne una còpia per a obtenir el fitxer complet.</string>
+    <string name="preview_json_invalid">Això no és un JSON vàlid</string>
+    <string name="preview_json_at">Línia %1$d, columna %2$d</string>
+    <string name="preview_json_at_line">Línia %1$d</string>
+    <string name="preview_notebook_invalid">No sembla un notebook</string>
+    <string name="preview_output_hidden">Aquesta sortida no es pot mostrar aquí</string>
+    <string name="preview_table_truncated">Es mostren %1$d de %2$d files</string>
+    <string name="preview_table_summary">Files: %1$d · Columnes: %2$d</string>
+    <string name="preview_table_partial">Files carregades fins ara: %1$d</string>
+    <!-- Text viewer -->
+    <string name="preview_wrap">Ajusta les línies</string>
+    <string name="preview_line_numbers">Números de línia</string>
+    <string name="preview_find">Cerca al fitxer</string>
+    <string name="preview_find_placeholder">Cerca</string>
+    <string name="preview_find_none">Cap coincidència</string>
+    <string name="preview_find_next">Coincidència següent</string>
+    <string name="preview_find_previous">Coincidència anterior</string>
+    <string name="preview_find_partial">Només es cerca la part carregada fins ara</string>
+    <string name="preview_expand">Expandeix</string>
+    <string name="preview_collapse">Replega</string>
+    <string name="preview_json_more">Més files no mostrades: %1$s</string>
+    <!-- Image, PDF and media viewers -->
+    <string name="preview_zoom_in">Apropa</string>
+    <string name="preview_zoom_out">Allunya</string>
+    <string name="preview_fit">Ajusta a la pantalla</string>
+    <string name="preview_fill">Emplena la pantalla</string>
+    <string name="preview_prev_page">Pàgina anterior</string>
+    <string name="preview_next_page">Pàgina següent</string>
+    <string name="preview_pdf_pages">Pàgines: %1$d</string>
+    <string name="preview_play">Reprodueix</string>
+    <string name="preview_pause">Pausa</string>
+    <string name="preview_seek">Posició de reproducció</string>
+    <!-- Archives and fonts -->
+    <string name="preview_archive_summary">Elements: %1$d</string>
+    <string name="preview_archive_truncated">Es mostren els primers %1$d elements</string>
+    <string name="preview_archive_failed">No s\'ha pogut llegir aquest fitxer comprimit</string>
+    <string name="preview_font_failed">No s\'ha pogut carregar aquest tipus de lletra</string>
+</resources>
