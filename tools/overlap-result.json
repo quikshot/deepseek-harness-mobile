@@ -1,0 +1,4372 @@
+{
+ "counts": {
+  "app_strings": 1521,
+  "app_plurals": 10,
+  "shared_strings": 667,
+  "shared_plurals": 25,
+  "mobile_total_keys": 2113,
+  "mobile_compared": 2081,
+  "dsh_ui_files": 73,
+  "dsh_meta_dirs": 297,
+  "dsh_ui_en": 3042,
+  "dsh_md_en": 406,
+  "exact_ui": 423,
+  "near_ui": 169,
+  "exact_md": 3,
+  "near_md": 19,
+  "exact_all": 425,
+  "near_all": 171,
+  "reusable": 596,
+  "reusable_ca": 596,
+  "dsh_ui_ca_total": "3465/3613",
+  "dsh_md_ca_total": "222/424"
+ },
+ "exact": [
+  [
+   "common_cancel",
+   "Cancel",
+   "ui-plugin-manager.cancel",
+   "Cancel",
+   "Cancel·la"
+  ],
+  [
+   "common_save",
+   "Save",
+   "ui-settings-subagent.save",
+   "Save",
+   "Desa"
+  ],
+  [
+   "common_delete",
+   "Delete",
+   "schedule.catalog.delete.action",
+   "Delete",
+   "Suprimeix"
+  ],
+  [
+   "common_copy",
+   "Copy",
+   "ui-plugin-manager.terminalCopy",
+   "Copy",
+   "Copia"
+  ],
+  [
+   "common_copied",
+   "Copied",
+   "ui-plugin-manager.terminalCopied",
+   "Copied",
+   "Copiat"
+  ],
+  [
+   "common_retry",
+   "Retry",
+   "ui-plugin-manager.retry",
+   "Retry",
+   "Torna-ho a provar"
+  ],
+  [
+   "common_search",
+   "Search",
+   "conversation.tool.title.search",
+   "Search",
+   "Cerca"
+  ],
+  [
+   "common_loading",
+   "Loading…",
+   "ui-input-trigger.loading",
+   "Loading…",
+   "S'està carregant…"
+  ],
+  [
+   "common_connected",
+   "Connected",
+   "ui-settings-general.connection.connected",
+   "Connected",
+   "Connectat"
+  ],
+  [
+   "common_offline",
+   "Offline",
+   "liveshare.dialog.share.offline",
+   "Offline",
+   "Fora de línia"
+  ],
+  [
+   "common_close",
+   "Close",
+   "session-log-download.dialog.close",
+   "Close",
+   "Tanca"
+  ],
+  [
+   "common_back",
+   "Back",
+   "ui-sidebar-browser.back",
+   "Back",
+   "Enrere"
+  ],
+  [
+   "common_rename",
+   "Rename",
+   "ui-workspace.rename",
+   "Rename",
+   "Canvia el nom"
+  ],
+  [
+   "common_archive",
+   "Archive",
+   "ui-workspace.actions.archive",
+   "Archive",
+   "Arxiva"
+  ],
+  [
+   "common_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "common_none",
+   "None",
+   "conversation.detail.none",
+   "None",
+   "Cap"
+  ],
+  [
+   "common_remove",
+   "Remove",
+   "ui-plugin-market.removeSource",
+   "Remove",
+   "Elimina"
+  ],
+  [
+   "common_unavailable",
+   "Unavailable",
+   "conversation.detail.status.unavailable",
+   "Unavailable",
+   "No disponible"
+  ],
+  [
+   "connect_sign_in",
+   "Sign in",
+   "ui-settings-account.signIn",
+   "Sign in",
+   "Inicia la sessió"
+  ],
+  [
+   "connect_checking",
+   "Checking…",
+   "ui-plugin-manager.installChecking",
+   "Checking…",
+   "S'està comprovant…"
+  ],
+  [
+   "chatlist_archived",
+   "Archived",
+   "ui-workspace.row.archived",
+   "Archived",
+   "Arxivada"
+  ],
+  [
+   "chatlist_session_rename",
+   "Rename session",
+   "ui-workspace.rename.session.title",
+   "Rename session",
+   "Canvia el nom de la sessió"
+  ],
+  [
+   "chatlist_session_fork",
+   "Fork session",
+   "ui-workspace.menu.fork",
+   "Fork session",
+   "Bifurca la sessió"
+  ],
+  [
+   "chatlist_session_archive",
+   "Archive session",
+   "ui-workspace.menu.archiveSession",
+   "Archive session",
+   "Arxiva la sessió"
+  ],
+  [
+   "chat_composer_fullscreen_title",
+   "Message",
+   "conversation.detail.field.message",
+   "Message",
+   "Missatge"
+  ],
+  [
+   "chat_composer_send",
+   "Send message",
+   "conversation.input.send",
+   "Send message",
+   "Envia el missatge"
+  ],
+  [
+   "chat_composer_commands",
+   "Commands",
+   "ui-input-trigger.command",
+   "Commands",
+   "Comandes"
+  ],
+  [
+   "chat_export",
+   "Download session log",
+   "session-log-download.menu.download",
+   "Download session log",
+   "Baixa el registre de la sessió"
+  ],
+  [
+   "chat_stats_turns",
+   "%1$d turns · %2$d steps",
+   "stats.summary",
+   "{turns} turns · {steps} steps",
+   "{turns} torns · {steps} passos"
+  ],
+  [
+   "chat_composer_queue",
+   "Queue",
+   "conversation.settings.enter.queue",
+   "Queue",
+   "Cua"
+  ],
+  [
+   "chat_composer_steer",
+   "Steer",
+   "conversation.settings.enter.steer",
+   "Steer",
+   "Conducció"
+  ],
+  [
+   "chat_composer_stop",
+   "Stop",
+   "cordis.action.stop",
+   "Stop",
+   "Atura"
+  ],
+  [
+   "chat_stopped",
+   "Stopped",
+   "conversation.bash.stopped",
+   "Stopped",
+   "Aturat"
+  ],
+  [
+   "chat_context_title",
+   "Context",
+   "conversation.detail.field.context",
+   "Context",
+   "Context"
+  ],
+  [
+   "chat_context_system",
+   "System",
+   "ui-theme.appearance.system",
+   "System",
+   "Del sistema"
+  ],
+  [
+   "chat_context_tools",
+   "Tools",
+   "trajectory.column.tools",
+   "Tools",
+   "Eines"
+  ],
+  [
+   "chat_context_messages",
+   "Messages",
+   "conversation.context.messages",
+   "Messages",
+   "Missatges"
+  ],
+  [
+   "chat_details_title",
+   "Details",
+   "ui-plugin-manager.versionsDetails",
+   "Details",
+   "Detalls"
+  ],
+  [
+   "chat_input_placeholder",
+   "Input",
+   "trajectory.column.input",
+   "Input",
+   "Entrada"
+  ],
+  [
+   "goal_title",
+   "Goal",
+   "trajectory.source.goal",
+   "Goal",
+   "Objectiu"
+  ],
+  [
+   "permission_preset",
+   "Permission",
+   "ui-commands.label.permission",
+   "Permission",
+   "Permisos"
+  ],
+  [
+   "questions_submitting",
+   "Submitting…",
+   "forgePanel.review.submitting",
+   "Submitting…",
+   "S'està enviant…"
+  ],
+  [
+   "subagents_title",
+   "Subagents",
+   "ui-input-trigger.subagent",
+   "Subagents",
+   "Subagents"
+  ],
+  [
+   "subagents_empty",
+   "No subagents",
+   "subagent.section.empty",
+   "No subagents",
+   "Cap subagent"
+  ],
+  [
+   "subagents_running",
+   "Running",
+   "conversation.detail.status.running",
+   "Running",
+   "En execució"
+  ],
+  [
+   "subagents_inactive",
+   "Inactive",
+   "conversation.detail.status.inactive",
+   "Inactive",
+   "No actiu"
+  ],
+  [
+   "jobs_title",
+   "Background jobs",
+   "job.list.aria",
+   "Background jobs",
+   "Feines en segon pla"
+  ],
+  [
+   "jobs_running",
+   "Running",
+   "conversation.detail.status.running",
+   "Running",
+   "En execució"
+  ],
+  [
+   "jobs_completed",
+   "Completed",
+   "conversation.todo.status.completed",
+   "Completed",
+   "Completada"
+  ],
+  [
+   "jobs_failed",
+   "Failed",
+   "conversation.detail.status.failed",
+   "Failed",
+   "Ha fallat"
+  ],
+  [
+   "workflow_members",
+   "%1$d members",
+   "workflowRun.run.members.other",
+   "{count} members",
+   "{count} membres"
+  ],
+  [
+   "workflow_running",
+   "Running",
+   "conversation.detail.status.running",
+   "Running",
+   "En execució"
+  ],
+  [
+   "workflow_completed",
+   "Completed",
+   "conversation.todo.status.completed",
+   "Completed",
+   "Completada"
+  ],
+  [
+   "workflow_failed",
+   "Failed",
+   "conversation.detail.status.failed",
+   "Failed",
+   "Ha fallat"
+  ],
+  [
+   "skills_title",
+   "Skills",
+   "ui-input-trigger.skill",
+   "Skills",
+   "Habilitats"
+  ],
+  [
+   "models_title",
+   "Models",
+   "ui-settings-models.nav",
+   "Models",
+   "Models"
+  ],
+  [
+   "presets_title",
+   "Agent presets",
+   "ui-agent-preset.nav",
+   "Agent presets",
+   "Configuracions predefinides d'agent"
+  ],
+  [
+   "presets_default",
+   "Default",
+   "ui-theme.fontFamily.placeholder",
+   "Default",
+   "Per defecte"
+  ],
+  [
+   "presets_system",
+   "Built-in",
+   "ui-agent-preset.builtInGroup",
+   "Built-in",
+   "Integrades"
+  ],
+  [
+   "presets_user",
+   "Custom",
+   "conversation.detail.schedule.custom",
+   "Custom",
+   "Personalitzada"
+  ],
+  [
+   "settings_title",
+   "Settings",
+   "ui-settings-account.settings",
+   "Settings",
+   "Configuració"
+  ],
+  [
+   "settings_general",
+   "General",
+   "ui-settings-general.general.nav",
+   "General",
+   "General"
+  ],
+  [
+   "settings_chat",
+   "Chat",
+   "subagent.sidebar.chat",
+   "Chat",
+   "Xat"
+  ],
+  [
+   "work_steps_compact",
+   "Compact",
+   "ui-commands.label.compact",
+   "Compact",
+   "Comprimir"
+  ],
+  [
+   "settings_plugins",
+   "Plugins",
+   "ui-plugin-manager.panel",
+   "Plugins",
+   "Connectors"
+  ],
+  [
+   "settings_appearance",
+   "Appearance",
+   "ui-theme.appearance.title",
+   "Appearance",
+   "Aparença"
+  ],
+  [
+   "settings_appearance_light",
+   "Light",
+   "ui-theme.appearance.light",
+   "Light",
+   "Clar"
+  ],
+  [
+   "settings_appearance_dark",
+   "Dark",
+   "ui-theme.appearance.dark",
+   "Dark",
+   "Fosc"
+  ],
+  [
+   "settings_appearance_system",
+   "System",
+   "ui-theme.appearance.system",
+   "System",
+   "Del sistema"
+  ],
+  [
+   "settings_connection_status",
+   "Status",
+   "conversation.detail.state",
+   "Status",
+   "Estat"
+  ],
+  [
+   "settings_language_system",
+   "System default",
+   "voice-input.systemMicrophone",
+   "System default",
+   "Predeterminat del sistema"
+  ],
+  [
+   "settings_data",
+   "Data",
+   "conversation.detail.field.data",
+   "Data",
+   "Dades"
+  ],
+  [
+   "notif_open",
+   "Open",
+   "open-in-app.path.open",
+   "Open",
+   "Obre"
+  ],
+  [
+   "trajectory_title",
+   "Trajectory",
+   "trajectory.view.trajectory",
+   "Trajectory",
+   "Trajectòria"
+  ],
+  [
+   "trajectory_tab_raw",
+   "Raw",
+   "trajectory.tab.raw",
+   "Raw",
+   "En brut"
+  ],
+  [
+   "trajectory_tab_usage",
+   "Usage",
+   "trajectory.tab.usage",
+   "Usage",
+   "Ús"
+  ],
+  [
+   "trajectory_turn",
+   "Turn %1$d",
+   "trajectory.turn.label",
+   "Turn {turn}",
+   "Torn {turn}"
+  ],
+  [
+   "plugins_enabled",
+   "Enabled",
+   "conversation.detail.schedule.active",
+   "Enabled",
+   "Activada"
+  ],
+  [
+   "plugins_disabled",
+   "Disabled",
+   "ui-settings-plugin-inventory.disabledTag",
+   "Disabled",
+   "Desactivat"
+  ],
+  [
+   "plugins_phase_pending",
+   "Waiting for dependencies",
+   "ui-plugin-manager.rowPhasePending",
+   "Waiting for dependencies",
+   "En espera de dependències"
+  ],
+  [
+   "plugins_phase_loading",
+   "Loading",
+   "ui-plugin-manager.rowPhaseLoading",
+   "Loading",
+   "S'està carregant"
+  ],
+  [
+   "plugins_phase_failed",
+   "Failed to load",
+   "ui-agent-preset.brokenBadge",
+   "Failed to load",
+   "No s'ha pogut carregar"
+  ],
+  [
+   "plugins_phase_unloading",
+   "Unloading",
+   "ui-plugin-manager.rowPhaseUnloading",
+   "Unloading",
+   "S'està descarregant"
+  ],
+  [
+   "update_available_title",
+   "Update available",
+   "ui-plugin-manager.statusUpdateAvailable",
+   "Update available",
+   "Actualització disponible"
+  ],
+  [
+   "update_later",
+   "Later",
+   "voice-input.setupPrompt.later",
+   "Later",
+   "Més tard"
+  ],
+  [
+   "scan_camera_settings",
+   "Open settings",
+   "ui-settings-general.shortcut.open",
+   "Open settings",
+   "Obre la configuració"
+  ],
+  [
+   "archived_restore",
+   "Restore",
+   "forgePanel.checkout.restore",
+   "Restore",
+   "Restaura"
+  ],
+  [
+   "panel_workspace",
+   "Workspace",
+   "reference.crumb.root",
+   "Workspace",
+   "Espai de treball"
+  ],
+  [
+   "panel_files",
+   "Files",
+   "open-in-app.app.filemanager",
+   "Files",
+   "Fitxers"
+  ],
+  [
+   "panel_preview",
+   "Preview",
+   "conversation.hero.preview",
+   "Preview",
+   "Previsualització"
+  ],
+  [
+   "panel_terminal",
+   "Terminal",
+   "open-in-app.app.terminal",
+   "Terminal",
+   "Terminal"
+  ],
+  [
+   "panel_root",
+   "Root",
+   "conversation.detail.field.root",
+   "Root",
+   "Arrel"
+  ],
+  [
+   "panel_more",
+   "Load more",
+   "ui-sidebar-documentpreview.loadMore",
+   "Load more",
+   "Carrega'n més"
+  ],
+  [
+   "terminal_shell",
+   "Shell",
+   "ui-settings-shell.title",
+   "Shell",
+   "Shell"
+  ],
+  [
+   "terminal_new",
+   "New terminal",
+   "ui-sidebar-terminal.new",
+   "New terminal",
+   "Nou terminal"
+  ],
+  [
+   "terminal_readonly",
+   "Read only",
+   "liveshare.dialog.sessionMode.view",
+   "Read only",
+   "Només lectura"
+  ],
+  [
+   "terminal_control",
+   "Take control",
+   "ui-sidebar-terminal.control",
+   "Take control",
+   "Agafa el control"
+  ],
+  [
+   "feedback_send",
+   "Submit feedback",
+   "ui-message-feedback.dialog.title",
+   "Submit feedback",
+   "Envia els comentaris"
+  ],
+  [
+   "harness_prompt",
+   "Instructions",
+   "skill.row.instructions",
+   "Instructions",
+   "Instruccions"
+  ],
+  [
+   "harness_at",
+   "Once",
+   "conversation.detail.schedule.once",
+   "Once",
+   "Un cop"
+  ],
+  [
+   "harness_more",
+   "Load earlier",
+   "stats.loadOlder",
+   "Load earlier",
+   "Carrega els anteriors"
+  ],
+  [
+   "harness_active",
+   "Active",
+   "conversation.detail.goal.active",
+   "Active",
+   "Actiu"
+  ],
+  [
+   "harness_inactive",
+   "Inactive",
+   "conversation.detail.status.inactive",
+   "Inactive",
+   "No actiu"
+  ],
+  [
+   "harness_inspect",
+   "Inspect",
+   "conversation.row.inspect",
+   "Inspect",
+   "Inspecciona"
+  ],
+  [
+   "harness_automation_all",
+   "All",
+   "ui-plugin-market.allCategories",
+   "All",
+   "Totes"
+  ],
+  [
+   "rewind_impact_delete",
+   "Delete %1$s",
+   "ui-settings-models.removeProvider",
+   "Delete {provider}",
+   "Elimina {provider}"
+  ],
+  [
+   "command_popup_no_matches",
+   "No matches",
+   "ui-sidebar-files.search.empty",
+   "No matches",
+   "Cap coincidència"
+  ],
+  [
+   "details_section_host",
+   "Host",
+   "cordis.body.hostCode",
+   "Host",
+   "Amfitrió"
+  ],
+  [
+   "chat_model_label",
+   "Model",
+   "conversation.detail.field.model",
+   "Model",
+   "Model"
+  ],
+  [
+   "connect_loopback_down",
+   "Not running",
+   "ui-plugin-manager.statusNotRunning",
+   "Not running",
+   "No s'executa"
+  ],
+  [
+   "connect_loopback_ready",
+   "Ready",
+   "conversation.detail.status.ready",
+   "Ready",
+   "Preparat"
+  ],
+  [
+   "chat_history_title",
+   "History",
+   "liveshare.manage.history",
+   "History",
+   "Historial"
+  ],
+  [
+   "chat_history_image",
+   "Image",
+   "conversation.image.label",
+   "Image",
+   "Imatge"
+  ],
+  [
+   "hold_file_actions",
+   "File actions",
+   "packages/client/ui-file-actions/locale/meta.title",
+   "File actions",
+   "Accions de fitxers"
+  ],
+  [
+   "hold_copy_output",
+   "Copy output",
+   "trajectory.code.copyOutput",
+   "Copy output",
+   "Copia la sortida"
+  ],
+  [
+   "quota_title",
+   "Usage",
+   "trajectory.tab.usage",
+   "Usage",
+   "Ús"
+  ],
+  [
+   "quota_checking",
+   "Checking…",
+   "ui-plugin-manager.installChecking",
+   "Checking…",
+   "S'està comprovant…"
+  ],
+  [
+   "quota_session_title",
+   "This session",
+   "cordis.panel.group.current",
+   "This session",
+   "Aquesta sessió"
+  ],
+  [
+   "quota_tokens_input",
+   "Input",
+   "trajectory.column.input",
+   "Input",
+   "Entrada"
+  ],
+  [
+   "quota_tokens_output",
+   "Output",
+   "trajectory.column.output",
+   "Output",
+   "Sortida"
+  ],
+  [
+   "quota_rate_short",
+   "Rate limited",
+   "ui-settings-models.retryCodeRateLimit",
+   "Rate limited",
+   "Limit de sol·licituds"
+  ],
+  [
+   "permission_preset_workspace_write",
+   "Workspace Write",
+   "ui-permission-presets.preset.workspaceWrite",
+   "Workspace Write",
+   "Escriptura a l'espai de treball"
+  ],
+  [
+   "shortcuts_group_sessions",
+   "Sessions",
+   "reference.section.sessions",
+   "Sessions",
+   "Sessions"
+  ],
+  [
+   "shortcuts_group_general",
+   "General",
+   "ui-settings-general.general.nav",
+   "General",
+   "General"
+  ],
+  [
+   "shortcuts_send",
+   "Send message",
+   "conversation.input.send",
+   "Send message",
+   "Envia el missatge"
+  ],
+  [
+   "shortcuts_newline",
+   "New line",
+   "conversation.shortcut.newline",
+   "New line",
+   "Línia nova"
+  ],
+  [
+   "shortcuts_new_session",
+   "New session",
+   "ui-sidebar.session.new.label",
+   "New session",
+   "Nova sessió"
+  ],
+  [
+   "shortcuts_search_sessions",
+   "Search sessions",
+   "conversation.tool.title.searchSessions",
+   "Search sessions",
+   "Cerca sessions"
+  ],
+  [
+   "shortcuts_settings",
+   "Open settings",
+   "ui-settings-general.shortcut.open",
+   "Open settings",
+   "Obre la configuració"
+  ],
+  [
+   "acct_title",
+   "Account",
+   "ui-settings-account.nav",
+   "Account",
+   "Compte"
+  ],
+  [
+   "acct_signed_out_title",
+   "Not signed in",
+   "ui-settings-account.signedOut",
+   "Not signed in",
+   "Sessió no iniciada"
+  ],
+  [
+   "acct_sign_in",
+   "Sign in",
+   "ui-settings-account.signIn",
+   "Sign in",
+   "Inicia la sessió"
+  ],
+  [
+   "acct_sign_in_again",
+   "Sign in again",
+   "ui-settings-account.retry",
+   "Sign in again",
+   "Torna a iniciar la sessió"
+  ],
+  [
+   "acct_check_again",
+   "Check again",
+   "ui-plugin-manager.versionsRecheck",
+   "Check again",
+   "Torna-ho a comprovar"
+  ],
+  [
+   "acct_progress_starting",
+   "Starting sign-in…",
+   "liveshare.dialog.identity.loginOpening",
+   "Starting sign-in…",
+   "S'està iniciant la sessió…"
+  ],
+  [
+   "acct_open_browser",
+   "Open browser",
+   "ui-settings-account.open",
+   "Open browser",
+   "Obre el navegador"
+  ],
+  [
+   "acct_copy_link",
+   "Copy sign-in link",
+   "ui-settings-account.copyLink",
+   "Copy sign-in link",
+   "Copia l'enllaç d'inici de sessió"
+  ],
+  [
+   "acct_link_copied",
+   "Link copied",
+   "ui-settings-account.copiedLink",
+   "Link copied",
+   "S'ha copiat l'enllaç"
+  ],
+  [
+   "acct_try_again",
+   "Try again",
+   "client-ui-plugin-recommendations.retryLookup",
+   "Try again",
+   "Torna-ho a provar"
+  ],
+  [
+   "acct_signed_in",
+   "Signed in",
+   "ui-settings-models.accountSignedIn",
+   "Signed in",
+   "Sessió iniciada"
+  ],
+  [
+   "acct_name_fallback",
+   "DeepSeek account",
+   "packages/credentials/deepseek-account/locale/meta.title",
+   "DeepSeek account",
+   "Compte de DeepSeek"
+  ],
+  [
+   "acct_sign_out",
+   "Sign out",
+   "ui-settings-account.signOut",
+   "Sign out",
+   "Tanca la sessió"
+  ],
+  [
+   "team_member_idle",
+   "Idle",
+   "conversation.detail.status.idle",
+   "Idle",
+   "Inactiu"
+  ],
+  [
+   "team_group_in_progress",
+   "In progress",
+   "conversation.todo.status.inProgress",
+   "In progress",
+   "En curs"
+  ],
+  [
+   "team_group_other",
+   "Other",
+   "ui-message-feedback.category.other",
+   "Other",
+   "Altres"
+  ],
+  [
+   "team_group_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "team_task_state_line",
+   "%1$s · %2$s",
+   "ui-plugin-market.entryMeta",
+   "{version} · {date}",
+   "{version} · {date}"
+  ],
+  [
+   "balance_currency_off",
+   "Off",
+   "ui-plugin-manager.partOff",
+   "Off",
+   "Desactivat"
+  ],
+  [
+   "browser_tab",
+   "Browser",
+   "ui-sidebar-browser.type.label",
+   "Browser",
+   "Navegador"
+  ],
+  [
+   "browser_forward",
+   "Forward",
+   "ui-sidebar-browser.forward",
+   "Forward",
+   "Endavant"
+  ],
+  [
+   "browser_reload",
+   "Reload",
+   "ui-model-selection.action.reload",
+   "Reload",
+   "Torna a carregar"
+  ],
+  [
+   "browser_open_external",
+   "Open in browser",
+   "forgePanel.change.view",
+   "Open in browser",
+   "Obre en el navegador"
+  ],
+  [
+   "browser_copy_link",
+   "Copy link",
+   "liveshare.dialog.copy",
+   "Copy link",
+   "Copia l'enllaç"
+  ],
+  [
+   "browser_other_app_open",
+   "Open",
+   "open-in-app.path.open",
+   "Open",
+   "Obre"
+  ],
+  [
+   "browser_dismiss_notice",
+   "Dismiss",
+   "liveshare.viewer.dismiss",
+   "Dismiss",
+   "Descarta"
+  ],
+  [
+   "haptics_strength_light",
+   "Light",
+   "ui-theme.appearance.light",
+   "Light",
+   "Clar"
+  ],
+  [
+   "haptics_try_reject",
+   "Reject",
+   "ui-approval.reject",
+   "Reject",
+   "Rebutja"
+  ],
+  [
+   "haptics_system_open",
+   "Open settings",
+   "ui-settings-general.shortcut.open",
+   "Open settings",
+   "Obre la configuració"
+  ],
+  [
+   "hs_page_shell",
+   "Shell",
+   "ui-settings-shell.title",
+   "Shell",
+   "Shell"
+  ],
+  [
+   "hs_page_subagents",
+   "Subagents",
+   "ui-input-trigger.subagent",
+   "Subagents",
+   "Subagents"
+  ],
+  [
+   "hs_page_agent_loop",
+   "Agent loop",
+   "ui-settings-agent-loop.title",
+   "Agent loop",
+   "Bucle de l'agent"
+  ],
+  [
+   "hs_page_session_log",
+   "Session log",
+   "session-inspector.tab.title",
+   "Session log",
+   "Registre de la sessió"
+  ],
+  [
+   "hs_reset",
+   "Reset to default",
+   "ui-settings-subagent.reset",
+   "Reset to default",
+   "Restableix el valor per defecte"
+  ],
+  [
+   "hs_remove",
+   "Remove",
+   "ui-plugin-market.removeSource",
+   "Remove",
+   "Elimina"
+  ],
+  [
+   "hs_remove_item",
+   "Remove %1$s",
+   "ui-plugin-market.removeSourceNamed",
+   "Remove {url}",
+   "Elimina {url}"
+  ],
+  [
+   "hs_add",
+   "Add",
+   "ui-plugin-market.addSource",
+   "Add",
+   "Afegeix"
+  ],
+  [
+   "hs_f_parallel",
+   "Parallel tool calls",
+   "ui-settings-agent-loop.maxParallel",
+   "Parallel tool calls",
+   "Crides d'eines paral·leles"
+  ],
+  [
+   "hs_sec_limits",
+   "Limits",
+   "ui-settings-subagent.subagentLimitsTitle",
+   "Limits",
+   "Límits"
+  ],
+  [
+   "hs_models_list_label",
+   "Models agents may choose",
+   "ui-settings-subagent.subagentModelSelectionAllowed",
+   "Models agents may choose",
+   "Models que els agents poden triar"
+  ],
+  [
+   "hs_f_count",
+   "Results per search",
+   "ui-settings-web-search.count",
+   "Results per search",
+   "Resultats per cerca"
+  ],
+  [
+   "hs_err_number",
+   "Enter a number.",
+   "ui-settings-models.retryValueNumber",
+   "Enter a number.",
+   "Introduïu un número."
+  ],
+  [
+   "hs_err_whole",
+   "Enter a whole number.",
+   "ui-settings-models.retryValueInteger",
+   "Enter a whole number.",
+   "Introduïu un nombre enter."
+  ],
+  [
+   "ink_chat_more",
+   "More",
+   "ui-plugin-manager.moreAction",
+   "More",
+   "Més"
+  ],
+  [
+   "ink_files_search_files",
+   "Search files",
+   "ui-sidebar-files.search.placeholder",
+   "Search files",
+   "Cerqueu fitxers"
+  ],
+  [
+   "ink_files_no_matches",
+   "No matching files",
+   "forgePanel.diff.noMatchingFiles",
+   "No matching files",
+   "No hi ha cap fitxer que hi coincideixi"
+  ],
+  [
+   "ink_files_source",
+   "Source",
+   "conversation.detail.field.source",
+   "Source",
+   "Font"
+  ],
+  [
+   "ink_files_output",
+   "Output",
+   "trajectory.column.output",
+   "Output",
+   "Sortida"
+  ],
+  [
+   "ink_files_key_tab",
+   "Tab",
+   "ui-input-trigger.drill.key",
+   "Tab",
+   "Tab"
+  ],
+  [
+   "ink_panel_model_title",
+   "Model",
+   "conversation.detail.field.model",
+   "Model",
+   "Model"
+  ],
+  [
+   "ink_panel_effort_default",
+   "Default",
+   "ui-theme.fontFamily.placeholder",
+   "Default",
+   "Per defecte"
+  ],
+  [
+   "preview_copy_path",
+   "Copy path",
+   "forgePanel.diff.copyPath",
+   "Copy path",
+   "Copia el camí"
+  ],
+  [
+   "preview_refresh",
+   "Refresh",
+   "ui-plugin-manager.refresh",
+   "Refresh",
+   "Actualitza"
+  ],
+  [
+   "preview_more_actions",
+   "More actions",
+   "conversation.header.more",
+   "More actions",
+   "Més accions"
+  ],
+  [
+   "preview_kind_text",
+   "Text",
+   "ui-settings-models.modelInputText",
+   "Text",
+   "Text"
+  ],
+  [
+   "preview_kind_binary",
+   "Binary",
+   "forgePanel.diff.binaryLabel",
+   "Binary",
+   "Binari"
+  ],
+  [
+   "preview_mode_raw",
+   "Raw",
+   "trajectory.tab.raw",
+   "Raw",
+   "En brut"
+  ],
+  [
+   "preview_json_at",
+   "Line %1$d, column %2$d",
+   "conversation.detail.location",
+   "Line {line}, column {column}",
+   "Línia {line}, columna {column}"
+  ],
+  [
+   "preview_wrap",
+   "Wrap lines",
+   "trajectory.record.wrapLines",
+   "Wrap lines",
+   "Ajusta les línies"
+  ],
+  [
+   "preview_find_none",
+   "No matches",
+   "ui-sidebar-files.search.empty",
+   "No matches",
+   "Cap coincidència"
+  ],
+  [
+   "preview_expand",
+   "Expand",
+   "ui-user-questions.text.expand",
+   "Expand",
+   "Amplia"
+  ],
+  [
+   "preview_collapse",
+   "Collapse",
+   "ui-plugin-manager.versionsCollapse",
+   "Collapse",
+   "Recolgeix"
+  ],
+  [
+   "appearance_text_size_compact",
+   "Compact",
+   "ui-commands.label.compact",
+   "Compact",
+   "Comprimir"
+  ],
+  [
+   "appearance_text_size_default",
+   "Default",
+   "ui-theme.fontFamily.placeholder",
+   "Default",
+   "Per defecte"
+  ],
+  [
+   "appearance_accent_custom",
+   "Custom",
+   "conversation.detail.schedule.custom",
+   "Custom",
+   "Personalitzada"
+  ],
+  [
+   "appearance_custom_preview",
+   "Preview",
+   "conversation.hero.preview",
+   "Preview",
+   "Previsualització"
+  ],
+  [
+   "appearance_custom_apply",
+   "Apply",
+   "ui-settings-models.apply",
+   "Apply",
+   "Aplica"
+  ],
+  [
+   "models_status_ready",
+   "Ready",
+   "conversation.detail.status.ready",
+   "Ready",
+   "Preparat"
+  ],
+  [
+   "models_status_signed_in",
+   "Signed in",
+   "ui-settings-models.accountSignedIn",
+   "Signed in",
+   "Sessió iniciada"
+  ],
+  [
+   "models_key_label",
+   "API key",
+   "ui-settings-web-search.credential",
+   "API key",
+   "Clau de l'API"
+  ],
+  [
+   "models_endpoint_label",
+   "Base URL",
+   "ui-settings-web-search.baseUrl",
+   "Base URL",
+   "URL base"
+  ],
+  [
+   "models_save",
+   "Save",
+   "ui-settings-subagent.save",
+   "Save",
+   "Desa"
+  ],
+  [
+   "models_saving",
+   "Saving…",
+   "ui-settings-subagent.saving",
+   "Saving…",
+   "S'està desant…"
+  ],
+  [
+   "models_checking",
+   "Checking…",
+   "ui-plugin-manager.installChecking",
+   "Checking…",
+   "S'està comprovant…"
+  ],
+  [
+   "runtime_section_commands",
+   "Commands",
+   "ui-input-trigger.command",
+   "Commands",
+   "Comandes"
+  ],
+  [
+   "cmdperm_later",
+   "Later",
+   "voice-input.setupPrompt.later",
+   "Later",
+   "Més tard"
+  ],
+  [
+   "approval_show_less",
+   "Show less",
+   "ui-workspace.sessions.collapse",
+   "Show less",
+   "Mostra'n menys"
+  ],
+  [
+   "market_view_discover",
+   "Discover",
+   "ui-plugin-market.title",
+   "Discover",
+   "Descobreix"
+  ],
+  [
+   "market_filter_all",
+   "All",
+   "ui-plugin-market.allCategories",
+   "All",
+   "Totes"
+  ],
+  [
+   "market_show_more",
+   "Show more",
+   "ui-plugin-market.showMore",
+   "Show more",
+   "Mostra'n més"
+  ],
+  [
+   "market_state_update",
+   "Update available",
+   "ui-plugin-manager.statusUpdateAvailable",
+   "Update available",
+   "Actualització disponible"
+  ],
+  [
+   "market_install",
+   "Install",
+   "ui-plugin-manager.installRun",
+   "Install",
+   "Instal·la"
+  ],
+  [
+   "market_open_in_browser",
+   "Open in browser",
+   "forgePanel.change.view",
+   "Open in browser",
+   "Obre en el navegador"
+  ],
+  [
+   "market_fact_homepage",
+   "Homepage",
+   "ui-plugin-market.factHomepage",
+   "Homepage",
+   "Pàgina principal"
+  ],
+  [
+   "market_fact_source_code",
+   "Source code",
+   "ui-plugin-market.factSourceCode",
+   "Source code",
+   "Codi font"
+  ],
+  [
+   "market_fact_package",
+   "Package",
+   "ui-plugin-market.factPackage",
+   "Package",
+   "Paquet"
+  ],
+  [
+   "market_fact_registry",
+   "Registry",
+   "ui-plugin-manager.registryToggle",
+   "Registry",
+   "Registre"
+  ],
+  [
+   "market_fact_repository",
+   "Repository",
+   "ui-plugin-market.factRepository",
+   "Repository",
+   "Repositori"
+  ],
+  [
+   "market_fact_commit",
+   "Commit",
+   "ui-plugin-market.factCommit",
+   "Commit",
+   "Commit"
+  ],
+  [
+   "market_fact_published",
+   "Published",
+   "ui-plugin-market.factPublished",
+   "Published",
+   "Publicat"
+  ],
+  [
+   "market_fact_category",
+   "Category",
+   "ui-plugin-market.factCategory",
+   "Category",
+   "Categoria"
+  ],
+  [
+   "preset_comp_state_off",
+   "Off",
+   "ui-plugin-manager.partOff",
+   "Off",
+   "Desactivat"
+  ],
+  [
+   "preset_comp_state_conditional",
+   "Conditional",
+   "ui-settings-plugin-inventory.conditionalTag",
+   "Conditional",
+   "Condicional"
+  ],
+  [
+   "preset_comp_retry",
+   "Try again",
+   "client-ui-plugin-recommendations.retryLookup",
+   "Try again",
+   "Torna-ho a provar"
+  ],
+  [
+   "preview_link_open",
+   "Open",
+   "open-in-app.path.open",
+   "Open",
+   "Obre"
+  ],
+  [
+   "projects_row_detail",
+   "%1$s · %2$s",
+   "ui-plugin-market.entryMeta",
+   "{version} · {date}",
+   "{version} · {date}"
+  ],
+  [
+   "projects_create",
+   "Create",
+   "client-ui-creation-recommendations.create",
+   "Create",
+   "Crea"
+  ],
+  [
+   "projects_delete_title",
+   "Delete %1$s?",
+   "ui-settings-models.deleteTitle",
+   "Delete {provider}?",
+   "Voleu suprimir {provider}?"
+  ],
+  [
+   "projects_job_bytes",
+   "%1$s of %2$s",
+   "trajectory.request.retryProgress",
+   "{retry} of {maximum}",
+   "{retry} de {maximum}"
+  ],
+  [
+   "projects_job_share",
+   "Share",
+   "liveshare.header.action",
+   "Share",
+   "Comparteix"
+  ],
+  [
+   "projects_phase_connecting",
+   "Connecting…",
+   "ui-sidebar-terminal.connecting",
+   "Connecting…",
+   "S'està connectant…"
+  ],
+  [
+   "trajectory_step_count[other]",
+   "%1$d steps",
+   "trajectory.summary.steps.other",
+   "{count} steps",
+   "{count} passos"
+  ],
+  [
+   "runtime_card_update",
+   "Update available",
+   "ui-plugin-manager.statusUpdateAvailable",
+   "Update available",
+   "Actualització disponible"
+  ],
+  [
+   "runtime_step_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "runtime_step_active",
+   "In progress",
+   "conversation.todo.status.inProgress",
+   "In progress",
+   "En curs"
+  ],
+  [
+   "runtime_step_pending",
+   "Not started",
+   "voice-input.stepStatus.pending",
+   "Not started",
+   "No s'ha començat"
+  ],
+  [
+   "runtime_setup_connecting",
+   "Connecting…",
+   "ui-sidebar-terminal.connecting",
+   "Connecting…",
+   "S'està connectant…"
+  ],
+  [
+   "runtime_section_status",
+   "Status",
+   "conversation.detail.state",
+   "Status",
+   "Estat"
+  ],
+  [
+   "runtime_section_options",
+   "Options",
+   "trajectory.tab.options",
+   "Options",
+   "Opcions"
+  ],
+  [
+   "runtime_status_stopped",
+   "Stopped",
+   "conversation.bash.stopped",
+   "Stopped",
+   "Aturat"
+  ],
+  [
+   "runtime_uptime_minutes",
+   "%1$s min",
+   "conversation.detail.minutes",
+   "{count} min",
+   "{count} min"
+  ],
+  [
+   "runtime_update_versions",
+   "%1$s → %2$s",
+   "forgePanel.changes.local.refs",
+   "{head} → {base}",
+   "{head} → {base}"
+  ],
+  [
+   "runtime_update_button",
+   "Update",
+   "ui-plugin-manager.update",
+   "Update",
+   "Actualitza"
+  ],
+  [
+   "runtime_update_checking",
+   "Checking…",
+   "ui-plugin-manager.installChecking",
+   "Checking…",
+   "S'està comprovant…"
+  ],
+  [
+   "runtime_log_share",
+   "Share",
+   "liveshare.header.action",
+   "Share",
+   "Comparteix"
+  ],
+  [
+   "traj_time_approval",
+   "Waiting for approval",
+   "ui-approval.waiting",
+   "Waiting for approval",
+   "En espera d'aprovació"
+  ],
+  [
+   "traj_time_other",
+   "Other",
+   "ui-message-feedback.category.other",
+   "Other",
+   "Altres"
+  ],
+  [
+   "traj_sum_turns",
+   "Turns",
+   "trajectory.toolbar.turns",
+   "Turns",
+   "Torns"
+  ],
+  [
+   "traj_sum_tool_calls",
+   "Tool calls",
+   "trajectory.details.toolCalls",
+   "Tool calls",
+   "Crides d'eina"
+  ],
+  [
+   "traj_insp_kind_tool",
+   "Tool call",
+   "conversation.tool.title.generic",
+   "Tool call",
+   "Crida d'eina"
+  ],
+  [
+   "traj_insp_status",
+   "Status",
+   "conversation.detail.state",
+   "Status",
+   "Estat"
+  ],
+  [
+   "traj_status_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "traj_status_failed",
+   "Failed",
+   "conversation.detail.status.failed",
+   "Failed",
+   "Ha fallat"
+  ],
+  [
+   "traj_insp_started",
+   "Started",
+   "conversation.detail.receipt.started",
+   "Started",
+   "Iniciat"
+  ],
+  [
+   "traj_insp_duration",
+   "Duration",
+   "trajectory.toolbar.duration",
+   "Duration",
+   "Durada"
+  ],
+  [
+   "traj_insp_model",
+   "Model",
+   "conversation.detail.field.model",
+   "Model",
+   "Model"
+  ],
+  [
+   "traj_insp_error",
+   "Error",
+   "trajectory.details.error",
+   "Error",
+   "Error"
+  ],
+  [
+   "traj_insp_input",
+   "Input",
+   "trajectory.column.input",
+   "Input",
+   "Entrada"
+  ],
+  [
+   "traj_insp_output",
+   "Output",
+   "trajectory.column.output",
+   "Output",
+   "Sortida"
+  ],
+  [
+   "traj_insp_reasoning",
+   "Reasoning",
+   "trajectory.usage.reasoning",
+   "Reasoning",
+   "Raonament"
+  ],
+  [
+   "ua_target_off",
+   "Off",
+   "ui-plugin-manager.partOff",
+   "Off",
+   "Desactivat"
+  ],
+  [
+   "update_progress_bytes",
+   "%1$s of %2$s",
+   "trajectory.request.retryProgress",
+   "{retry} of {maximum}",
+   "{retry} de {maximum}"
+  ],
+  [
+   "update_eta_seconds",
+   "%1$d s",
+   "conversation.detail.seconds",
+   "{count} s",
+   "{count} s"
+  ],
+  [
+   "update_eta_minutes",
+   "%1$d min",
+   "conversation.detail.minutes",
+   "{count} min",
+   "{count} min"
+  ],
+  [
+   "update_try_again",
+   "Try again",
+   "client-ui-plugin-recommendations.retryLookup",
+   "Try again",
+   "Torna-ho a provar"
+  ],
+  [
+   "update_not_now",
+   "Not now",
+   "ui-settings-general.hostRelease.later",
+   "Not now",
+   "Ara no"
+  ],
+  [
+   "update_install",
+   "Install",
+   "ui-plugin-manager.installRun",
+   "Install",
+   "Instal·la"
+  ],
+  [
+   "update_permission_allow",
+   "Allow",
+   "ui-approval.allow",
+   "Allow",
+   "Permet"
+  ],
+  [
+   "update_close",
+   "Close",
+   "session-log-download.dialog.close",
+   "Close",
+   "Tanca"
+  ],
+  [
+   "update_updated_title",
+   "Updated to %1$s",
+   "ui-plugin-manager.updateDone",
+   "Updated to {version}",
+   "Actualitzat a {version}"
+  ],
+  [
+   "update_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "ux_a_refresh",
+   "Refresh",
+   "ui-plugin-manager.refresh",
+   "Refresh",
+   "Actualitza"
+  ],
+  [
+   "ux_a_every",
+   "Every %1$s",
+   "conversation.detail.schedule.every",
+   "Every {interval}",
+   "Cada {interval}"
+  ],
+  [
+   "ux_a_cron",
+   "%1$s · %2$s",
+   "ui-plugin-market.entryMeta",
+   "{version} · {date}",
+   "{version} · {date}"
+  ],
+  [
+   "ux_a_update",
+   "Update",
+   "ui-plugin-manager.update",
+   "Update",
+   "Actualitza"
+  ],
+  [
+   "ux_a_installed",
+   "Installed",
+   "ui-plugin-manager.installedTab",
+   "Installed",
+   "Instal·lats"
+  ],
+  [
+   "ux_a_available",
+   "Available",
+   "cuaPermissions.available",
+   "Available",
+   "Disponible"
+  ],
+  [
+   "ux_a_phase_starting",
+   "Preparing installation…",
+   "ui-plugin-manager.installStarting",
+   "Preparing installation…",
+   "S'està preparant la instal·lació…"
+  ],
+  [
+   "ux_a_reason_spec",
+   "Enter a valid package name or address.",
+   "ui-plugin-manager.reasonInvalidSpec",
+   "Enter a valid package name or address.",
+   "Introduïu un nom de paquet o una adreça vàlids."
+  ],
+  [
+   "ux_a_time",
+   "Time",
+   "conversation.detail.field.time",
+   "Time",
+   "Hora"
+  ],
+  [
+   "plugins_no_matches",
+   "No matches",
+   "ui-sidebar-files.search.empty",
+   "No matches",
+   "Cap coincidència"
+  ],
+  [
+   "ux_b_file",
+   "File",
+   "conversation.input.file",
+   "File",
+   "Fitxer"
+  ],
+  [
+   "voice_notice_continue",
+   "Continue",
+   "ui-settings-models.welcomeContinue",
+   "Continue",
+   "Continua"
+  ],
+  [
+   "voice_open_settings",
+   "Open settings",
+   "ui-settings-general.shortcut.open",
+   "Open settings",
+   "Obre la configuració"
+  ],
+  [
+   "approval_allow_once",
+   "Allow once",
+   "ui-approval.allowOnce",
+   "Allow once",
+   "Permet una vegada"
+  ],
+  [
+   "archive_activity_job",
+   "Background jobs",
+   "job.list.aria",
+   "Background jobs",
+   "Feines en segon pla"
+  ],
+  [
+   "archive_activity_subagent",
+   "Subagents",
+   "ui-input-trigger.subagent",
+   "Subagents",
+   "Subagents"
+  ],
+  [
+   "archive_busy_confirm",
+   "Stop and archive",
+   "ui-workspace.archive.confirm.action",
+   "Stop and archive",
+   "Atura i arxiva"
+  ],
+  [
+   "archive_busy_title",
+   "Stop and archive this session?",
+   "ui-workspace.archive.confirm.title",
+   "Stop and archive this session?",
+   "Voleu aturar i arxivar aquesta sessió?"
+  ],
+  [
+   "chat_attachment_uploading",
+   "Uploading…",
+   "conversation.file.uploading",
+   "Uploading…",
+   "S'està penjant…"
+  ],
+  [
+   "chat_compaction",
+   "Compacted",
+   "trajectory.details.compacted",
+   "Compacted",
+   "Comprimit"
+  ],
+  [
+   "chat_compaction_summary",
+   "Summary",
+   "trajectory.tab.summary",
+   "Summary",
+   "Resum"
+  ],
+  [
+   "chat_output_placeholder",
+   "Output",
+   "trajectory.column.output",
+   "Output",
+   "Sortida"
+  ],
+  [
+   "chat_queue_edit",
+   "Edit",
+   "conversation.tool.title.edit",
+   "Edit",
+   "Edita"
+  ],
+  [
+   "chat_queue_placement_context",
+   "Context",
+   "conversation.detail.field.context",
+   "Context",
+   "Context"
+  ],
+  [
+   "chat_queue_remove",
+   "Remove",
+   "ui-plugin-market.removeSource",
+   "Remove",
+   "Elimina"
+  ],
+  [
+   "chat_state_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "chat_state_failed",
+   "Failed",
+   "conversation.detail.status.failed",
+   "Failed",
+   "Ha fallat"
+  ],
+  [
+   "chat_state_running",
+   "Running",
+   "conversation.detail.status.running",
+   "Running",
+   "En execució"
+  ],
+  [
+   "chat_state_stopped",
+   "Stopped",
+   "conversation.bash.stopped",
+   "Stopped",
+   "Aturat"
+  ],
+  [
+   "chat_status_idle",
+   "Idle",
+   "conversation.detail.status.idle",
+   "Idle",
+   "Inactiu"
+  ],
+  [
+   "chat_tab",
+   "Chat",
+   "subagent.sidebar.chat",
+   "Chat",
+   "Xat"
+  ],
+  [
+   "chat_thinking",
+   "Thinking",
+   "trajectory.record.thinking",
+   "Thinking",
+   "Pensament"
+  ],
+  [
+   "chat_todo_progress",
+   "%1$d/%2$d",
+   "forgePanel.viewed.count",
+   "{viewed}/{total}",
+   "{viewed}/{total}"
+  ],
+  [
+   "chat_todo_title",
+   "To-dos",
+   "conversation.todo.title",
+   "To-dos",
+   "Tasques"
+  ],
+  [
+   "chat_tool_ask_closed",
+   "Closed",
+   "conversation.detail.receipt.closed",
+   "Closed",
+   "Tancat"
+  ],
+  [
+   "chat_tool_ask_not_answered",
+   "Not answered",
+   "conversation.ask.skipped",
+   "Not answered",
+   "Sense respondre"
+  ],
+  [
+   "chat_tool_field_exit_code",
+   "Exit code",
+   "conversation.detail.field.exitCode",
+   "Exit code",
+   "Codi de sortida"
+  ],
+  [
+   "chat_tool_field_pid",
+   "Process ID",
+   "conversation.detail.field.pid",
+   "Process ID",
+   "ID del procés"
+  ],
+  [
+   "chat_tool_field_process_group",
+   "Process group",
+   "conversation.detail.field.processGroup",
+   "Process group",
+   "Grup de processos"
+  ],
+  [
+   "chat_tool_field_reason",
+   "Reason",
+   "ui-plugin-manager.reasonLabel",
+   "Reason",
+   "Motiu"
+  ],
+  [
+   "chat_tool_field_rounds",
+   "Rounds",
+   "conversation.detail.goal.rounds",
+   "Rounds",
+   "Rondes"
+  ],
+  [
+   "chat_tool_field_signal",
+   "Signal",
+   "conversation.detail.field.signal",
+   "Signal",
+   "Senyal"
+  ],
+  [
+   "chat_tool_field_type",
+   "Type",
+   "conversation.detail.field.type",
+   "Type",
+   "Tipus"
+  ],
+  [
+   "chat_tool_field_value",
+   "%1$s: %2$s",
+   "ui-settings-general.desktop.update.versionDetail",
+   "{label}: {version}",
+   "{label}: {version}"
+  ],
+  [
+   "chat_tool_group_failed",
+   "%1$d failed",
+   "ui-plugin-manager.partsCountFailed",
+   "{count} failed",
+   "{count} amb errors"
+  ],
+  [
+   "chat_tool_repeat_daily",
+   "Every day at %1$s (%2$s)",
+   "conversation.detail.schedule.daily",
+   "Every day at {time} ({zone})",
+   "Cada dia a les {time} ({zone})"
+  ],
+  [
+   "chat_tool_repeat_once",
+   "Once",
+   "conversation.detail.schedule.once",
+   "Once",
+   "Un cop"
+  ],
+  [
+   "chat_tool_skill_loading",
+   "Loading",
+   "ui-plugin-manager.rowPhaseLoading",
+   "Loading",
+   "S'està carregant"
+  ],
+  [
+   "chat_tool_state_already_finished",
+   "Already finished",
+   "conversation.detail.receipt.alreadyFinished",
+   "Already finished",
+   "Ja havia acabat"
+  ],
+  [
+   "chat_tool_state_closed",
+   "Closed",
+   "conversation.detail.receipt.closed",
+   "Closed",
+   "Tancat"
+  ],
+  [
+   "chat_tool_state_closing",
+   "Closing",
+   "conversation.detail.receipt.closing",
+   "Closing",
+   "S'està tancant"
+  ],
+  [
+   "chat_tool_state_deleted",
+   "Deleted",
+   "conversation.detail.schedule.deleted",
+   "Deleted",
+   "Suprimida"
+  ],
+  [
+   "chat_tool_state_exited",
+   "Exited",
+   "conversation.detail.status.exited",
+   "Exited",
+   "Ha sortit"
+  ],
+  [
+   "chat_tool_state_scheduled",
+   "Scheduled",
+   "conversation.detail.schedule.scheduled",
+   "Scheduled",
+   "Programada"
+  ],
+  [
+   "chat_tool_state_started",
+   "Started",
+   "conversation.detail.receipt.started",
+   "Started",
+   "Iniciat"
+  ],
+  [
+   "chat_tool_subagent_started",
+   "Started",
+   "conversation.detail.receipt.started",
+   "Started",
+   "Iniciat"
+  ],
+  [
+   "chat_tool_title_goal_update",
+   "Update goal",
+   "conversation.tool.title.updateGoal",
+   "Update goal",
+   "Actualitza l'objectiu"
+  ],
+  [
+   "chat_tool_title_read_image",
+   "Read image",
+   "conversation.tool.title.readImage",
+   "Read image",
+   "Llegeix una imatge"
+  ],
+  [
+   "chat_tool_title_skill",
+   "Skill",
+   "skill.row.title",
+   "Skill",
+   "Habilitat"
+  ],
+  [
+   "chat_tool_title_subagent",
+   "Subagent",
+   "ui-settings-subagent.subagentTitle",
+   "Subagent",
+   "Subagent"
+  ],
+  [
+   "chat_tool_title_terminal_close",
+   "Close terminal",
+   "conversation.tool.title.closeTerminal",
+   "Close terminal",
+   "Tanca el terminal"
+  ],
+  [
+   "chat_tool_title_terminal_open",
+   "Open terminal",
+   "conversation.tool.title.openTerminal",
+   "Open terminal",
+   "Obre un terminal"
+  ],
+  [
+   "chat_tool_title_terminal_read",
+   "Read terminal",
+   "conversation.tool.title.readTerminal",
+   "Read terminal",
+   "Llegeix el terminal"
+  ],
+  [
+   "chat_tool_title_terminal_signal",
+   "Signal terminal",
+   "conversation.tool.title.signalTerminal",
+   "Signal terminal",
+   "Envia un senyal al terminal"
+  ],
+  [
+   "chat_tool_todo_change_added",
+   "Added",
+   "conversation.todo.diff.addedItem",
+   "Added",
+   "Afegida"
+  ],
+  [
+   "chat_tool_todo_change_removed",
+   "Removed",
+   "conversation.todo.diff.removedItem",
+   "Removed",
+   "Suprimida"
+  ],
+  [
+   "chat_tool_todo_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "chat_tool_todo_in_progress",
+   "In progress",
+   "conversation.todo.status.inProgress",
+   "In progress",
+   "En curs"
+  ],
+  [
+   "chat_tool_todo_no_changes",
+   "No changes",
+   "forgePanel.diff.empty",
+   "No changes",
+   "No hi ha canvis"
+  ],
+  [
+   "chatlist_empty",
+   "No sessions yet",
+   "ui-workspace.empty.none",
+   "No sessions yet",
+   "Encara no hi ha sessions"
+  ],
+  [
+   "chatlist_group_other",
+   "Other",
+   "ui-message-feedback.category.other",
+   "Other",
+   "Altres"
+  ],
+  [
+   "chatlist_new_session",
+   "New session",
+   "ui-sidebar.session.new.label",
+   "New session",
+   "Nova sessió"
+  ],
+  [
+   "chatlist_pinned",
+   "Pinned",
+   "ui-workspace.row.pinned",
+   "Pinned",
+   "Fixada"
+  ],
+  [
+   "chatlist_project_collapse",
+   "Collapse %1$s",
+   "forgePanel.change.collapse",
+   "Collapse {name}",
+   "Replega {name}"
+  ],
+  [
+   "chatlist_project_expand",
+   "Expand %1$s",
+   "forgePanel.change.expand",
+   "Expand {name}",
+   "Expandeix {name}"
+  ],
+  [
+   "chatlist_reorder_done",
+   "Done",
+   "conversation.terminal.done",
+   "Done",
+   "Fet"
+  ],
+  [
+   "chatlist_search_hint",
+   "Search sessions",
+   "conversation.tool.title.searchSessions",
+   "Search sessions",
+   "Cerca sessions"
+  ],
+  [
+   "chatlist_session_pin",
+   "Pin session",
+   "ui-workspace.menu.pinSession",
+   "Pin session",
+   "Fixa la sessió"
+  ],
+  [
+   "chatlist_session_unpin",
+   "Unpin session",
+   "ui-workspace.menu.unpinSession",
+   "Unpin session",
+   "Desfixa la sessió"
+  ],
+  [
+   "chatlist_sessions_collapse",
+   "Collapse",
+   "ui-plugin-manager.versionsCollapse",
+   "Collapse",
+   "Recolgeix"
+  ],
+  [
+   "chatlist_subagents",
+   "Subagents",
+   "ui-input-trigger.subagent",
+   "Subagents",
+   "Subagents"
+  ],
+  [
+   "code_wrap",
+   "Wrap lines",
+   "trajectory.record.wrapLines",
+   "Wrap lines",
+   "Ajusta les línies"
+  ],
+  [
+   "connect_lost_retry_now",
+   "Retry now",
+   "liveshare.viewer.retry",
+   "Retry now",
+   "Torna-ho a provar ara"
+  ],
+  [
+   "connect_lost_tag",
+   "Reconnecting",
+   "ui-settings-general.connection.connecting",
+   "Reconnecting",
+   "Reconnectant…"
+  ],
+  [
+   "connect_try_again",
+   "Try again",
+   "client-ui-plugin-recommendations.retryLookup",
+   "Try again",
+   "Torna-ho a provar"
+  ],
+  [
+   "connect_unreachable",
+   "Unreachable",
+   "ui-plugin-manager.versionsProblemNetwork",
+   "Unreachable",
+   "Inabastable"
+  ],
+  [
+   "details_copy_link",
+   "Copy link",
+   "liveshare.dialog.copy",
+   "Copy link",
+   "Copia l'enllaç"
+  ],
+  [
+   "goal_clear",
+   "Clear goal",
+   "ui-goal.action.clear",
+   "Clear goal",
+   "Esborra l'objectiu"
+  ],
+  [
+   "goal_edit",
+   "Edit goal",
+   "ui-goal.action.edit",
+   "Edit goal",
+   "Edita l'objectiu"
+  ],
+  [
+   "goal_phase_active",
+   "Active",
+   "conversation.detail.goal.active",
+   "Active",
+   "Actiu"
+  ],
+  [
+   "goal_phase_blocked",
+   "Blocked",
+   "conversation.detail.goal.blocked",
+   "Blocked",
+   "Bloquejat"
+  ],
+  [
+   "goal_phase_paused",
+   "Paused",
+   "conversation.detail.goal.paused",
+   "Paused",
+   "En pausa"
+  ],
+  [
+   "harness_answered",
+   "Answered",
+   "ui-user-questions.review.status",
+   "Answered",
+   "Contestat"
+  ],
+  [
+   "hold_copy_path",
+   "Copy path",
+   "forgePanel.diff.copyPath",
+   "Copy path",
+   "Copia el camí"
+  ],
+  [
+   "ink_chat_approve",
+   "Approve",
+   "ui-user-questions.plan.approve",
+   "Approve",
+   "Aprova"
+  ],
+  [
+   "ink_chat_filter_running",
+   "Running %1$d",
+   "workflowRun.statusCount.running",
+   "Running {count}",
+   "En execució {count}"
+  ],
+  [
+   "ink_chat_review",
+   "Review",
+   "forgePanel.change.row.review",
+   "Review",
+   "Revisió"
+  ],
+  [
+   "ink_chat_sessions",
+   "Sessions",
+   "reference.section.sessions",
+   "Sessions",
+   "Sessions"
+  ],
+  [
+   "output_viewer_matches",
+   "%1$d of %2$s",
+   "trajectory.request.retryProgress",
+   "{retry} of {maximum}",
+   "{retry} de {maximum}"
+  ],
+  [
+   "output_viewer_no_matches",
+   "No matches",
+   "ui-sidebar-files.search.empty",
+   "No matches",
+   "Cap coincidència"
+  ],
+  [
+   "permission_custom",
+   "Custom",
+   "conversation.detail.schedule.custom",
+   "Custom",
+   "Personalitzada"
+  ],
+  [
+   "permission_preset_full_access",
+   "Full access",
+   "ui-permission-presets.preset.fullAccess",
+   "Full access",
+   "Accés complet"
+  ],
+  [
+   "permission_preset_read_only",
+   "Read Only",
+   "ui-permission-presets.preset.readOnly",
+   "Read Only",
+   "Només lectura"
+  ],
+  [
+   "plan_review_approve",
+   "Approve",
+   "ui-user-questions.plan.approve",
+   "Approve",
+   "Aprova"
+  ],
+  [
+   "plan_review_decline",
+   "Decline",
+   "cordis.action.decline",
+   "Decline",
+   "Rebutja"
+  ],
+  [
+   "preset_code_name",
+   "PTC mode",
+   "ui-agent-preset.presetPtcName",
+   "PTC mode",
+   "Mode PTC"
+  ],
+  [
+   "preset_cordis_name",
+   "Creator mode",
+   "ui-agent-preset.presetCordisName",
+   "Creator mode",
+   "Mode creador"
+  ],
+  [
+   "preset_minimal_name",
+   "Minimal mode",
+   "ui-agent-preset.presetMinimalName",
+   "Minimal mode",
+   "Mode mínim"
+  ],
+  [
+   "preset_standard_name",
+   "Standard mode",
+   "ui-agent-preset.presetStandardName",
+   "Standard mode",
+   "Mode estàndard"
+  ],
+  [
+   "questions_collapse",
+   "Collapse the question card",
+   "ui-user-questions.nav.minimize",
+   "Collapse the question card",
+   "Recolgeix la targeta de preguntes"
+  ],
+  [
+   "questions_custom_placeholder",
+   "Type your answer",
+   "ui-user-questions.custom.placeholder",
+   "Type your answer",
+   "Escriu la resposta"
+  ],
+  [
+   "questions_dismiss",
+   "Dismiss all questions",
+   "ui-user-questions.nav.cancel",
+   "Dismiss all questions",
+   "Descarta totes les preguntes"
+  ],
+  [
+   "questions_expand",
+   "Expand the question card",
+   "ui-user-questions.nav.maximize",
+   "Expand the question card",
+   "Amplia la targeta de preguntes"
+  ],
+  [
+   "questions_nav_next",
+   "Next question",
+   "ui-user-questions.nav.next",
+   "Next question",
+   "Pregunta següent"
+  ],
+  [
+   "questions_nav_previous",
+   "Previous question",
+   "ui-user-questions.nav.prev",
+   "Previous question",
+   "Pregunta anterior"
+  ],
+  [
+   "questions_next",
+   "Next",
+   "ui-user-questions.action.next",
+   "Next",
+   "Següent"
+  ],
+  [
+   "questions_recommended",
+   "Recommended",
+   "ui-plugin-market.versionDefault",
+   "Recommended",
+   "Recomanada"
+  ],
+  [
+   "questions_skip",
+   "Skip",
+   "ui-user-questions.action.skip",
+   "Skip",
+   "Omet"
+  ],
+  [
+   "runtime_action_open_controls",
+   "Manage",
+   "liveshare.manage.open",
+   "Manage",
+   "Gestiona"
+  ],
+  [
+   "runtime_action_retry",
+   "Try again",
+   "client-ui-plugin-recommendations.retryLookup",
+   "Try again",
+   "Torna-ho a provar"
+  ],
+  [
+   "runtime_action_start",
+   "Start",
+   "ui-sidebar-right.tab.guide.title",
+   "Start",
+   "Inici"
+  ],
+  [
+   "runtime_action_stop",
+   "Stop",
+   "cordis.action.stop",
+   "Stop",
+   "Atura"
+  ],
+  [
+   "runtime_button_starting",
+   "Starting…",
+   "ui-sidebar-terminal.creating",
+   "Starting…",
+   "S'està iniciant…"
+  ],
+  [
+   "runtime_progress_bytes",
+   "%1$s of %2$s",
+   "trajectory.request.retryProgress",
+   "{retry} of {maximum}",
+   "{retry} de {maximum}"
+  ],
+  [
+   "runtime_step_download",
+   "Download",
+   "ui-file-actions.menu.download",
+   "Download",
+   "Descarrega"
+  ],
+  [
+   "runtime_step_sign_in",
+   "Sign in",
+   "ui-settings-account.signIn",
+   "Sign in",
+   "Inicia la sessió"
+  ],
+  [
+   "runtime_step_start",
+   "Start",
+   "ui-sidebar-right.tab.guide.title",
+   "Start",
+   "Inici"
+  ],
+  [
+   "system_prompt",
+   "System prompt",
+   "conversation.context.system",
+   "System prompt",
+   "Indicació del sistema"
+  ],
+  [
+   "team_chip",
+   "Team",
+   "forgePanel.reviewers.team",
+   "Team",
+   "Equip"
+  ],
+  [
+   "time_days",
+   "%1$dd",
+   "subagent.duration.days",
+   "{days}d",
+   "{days} d"
+  ],
+  [
+   "time_hours",
+   "%1$dh",
+   "reference.time.hours",
+   "{n}h",
+   "{n}h"
+  ],
+  [
+   "time_minutes",
+   "%1$dmin",
+   "reference.time.minutes",
+   "{n}min",
+   "{n}min"
+  ],
+  [
+   "time_months",
+   "%1$dmo",
+   "reference.time.months",
+   "{n}mo",
+   "{n}mes"
+  ],
+  [
+   "time_now",
+   "now",
+   "reference.time.now",
+   "now",
+   "ara"
+  ],
+  [
+   "time_years",
+   "%1$dy",
+   "reference.time.years",
+   "{n}y",
+   "{n}any"
+  ],
+  [
+   "tool_copy_code",
+   "Copy code",
+   "trajectory.code.copySource",
+   "Copy code",
+   "Copia el codi"
+  ],
+  [
+   "toolcard_exit_code",
+   "exit %1$d",
+   "job.terminal.exitCode",
+   "exit {code}",
+   "codi de sortida {code}"
+  ],
+  [
+   "toolcard_running",
+   "running",
+   "subagent.activity.running",
+   "running",
+   "en execució"
+  ],
+  [
+   "toolcard_title_diff",
+   "Diff",
+   "trajectory.tab.diff",
+   "Diff",
+   "Diferències"
+  ],
+  [
+   "toolcard_title_search",
+   "Search",
+   "conversation.tool.title.search",
+   "Search",
+   "Cerca"
+  ],
+  [
+   "toolcard_title_terminal",
+   "Terminal",
+   "open-in-app.app.terminal",
+   "Terminal",
+   "Terminal"
+  ],
+  [
+   "toolcard_title_tool",
+   "Tool",
+   "liveshare.viewer.role.tool",
+   "Tool",
+   "Eina"
+  ],
+  [
+   "ux_b_answer",
+   "Answer",
+   "conversation.ask.reopen",
+   "Answer",
+   "Respon"
+  ],
+  [
+   "ux_b_clear_search",
+   "Clear search",
+   "ui-model-selection.search.clear",
+   "Clear search",
+   "Esborra la cerca"
+  ],
+  [
+   "ux_b_held",
+   "Waiting until you answer",
+   "ui-user-questions.wait.held",
+   "Waiting until you answer",
+   "En espera de resposta"
+  ],
+  [
+   "ux_b_skipped",
+   "Skipped",
+   "ui-user-questions.reply.skipped",
+   "Skipped",
+   "Omesa"
+  ],
+  [
+   "ux_b_view_answers",
+   "View answers",
+   "conversation.ask.review",
+   "View answers",
+   "Visualitza les respostes"
+  ],
+  [
+   "chat_tool_files_count[other]",
+   "%1$d files",
+   "forgePanel.changes.local.files",
+   "{count} files",
+   "{count} fitxers"
+  ],
+  [
+   "chat_tool_jobs_count[other]",
+   "%1$d background jobs",
+   "conversation.detail.jobs.count",
+   "{count} background jobs",
+   "{count} feines en segon pla"
+  ],
+  [
+   "chat_tool_terminals_count[other]",
+   "%1$d terminals",
+   "conversation.detail.terminals.count",
+   "{count} terminals",
+   "{count} terminals"
+  ],
+  [
+   "chat_tool_todo_added[other]",
+   "%1$d added",
+   "conversation.todo.diff.added",
+   "{count} added",
+   "{count} afegides"
+  ],
+  [
+   "chat_tool_todo_removed[other]",
+   "%1$d removed",
+   "conversation.todo.diff.removed",
+   "{count} removed",
+   "{count} suprimides"
+  ],
+  [
+   "toolcard_files[other]",
+   "%1$d files",
+   "forgePanel.changes.local.files",
+   "{count} files",
+   "{count} fitxers"
+  ],
+  [
+   "toolcard_lines[other]",
+   "%1$d lines",
+   "stats.did.lines",
+   "{lines} lines",
+   "{lines} línies"
+  ],
+  [
+   "toolcard_locations[other]",
+   "%1$d locations",
+   "conversation.detail.locations.count",
+   "{count} locations",
+   "{count} ubicacions"
+  ]
+ ],
+ "near": [
+  [
+   "hs_f_session_log_hint",
+   "Helps improve DeepSeek models and products.",
+   "ui-settings-session-log.description",
+   "Help improve DeepSeek models and products.",
+   "Ajudeu a millorar els models i productes de DeepSeek.",
+   0.9882
+  ],
+  [
+   "err_image_too_many",
+   "A message can include up to %1$d images.",
+   "conversation.image.tooMany",
+   "A message can include up to {count} images",
+   "Un missatge pot incloure com a molt {count} imatges",
+   0.9863
+  ],
+  [
+   "err_image_too_large",
+   "Each image must be smaller than %1$s.",
+   "conversation.image.fileTooLarge",
+   "Each image must be smaller than {size}",
+   "Cada imatge ha de ser més petita que {size}",
+   0.9851
+  ],
+  [
+   "err_image_unsupported_type",
+   "Only PNG, JPG, WebP and GIF images are supported.",
+   "conversation.image.unsupportedType",
+   "Only PNG, JPG, WebP, and GIF images are supported",
+   "Només s'admeten imatges PNG, JPG, WebP i GIF",
+   0.9796
+  ],
+  [
+   "ux_b_no_models",
+   "No matching models",
+   "ui-model-selection.search.empty",
+   "No matching models.",
+   "Cap model hi coincideix.",
+   0.973
+  ],
+  [
+   "common_reconnecting",
+   "Reconnecting…",
+   "ui-settings-general.connection.connecting",
+   "Reconnecting",
+   "Reconnectant…",
+   0.96
+  ],
+  [
+   "projects_phase_receiving",
+   "Downloading…",
+   "voice-input.short.downloading",
+   "Downloading",
+   "Descàrrega",
+   0.9565
+  ],
+  [
+   "quota_tokens_cache",
+   "Cache hits",
+   "stats.column.cache",
+   "Cache hit",
+   "Encert de cau",
+   0.9474
+  ],
+  [
+   "chat_context_used",
+   "%1$d%% of context used",
+   "conversation.context.aria",
+   "{percent} of context used",
+   "{percent} del context utilitzat",
+   0.9444
+  ],
+  [
+   "team_member_starting",
+   "Starting",
+   "ui-sidebar-terminal.creating",
+   "Starting…",
+   "S'està iniciant…",
+   0.9412
+  ],
+  [
+   "hs_reset_for",
+   "Reset %1$s to default",
+   "ui-settings-subagent.reset",
+   "Reset to default",
+   "Restableix el valor per defecte",
+   0.9412
+  ],
+  [
+   "models_remove_provider_title",
+   "Remove %1$s?",
+   "ui-plugin-market.removeSourceNamed",
+   "Remove {url}",
+   "Elimina {url}",
+   0.9412
+  ],
+  [
+   "runtime_card_updating",
+   "Updating…",
+   "ui-plugin-manager.updateRunning",
+   "Updating",
+   "S'està actualitzant",
+   0.9412
+  ],
+  [
+   "runtime_state_collapsed",
+   "Collapsed",
+   "ui-plugin-manager.versionsCollapse",
+   "Collapse",
+   "Recolgeix",
+   0.9412
+  ],
+  [
+   "ux_b_collapsed",
+   "Collapsed",
+   "ui-plugin-manager.versionsCollapse",
+   "Collapse",
+   "Recolgeix",
+   0.9412
+  ],
+  [
+   "chat_tool_subagent_starting",
+   "Starting",
+   "ui-sidebar-terminal.creating",
+   "Starting…",
+   "S'està iniciant…",
+   0.9412
+  ],
+  [
+   "chat_tool_title_terminal_list",
+   "Terminals",
+   "open-in-app.app.terminal",
+   "Terminal",
+   "Terminal",
+   0.9412
+  ],
+  [
+   "goal_phase_complete",
+   "Complete",
+   "conversation.todo.status.completed",
+   "Completed",
+   "Completada",
+   0.9412
+  ],
+  [
+   "archived_title",
+   "Archived sessions",
+   "ui-workspace.menu.archiveSession",
+   "Archive session",
+   "Arxiva la sessió",
+   0.9375
+  ],
+  [
+   "hold_replace_draft_confirm",
+   "Replace",
+   "client-ui-plugin-recommendations.replaced",
+   "Replaced",
+   "Substituït",
+   0.9333
+  ],
+  [
+   "team_member_running",
+   "Working",
+   "client-ui-plugin-recommendations.working",
+   "Working…",
+   "S'està treballant…",
+   0.9333
+  ],
+  [
+   "chat_status_running",
+   "Working",
+   "client-ui-plugin-recommendations.working",
+   "Working…",
+   "S'està treballant…",
+   0.9333
+  ],
+  [
+   "chat_tool_subagent_working",
+   "Working",
+   "client-ui-plugin-recommendations.working",
+   "Working…",
+   "S'està treballant…",
+   0.9333
+  ],
+  [
+   "chatlist_session_copy_id",
+   "Copy session ID",
+   "ui-workspace.menu.sessionId",
+   "Copy Session ID",
+   "Copia l'ID de la sessió",
+   0.9333
+  ],
+  [
+   "ux_b_browse_folder",
+   "Browse folder %1$s",
+   "ui-input-trigger.drill.aria",
+   "Browse folder",
+   "Navega per la carpeta",
+   0.9286
+  ],
+  [
+   "chat_composer_remove_image",
+   "Remove image",
+   "conversation.image.remove",
+   "Remove image {name}",
+   "Elimina la imatge {name}",
+   0.9231
+  ],
+  [
+   "hs_overridden",
+   "Changed",
+   "deepseekChatImport.dialog.changeFile",
+   "Change",
+   "Canvia",
+   0.9231
+  ],
+  [
+   "plugins_more_matches",
+   "+%1$d more",
+   "schedule.catalog.hover.more",
+   "{count} more",
+   "{count} més",
+   0.9231
+  ],
+  [
+   "chat_tool_failed_label",
+   "Failed:",
+   "conversation.detail.status.failed",
+   "Failed",
+   "Ha fallat",
+   0.9231
+  ],
+  [
+   "chat_tool_field_repeats",
+   "Repeats",
+   "conversation.detail.schedule.frequency",
+   "Repeat",
+   "Repetició",
+   0.9231
+  ],
+  [
+   "chat_tool_reason_label",
+   "Reason:",
+   "ui-plugin-manager.reasonLabel",
+   "Reason",
+   "Motiu",
+   0.9231
+  ],
+  [
+   "toolcard_more",
+   "+%1$d more",
+   "schedule.catalog.hover.more",
+   "{count} more",
+   "{count} més",
+   0.9231
+  ],
+  [
+   "preview_archive_truncated",
+   "Showing the first %1$d items",
+   "deliverables.diff.truncated",
+   "Showing the first {count} lines",
+   "Es mostren les {count} primeres línies",
+   0.92
+  ],
+  [
+   "settings_update_check",
+   "Check for updates",
+   "ui-plugin-manager.versionsChecking",
+   "Checking for updates",
+   "S'estan buscant actualitzacions",
+   0.9189
+  ],
+  [
+   "runtime_update_check",
+   "Check for updates",
+   "ui-plugin-manager.versionsChecking",
+   "Checking for updates",
+   "S'estan buscant actualitzacions",
+   0.9189
+  ],
+  [
+   "ux_b_continued",
+   "Work continued. You can still answer.",
+   "ui-user-questions.wait.continued",
+   "Work continued — you can still answer",
+   "La feina ha continuat — encara podeu respondre",
+   0.9189
+  ],
+  [
+   "chat_composer_remove_file",
+   "Remove file",
+   "conversation.file.remove",
+   "Remove file {name}",
+   "Elimina el fitxer {name}",
+   0.9167
+  ],
+  [
+   "runtime_info_uptime",
+   "Running for",
+   "job.duration.title.live",
+   "Running for {duration}",
+   "S'executa des de fa {duration}",
+   0.9167
+  ],
+  [
+   "jobs_empty",
+   "No background jobs",
+   "conversation.detail.jobs.count",
+   "{count} background jobs",
+   "{count} feines en segon pla",
+   0.9143
+  ],
+  [
+   "chat_tool_jobs_none",
+   "No background jobs",
+   "conversation.detail.jobs.count",
+   "{count} background jobs",
+   "{count} feines en segon pla",
+   0.9143
+  ],
+  [
+   "settings_connection_disconnect",
+   "Disconnect",
+   "ui-settings-general.connection.error",
+   "Disconnected",
+   "Desconnectat",
+   0.9091
+  ],
+  [
+   "preview_pause",
+   "Pause",
+   "conversation.detail.goal.paused",
+   "Paused",
+   "En pausa",
+   0.9091
+  ],
+  [
+   "chat_tool_subagent_model_label",
+   "Model:",
+   "conversation.detail.field.model",
+   "Model",
+   "Model",
+   0.9091
+  ],
+  [
+   "goal_pause",
+   "Pause",
+   "conversation.detail.goal.paused",
+   "Paused",
+   "En pausa",
+   0.9091
+  ],
+  [
+   "runtime_step_check",
+   "Check",
+   "forgePanel.change.row.checks",
+   "Checks",
+   "Comprovacions",
+   0.9091
+  ],
+  [
+   "models_endpoint_invalid",
+   "Enter an address that starts with http:// or https://.",
+   "ui-plugin-manager.registryCustomInvalid",
+   "Enter an address starting with http:// or https://",
+   "Introduïu una adreça que comenci per http:// o https://",
+   0.9038
+  ],
+  [
+   "chatlist_new_session_in",
+   "New session in…",
+   "ui-workspace.actions.newSession.aria",
+   "New session in {name}",
+   "Nova sessió a {name}",
+   0.9032
+  ],
+  [
+   "subagents_interrupt",
+   "Interrupt",
+   "deliverables.row.stopped",
+   "Interrupted",
+   "Interromput",
+   0.9
+  ],
+  [
+   "settings_connection",
+   "Connection",
+   "packages/client/connection/locale/meta.title",
+   "connection",
+   "connection",
+   0.9
+  ],
+  [
+   "ink_files_all_files",
+   "All files",
+   "deliverables.presented.all",
+   "All {count} files",
+   "Tots els {count} fitxers",
+   0.9
+  ],
+  [
+   "connect_session_count",
+   "Sessions %1$s",
+   "session-log-download.dialog.session",
+   "Session: {sessionId}",
+   "Sessió: {sessionId}",
+   0.9
+  ],
+  [
+   "chat_tool_todo_changed[other]",
+   "%1$d changed",
+   "conversation.todo.diff.unchanged",
+   "{count} unchanged",
+   "{count} sense canvis",
+   0.9
+  ],
+  [
+   "panel_preview_empty",
+   "Choose a file to preview",
+   "deliverables.review.selectFile",
+   "Choose the file to review",
+   "Tria el fitxer a revisar",
+   0.898
+  ],
+  [
+   "market_source_invalid",
+   "Use an http or https address with no user name, password or # part.",
+   "ui-plugin-market.sourceInvalid",
+   "Use an http or https address without a user name, password, or # fragment.",
+   "Feu servir una adreça http o https sense nom d'usuari, contrasenya ni fragment #.",
+   0.8936
+  ],
+  [
+   "hs_f_timeout_hint",
+   "How long one command may run before it is stopped.",
+   "ui-settings-shell.timeoutMsHint",
+   "How long one command may run before it is terminated.",
+   "Estona que una comanda pot estar executant-se abans que s'aturi.",
+   0.8932
+  ],
+  [
+   "quota_updated",
+   "Updated: %1$s",
+   "ui-plugin-manager.updateLabel",
+   "Update {name}",
+   "Actualitza {name}",
+   0.8889
+  ],
+  [
+   "market_fact_publisher",
+   "Publisher",
+   "ui-plugin-market.factPublished",
+   "Published",
+   "Publicat",
+   0.8889
+  ],
+  [
+   "preset_comp_entry_unnamed",
+   "Plugin %1$d",
+   "trajectory.source.pluginNamed",
+   "Plugin · {plugin}",
+   "Connector · {plugin}",
+   0.8889
+  ],
+  [
+   "archive_activity_more",
+   "and %1$d more",
+   "forgePanel.issues.more",
+   "and more",
+   "i més",
+   0.8889
+  ],
+  [
+   "archive_activity_schedule",
+   "Schedules",
+   "conversation.detail.schedule.scheduled",
+   "Scheduled",
+   "Programada",
+   0.8889
+  ],
+  [
+   "chat_tool_subagent_finished",
+   "Finished",
+   "job.section.settledCount",
+   "Finished {count}",
+   "Acabades {count}",
+   0.8889
+  ],
+  [
+   "chat_turn_error_code_label",
+   "Code:",
+   "conversation.tool.title.code",
+   "Code",
+   "Codi",
+   0.8889
+  ],
+  [
+   "connect_section_discovered",
+   "Discovered",
+   "ui-plugin-market.title",
+   "Discover",
+   "Descobreix",
+   0.8889
+  ],
+  [
+   "chat_tool_background_starting",
+   "Starting in the background",
+   "client-ui-creation-recommendations.creating",
+   "Creating in the background",
+   "S'està creant en segon pla",
+   0.8846
+  ],
+  [
+   "err_image_pixels",
+   "That image's resolution is too high. Compress it and try again.",
+   "conversation.image.tooManyPixels",
+   "Image resolution is too high; compress it and try again",
+   "La resolució de la imatge és massa alta; comprimeix-la i torna-ho a provar",
+   0.8814
+  ],
+  [
+   "presets_broken",
+   "Unavailable: %1$s",
+   "conversation.detail.status.unavailable",
+   "Unavailable",
+   "No disponible",
+   0.88
+  ],
+  [
+   "archived_empty",
+   "No archived sessions match",
+   "ui-workspace.empty.noneArchived",
+   "No archived sessions yet",
+   "Encara no hi ha sessions arxivades",
+   0.88
+  ],
+  [
+   "chat_tool_group_count",
+   "Tool calls: %1$d",
+   "stats.bar.tool",
+   "tool calls {value}",
+   "crides d'eina {value}",
+   0.88
+  ],
+  [
+   "preset_comp_conditional",
+   "Conditional: %1$d",
+   "ui-settings-plugin-inventory.conditionalTag",
+   "Conditional",
+   "Condicional",
+   0.88
+  ],
+  [
+   "chat_tool_ask_waiting",
+   "Waiting for your answer",
+   "ui-workspace.status.waitingAnswer",
+   "Waiting for answer",
+   "S'espera una resposta",
+   0.878
+  ],
+  [
+   "connect_button",
+   "Connect",
+   "ui-settings-general.connection.connected",
+   "Connected",
+   "Connectat",
+   0.875
+  ],
+  [
+   "settings_plugins_inventory",
+   "Plugin inventory",
+   "packages/host/plugin-inventory/locale/meta.title",
+   "plugin-inventory",
+   "plugin-inventory",
+   0.875
+  ],
+  [
+   "jobs_stopping",
+   "Stopping",
+   "job.status.stopping",
+   "stopping",
+   "s'està aturant",
+   0.875
+  ],
+  [
+   "rewind_impact_restore",
+   "Restore %1$s",
+   "forgePanel.checkout.restore",
+   "Restore",
+   "Restaura",
+   0.875
+  ],
+  [
+   "traj_insp_approval",
+   "Waited for approval",
+   "ui-approval.waiting",
+   "Waiting for approval",
+   "En espera d'aprovació",
+   0.8718
+  ],
+  [
+   "market_line_publisher",
+   "Publisher: %1$s",
+   "ui-plugin-manager.versionsPublished",
+   "Published {date}",
+   "Publicat el {date}",
+   0.8696
+  ],
+  [
+   "market_line_repository",
+   "Repository: %1$s",
+   "ui-plugin-market.factRepository",
+   "Repository",
+   "Repositori",
+   0.8696
+  ],
+  [
+   "ua_err_unavailable",
+   "This connection cannot change add-ons.",
+   "client-ui-creation-recommendations.access-denied",
+   "This connection cannot change plugins.",
+   "Aquesta connexió no pot canviar els connectors.",
+   0.8684
+  ],
+  [
+   "hs_models_retired",
+   "Not available now",
+   "trajectory.timing.notAvailable",
+   "Not available",
+   "No disponible",
+   0.8667
+  ],
+  [
+   "models_status_not_active",
+   "Not available yet",
+   "trajectory.timing.notAvailable",
+   "Not available",
+   "No disponible",
+   0.8667
+  ],
+  [
+   "settings_connection_host",
+   "Connected to",
+   "ui-settings-general.connection.connected",
+   "Connected",
+   "Connectat",
+   0.8571
+  ],
+  [
+   "panel_too_large",
+   "This file is too large to preview",
+   "forgePanel.diff.fileTooLarge",
+   "This file is too large to show",
+   "Aquest fitxer és massa gran per mostrar-lo",
+   0.8571
+  ],
+  [
+   "team_group_waiting",
+   "Waiting",
+   "conversation.ask.waiting",
+   "waiting",
+   "en espera",
+   0.8571
+  ],
+  [
+   "hs_f_timeout",
+   "Command timeout",
+   "ui-settings-shell.timeoutMs",
+   "Command timeout (ms)",
+   "Temps d'espera de la comanda (ms)",
+   0.8571
+  ],
+  [
+   "ink_files_clear_terminal",
+   "Clear terminal",
+   "conversation.tool.title.closeTerminal",
+   "Close terminal",
+   "Tanca el terminal",
+   0.8571
+  ],
+  [
+   "preview_fill",
+   "Fill screen",
+   "ui-sidebar-right.chrome.toFullscreen",
+   "Fullscreen",
+   "Pantalla completa",
+   0.8571
+  ],
+  [
+   "preview_next_page",
+   "Next page",
+   "conversation.detail.field.nextPackage",
+   "Next package",
+   "Paquet següent",
+   0.8571
+  ],
+  [
+   "runtime_state_expanded",
+   "Expanded",
+   "ui-user-questions.text.expand",
+   "Expand",
+   "Amplia",
+   0.8571
+  ],
+  [
+   "runtime_section_storage",
+   "Storage",
+   "packages/storage/storage/locale/meta.title",
+   "storage",
+   "storage",
+   0.8571
+  ],
+  [
+   "ux_b_expanded",
+   "Expanded",
+   "ui-user-questions.text.expand",
+   "Expand",
+   "Amplia",
+   0.8571
+  ],
+  [
+   "chat_error_turn",
+   "Turn failed",
+   "cordis.status.failed",
+   "Run failed",
+   "L'execució ha fallat",
+   0.8571
+  ],
+  [
+   "ux_a_load_error",
+   "Couldn\\'t load the list. Try again.",
+   "liveshare.manage.historyFailed",
+   "Could not load history. Try again.",
+   "No s'ha pogut carregar l'historial. Torneu-ho a provar.",
+   0.8529
+  ],
+  [
+   "runtime_update_previous",
+   "Previous version",
+   "ui-user-questions.nav.prev",
+   "Previous question",
+   "Pregunta anterior",
+   0.8485
+  ],
+  [
+   "ua_slot_plugin_row",
+   "Plugin list row",
+   "ui-settings-plugin-inventory.tab",
+   "Plugin list",
+   "Llista de connectors",
+   0.8462
+  ],
+  [
+   "market_line_registry",
+   "Registry: %1$s",
+   "ui-plugin-manager.registryToggle",
+   "Registry",
+   "Registre",
+   0.8421
+  ],
+  [
+   "preset_comp_empty",
+   "This preset lists no plugins.",
+   "ui-plugin-market.emptyIndex",
+   "This index lists no plugins.",
+   "Aquest índex no inclou cap connector.",
+   0.8421
+  ],
+  [
+   "ux_a_weekly",
+   "%1$s at %2$s · %3$s",
+   "ui-plugin-market.entryMetaAuthor",
+   "{version} · {author} · {date}",
+   "{version} · {author} · {date}",
+   0.8421
+  ],
+  [
+   "ux_a_session_unavailable",
+   "This chat is no longer available.",
+   "client-ui-creation-recommendations.unknown",
+   "This recommendation is no longer available.",
+   "Aquesta recomanació ja no és disponible.",
+   0.8421
+  ],
+  [
+   "ux_a_phase_applying",
+   "Applying changes…",
+   "ui-plugin-manager.applyingChange",
+   "Applying changes to {name}",
+   "S'estan aplicant els canvis a {name}",
+   0.8421
+  ],
+  [
+   "chat_max_tokens",
+   "Token limit reached",
+   "conversation.detail.ralph.limit",
+   "Round limit reached",
+   "S'ha assolit el límit de rondes",
+   0.8421
+  ],
+  [
+   "chat_retrying",
+   "Retrying…",
+   "client-ui-creation-recommendations.restoring",
+   "Restoring…",
+   "S'està restaurant…",
+   0.8421
+  ],
+  [
+   "chat_tool_title_job_output",
+   "Job output",
+   "conversation.terminal.noOutput",
+   "No output",
+   "Sense sortida",
+   0.8421
+  ],
+  [
+   "harness_take_time",
+   "More time",
+   "stats.column.model",
+   "Model time",
+   "Temps del model",
+   0.8421
+  ],
+  [
+   "toolcard_results[other]",
+   "%1$d results",
+   "conversation.detail.empty",
+   "No results",
+   "Cap resultat",
+   0.8421
+  ],
+  [
+   "voice_err_interrupted",
+   "Dictation was interrupted. Try again.",
+   "client-ui-creation-recommendations.interrupted",
+   "Creation interrupted. Try again.",
+   "La creació s'ha interromput. Torna-ho a provar.",
+   0.8406
+  ],
+  [
+   "hs_f_output",
+   "Output cap per stream",
+   "ui-settings-shell.maxOutputBytes",
+   "Output cap per stream (bytes)",
+   "Límit de sortida per flux (bytes)",
+   0.84
+  ],
+  [
+   "acct_profile_unavailable",
+   "Account details aren\\'t available right now.",
+   "ui-settings-account.profileUnavailable",
+   "Account details are not available yet.",
+   "Encara no es disposa de les dades del compte.",
+   0.8395
+  ],
+  [
+   "harness_create_plugin",
+   "Create plugin",
+   "ui-entry-customization.create",
+   "Create your plugin",
+   "Crea el teu connector",
+   0.8387
+  ],
+  [
+   "quota_current",
+   "Current provider",
+   "ui-settings-models.create",
+   "Create provider",
+   "Crea el proveïdor",
+   0.8387
+  ],
+  [
+   "hs_section_more",
+   "More settings",
+   "ui-theme.fontSize.more",
+   "More font settings",
+   "Més paràmetres de lletra",
+   0.8387
+  ],
+  [
+   "err_command_no_images",
+   "/%1$s doesn't take attachments. Remove them first.",
+   "conversation.command.attachmentsUnsupported",
+   "/{command} does not accept attachments; remove them first",
+   "/{command} no accepta adjunts; suprimeix-los primer",
+   0.8333
+  ],
+  [
+   "quota_tokens_total",
+   "Total",
+   "trajectory.timeline.total",
+   "Total {duration}",
+   "Total {duration}",
+   0.8333
+  ],
+  [
+   "team_title",
+   "Agent team",
+   "agent-team.command.title",
+   "Agent teamwork",
+   "Treball en equip d'agents",
+   0.8333
+  ],
+  [
+   "ink_files_archived_search",
+   "Search archived sessions",
+   "ui-workspace.toast.archivedFilter",
+   "filter archived sessions",
+   "filtrar les sessions arxivades",
+   0.8333
+  ],
+  [
+   "models_key_placeholder",
+   "Paste your API key",
+   "ui-settings-models.keyPlaceholder",
+   "Enter your API key",
+   "Introduïu la clau de l'API",
+   0.8333
+  ],
+  [
+   "projects_share_chooser",
+   "Share %1$s",
+   "liveshare.header.action",
+   "Share",
+   "Comparteix",
+   0.8333
+  ],
+  [
+   "update_resume",
+   "Resume",
+   "stats.event.reason.resume",
+   "resume",
+   "retomada",
+   0.8333
+  ],
+  [
+   "chat_tool_state_goal_cleared",
+   "Cleared",
+   "job.section.clear",
+   "Clear",
+   "Esborra",
+   0.8333
+  ],
+  [
+   "goal_resume",
+   "Resume",
+   "stats.event.reason.resume",
+   "resume",
+   "retomada",
+   0.8333
+  ],
+  [
+   "hold_session_actions",
+   "Session actions",
+   "ui-workspace.actions.session.aria",
+   "Session actions for {name}",
+   "Accions de la sessió {name}",
+   0.8333
+  ],
+  [
+   "permission_preset_auto",
+   "Auto review",
+   "forgePanel.review.queue",
+   "Add to review",
+   "Afegeix a la revisió",
+   0.8333
+  ],
+  [
+   "chat_jump_latest_new[other]",
+   "%1$d new",
+   "ui-plugin-manager.versionsNewerCount",
+   "{count} newer",
+   "{count} més recents",
+   0.8333
+  ],
+  [
+   "market_provided_line",
+   "This plugin comes with DSH.",
+   "ui-plugin-manager.installBundledTitle",
+   "This plugin ships with DSH",
+   "Aquest connector ve amb el DSH",
+   0.8302
+  ],
+  [
+   "harness_automation_search",
+   "Search automation tasks",
+   "conversation.detail.schedule.count",
+   "{count} automation tasks",
+   "{count} tasques d'automatització",
+   0.8293
+  ],
+  [
+   "shortcuts_toggle_list",
+   "Show or hide sessions",
+   "ui-workspace.sessions.expand",
+   "Show {n} more sessions",
+   "Mostra {n} sessions més",
+   0.8293
+  ],
+  [
+   "traj_row_approval",
+   "Waited %1$s for approval",
+   "ui-approval.waiting",
+   "Waiting for approval",
+   "En espera d'aprovació",
+   0.8293
+  ],
+  [
+   "presets_empty",
+   "No agent presets",
+   "ui-agent-preset.nav",
+   "Agent presets",
+   "Configuracions predefinides d'agent",
+   0.8276
+  ],
+  [
+   "preset_comp_open",
+   "View contents",
+   "client-ui-creation-recommendations.expandContent",
+   "View all content",
+   "Mostra tot el contingut",
+   0.8276
+  ],
+  [
+   "connect_lost_reconnecting",
+   "Reconnecting to %1$s",
+   "ui-settings-general.connection.connecting",
+   "Reconnecting",
+   "Reconnectant…",
+   0.8276
+  ],
+  [
+   "goal_blocked_reason",
+   "Blocker: %1$s",
+   "conversation.detail.goal.reason",
+   "Blocker",
+   "Bloqueig",
+   0.8235
+  ],
+  [
+   "quota_checked",
+   "Checked: %1$s",
+   "ui-plugin-manager.updateStepChecking",
+   "Check {version}",
+   "Comprova {version}",
+   0.8235
+  ],
+  [
+   "acct_progress_title",
+   "Signing in",
+   "ui-settings-account.signIn",
+   "Sign in",
+   "Inicia la sessió",
+   0.8235
+  ],
+  [
+   "browser_open_again",
+   "Open again",
+   "open-in-app.menu.openIn",
+   "Open in",
+   "Obre amb",
+   0.8235
+  ],
+  [
+   "ink_files_rendered",
+   "Rendered",
+   "conversation.todo.diff.movedItem",
+   "Reordered",
+   "Reordenada",
+   0.8235
+  ],
+  [
+   "models_status_not_set_up",
+   "Not set up",
+   "liveshare.dialog.relaySource.unset",
+   "Not set",
+   "Sense definir",
+   0.8235
+  ],
+  [
+   "preset_comp_plugins",
+   "Plugins: %1$d",
+   "ui-plugin-manager.panel",
+   "Plugins",
+   "Connectors",
+   0.8235
+  ],
+  [
+   "chat_queue_placement_queued",
+   "Next turn",
+   "schedule.catalog.list.nextRun",
+   "Next run",
+   "Propera execució",
+   0.8235
+  ],
+  [
+   "runtime_status_not_set_up",
+   "Not set up",
+   "liveshare.dialog.relaySource.unset",
+   "Not set",
+   "Sense definir",
+   0.8235
+  ],
+  [
+   "traj_insp_speed_value",
+   "%1$d tokens/s",
+   "trajectory.unit.tokensPerSecond",
+   "{value} tok/s",
+   "{value} tok/s",
+   0.8235
+  ],
+  [
+   "chat_process_title",
+   "Process",
+   "conversation.detail.field.pid",
+   "Process ID",
+   "ID del procés",
+   0.8235
+  ],
+  [
+   "chat_tool_title_goal_create",
+   "Set goal",
+   "ui-goal.action.save",
+   "Save goal",
+   "Desa l'objectiu",
+   0.8235
+  ],
+  [
+   "ink_chat_files_tab",
+   "Files · %1$d",
+   "trajectory.layout.fileAttachments",
+   "Files ×{count}",
+   "Fitxers ×{count}",
+   0.8235
+  ],
+  [
+   "ink_chat_queue_next_turn",
+   "Next turn",
+   "schedule.catalog.list.nextRun",
+   "Next run",
+   "Propera execució",
+   0.8235
+  ],
+  [
+   "runtime_button_stopping",
+   "Stopping…",
+   "job.status.stopping",
+   "stopping",
+   "s'està aturant",
+   0.8235
+  ],
+  [
+   "preview_table_truncated",
+   "Showing %1$d of %2$d rows",
+   "conversation.read.window",
+   "Showing {shown} of {total} lines",
+   "Mostra {shown} de {total} línies",
+   0.8205
+  ],
+  [
+   "ux_b_countdown_seconds[other]",
+   "Continuing in %1$s seconds",
+   "ui-user-questions.wait.countdown",
+   "Continuing in {seconds}s",
+   "Es continua en {seconds} s",
+   0.8205
+  ],
+  [
+   "runtime_issue_network",
+   "Couldn't reach the download server. Check your connection and try again.",
+   "ui-settings-general.desktop.update.downloadNetworkFailed",
+   "Could not download the update. Check your connection and try again.",
+   "No s'ha pogut descarregar l'actualització. Comproveu la connexió i torneu-ho a provar.",
+   0.8201
+  ],
+  [
+   "acct_outcome_cancelled",
+   "The last sign-in was cancelled.",
+   "client-ui-creation-recommendations.applicationCancelled",
+   "The last change was cancelled.",
+   "L'últim canvi s'ha cancel·lat.",
+   0.8197
+  ],
+  [
+   "jobs_output_empty",
+   "No output yet",
+   "conversation.terminal.noOutput",
+   "No output",
+   "Sense sortida",
+   0.8182
+  ],
+  [
+   "models_provider_removed",
+   "%1$s is removed.",
+   "conversation.todo.diff.removed",
+   "{count} removed",
+   "{count} suprimides",
+   0.8182
+  ],
+  [
+   "traj_insp_kind_model",
+   "Model reply",
+   "stats.event.model-retry",
+   "Model retry",
+   "Reintent del model",
+   0.8182
+  ],
+  [
+   "ua_nothing_title",
+   "Nothing found",
+   "ui-plugin-manager.versionsProblemNotFound",
+   "Not found",
+   "No s'ha trobat",
+   0.8182
+  ],
+  [
+   "chat_copy_message",
+   "Copy message",
+   "ui-file-actions.menu.copyImage",
+   "Copy image",
+   "Copia la imatge",
+   0.8182
+  ],
+  [
+   "chat_tool_places_none",
+   "Nothing found",
+   "ui-plugin-manager.versionsProblemNotFound",
+   "Not found",
+   "No s'ha trobat",
+   0.8182
+  ],
+  [
+   "connect_found_untrusted",
+   "Not trusted",
+   "voice-input.stepStatus.pending",
+   "Not started",
+   "No s'ha començat",
+   0.8182
+  ],
+  [
+   "connect_lost_attempt",
+   "Attempt %1$d",
+   "ui-plugin-manager.installAttemptBadge",
+   "Attempt {index} · {registry}",
+   "Intent {index} · {registry}",
+   0.8182
+  ],
+  [
+   "harness_automations",
+   "Automations",
+   "schedule.catalog.trigger.label",
+   "Automation tasks",
+   "Tasques d'automatització",
+   0.8148
+  ],
+  [
+   "splash_connecting",
+   "Connecting to %1$s…",
+   "ui-sidebar-terminal.connecting",
+   "Connecting…",
+   "S'està connectant…",
+   0.8148
+  ],
+  [
+   "projects_job_hide",
+   "Keep going in the background",
+   "client-ui-creation-recommendations.creating",
+   "Creating in the background",
+   "S'està creant en segon pla",
+   0.8148
+  ],
+  [
+   "update_hide",
+   "Keep going in the background",
+   "client-ui-creation-recommendations.creating",
+   "Creating in the background",
+   "S'està creant en segon pla",
+   0.8148
+  ],
+  [
+   "ux_b_session",
+   "Conversation",
+   "packages/client/ui-conversation/locale/meta.title",
+   "ui-conversation",
+   "ui-conversation",
+   0.8148
+  ],
+  [
+   "chat_tool_ask_answered",
+   "%1$d of %2$d answered",
+   "conversation.ask.answered",
+   "{answered}/{total} answered",
+   "{answered}/{total} respostes",
+   0.8148
+  ],
+  [
+   "connect_sign_in_to",
+   "Sign in to %1$s",
+   "ui-settings-account.balanceSignedOut",
+   "Sign in to view",
+   "Inicia la sessió per a veure-ho",
+   0.8148
+  ],
+  [
+   "models_section_add",
+   "Add a provider",
+   "ui-settings-models.add",
+   "Add model provider",
+   "Afegeix un proveïdor de models",
+   0.8125
+  ],
+  [
+   "projects_clone_private",
+   "Private repository",
+   "ui-plugin-manager.installSubjectGit",
+   "Git repository",
+   "Repositori Git",
+   0.8125
+  ],
+  [
+   "plan_review_title",
+   "Plan ready for review",
+   "forgePanel.change.markReady",
+   "Ready for review",
+   "A punt per a la revisió",
+   0.8108
+  ],
+  [
+   "ux_b_no_matches",
+   "No matching references",
+   "forgePanel.diff.base.empty",
+   "No matching branches",
+   "No hi ha cap branca que hi coincideixi",
+   0.8095
+  ],
+  [
+   "details_archived",
+   "Session archived.",
+   "ui-workspace.toast.archived",
+   "Session archived. You can",
+   "S'ha arxivat la sessió. Podeu",
+   0.8095
+  ],
+  [
+   "harness_automation_empty_inactive",
+   "No inactive automation tasks",
+   "conversation.detail.schedule.empty",
+   "No automation tasks",
+   "Cap tasca d'automatització",
+   0.8085
+  ],
+  [
+   "jobs_output_dropped",
+   "Earlier output was dropped",
+   "job.output.gap",
+   "… earlier output dropped …",
+   "… sortida anterior descartada …",
+   0.8077
+  ],
+  [
+   "chat_attachment_upload_failed",
+   "Upload failed. Tap to retry.",
+   "conversation.file.uploadFailed",
+   "Upload failed; click to retry",
+   "No s'ha pogut penjar; feu clic per a tornar-ho a provar",
+   0.807
+  ]
+ ],
+ "shared_key_text_diffs": []
+}
