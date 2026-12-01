@@ -15,7 +15,7 @@ class PermissionPresetLabelResourcesTest {
     // ----- locale resources -----
 
     private val locales = listOf(
-        "values", "values-ar", "values-bn", "values-es", "values-fr", "values-hi",
+        "values", "values-ar", "values-bn", "values-ca", "values-es", "values-fr", "values-hi",
         "values-pt", "values-ru", "values-th", "values-ur", "values-zh-rCN",
     )
 

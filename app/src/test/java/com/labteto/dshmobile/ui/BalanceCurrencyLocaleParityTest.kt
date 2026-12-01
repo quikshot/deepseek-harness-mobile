@@ -8,7 +8,7 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * The "Also show balance in" strings: all eleven languages carry every key, keep each `%1$s`, and
+ * The "Also show balance in" strings: all twelve languages carry every key, keep each `%1$s`, and
  * hold no em dash (on-screen text in this app is written the way a person writes it).
  */
 class BalanceCurrencyLocaleParityTest {
@@ -28,7 +28,7 @@ class BalanceCurrencyLocaleParityTest {
         val baseline = strings(File(res, "values"))
         assertEquals(10, baseline.size)
         val locales = res.listFiles()!!.filter { File(it, "strings.xml").exists() }
-        assertEquals(11, locales.size)
+        assertEquals(12, locales.size)
         locales.forEach { directory ->
             val translated = strings(directory)
             assertEquals(directory.name, baseline.keys, translated.keys)

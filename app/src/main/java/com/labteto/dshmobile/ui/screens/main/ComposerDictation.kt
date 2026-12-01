@@ -640,7 +640,7 @@ internal fun dictationLanguageLabel(choice: String?): String = when {
     else -> LanguageOptions.firstOrNull { it.tag == choice }?.label ?: stringResource(R.string.voice_language_device)
 }
 
-/** The stored choices in the order the picker lists them: follow the app, the phone's, then the eleven. */
+/** The stored choices in the order the picker lists them: follow the app, the phone's, then the twelve. */
 internal val DictationChoices: List<String?> =
     listOf(null, DictationLanguageChoice.DEVICE) + DictationLanguages.keys.sortedBy { tag ->
         LanguageOptions.indexOfFirst { it.tag == tag }

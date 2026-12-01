@@ -270,7 +270,7 @@ fun SettingsScreen(onClose: () -> Unit, viewModel: SettingsViewModel = hiltViewM
                         modifier = Modifier.padding(top = DsSpacing.small),
                     )
                     // The composer's own labels, not copies: the same two modes must not be named
-                    // differently in the sheet and here, in any of the eleven languages.
+                    // differently in the sheet and here, in any of the twelve languages.
                     DsSegmented(
                         segments = listOf(
                             DsSegment(DELIVERY_QUEUE, stringResource(R.string.chat_composer_queue)),

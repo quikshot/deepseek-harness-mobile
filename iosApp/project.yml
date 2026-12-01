@@ -48,9 +48,9 @@ targets:
         # unless the plist says otherwise.
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        # The 11 languages the Android app ships, so iOS offers them in the app's language setting
+        # The 12 languages the Android app ships, so iOS offers them in the app's language setting
         # and picks the right one. zh-Hans is how iOS names Simplified Chinese.
-        CFBundleLocalizations: [en, ar, bn, es, fr, hi, pt, ru, th, ur, zh-Hans]
+        CFBundleLocalizations: [en, ar, bn, ca, es, fr, hi, pt, ru, th, ur, zh-Hans]
         LSRequiresIPhoneOS: true
         # Compose Multiplatform refuses to start on an iPhone with a 120 Hz display (every Pro model)
         # without this key, and the CI simulator is one: the app dies on its first frame.

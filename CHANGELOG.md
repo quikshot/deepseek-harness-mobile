@@ -7,6 +7,10 @@ All notable changes to DSH Mobile are documented here. Format based on
 
 ### Added
 
+- **Catalan.** The app speaks Catalan, its twelfth language: **Català** joins the language
+  picker, Android 13+ language settings and the iOS app-language list, with every string
+  translated and locale parity enforced by the same tests as the other languages. The wording
+  follows Softcatalà style and reuses the web app's Catalan corpus where the text matches.
 - **Resize and pin the session tree on foldables and tablets.** On wide layouts the session list can
   stay beside the chat or open as a drawer. Drag its edge to choose a comfortable width, use the
   accessible resize actions, or hide it to give the chat the full window. The chosen width and pin

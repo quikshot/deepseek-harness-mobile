@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "DSH Mobile es connecta al DeepSeek Harness que s'executa al teu propi ordinador. Només es comunica amb l'adreça que introdueixes i no mira res més de la teva xarxa.";
+"NSCameraUsageDescription" = "DSH Mobile fa servir la càmera només per llegir el codi QR de la pàgina d'aparellament del teu relay. No fa fotos ni grava vídeo.";

@@ -441,8 +441,8 @@ class PluginPresentationTest {
                 .firstOrNull { it.attributes.getNamedItem("name").nodeValue == "plugins_count_on" }
                 ?.let { directory.name to it.textContent }
         }
-        // The base language and the ten translations.
-        assertEquals(11, counts.size)
+        // The base language and the eleven translations.
+        assertEquals(12, counts.size)
         counts.forEach { (language, text) ->
             assertTrue("$language keeps both numbers", text.contains("%1\$d") && text.contains("%2\$d"))
             assertFalse("$language has a breaking space inside the count phrase: $text", text.contains(' '))

@@ -17,7 +17,7 @@ object DictationLanguageChoice {
 }
 
 /**
- * The app's eleven languages and the recogniser tag each is asked for.
+ * The app's twelve languages and the recogniser tag each is asked for.
  *
  * The recogniser wants a BCP 47 tag, and a bare language is ambiguous for some services, so each
  * entry carries the region that has the most speakers of it. A service that has no model for the
@@ -30,6 +30,7 @@ val DictationLanguages: Map<String, String> = linkedMapOf(
     "hi" to "hi-IN",
     "es" to "es-ES",
     "fr" to "fr-FR",
+    "ca" to "ca-ES",
     "ar" to "ar-SA",
     "bn" to "bn-BD",
     "pt" to "pt-BR",
@@ -65,7 +66,7 @@ fun languageAttempts(choice: String?, appLanguage: String?): List<String?> {
 
 /**
  * The recogniser tag for an app language code such as `zh`, `pt` or `th`, tolerating a region or
- * a script on it (`zh-CN`, `pt_BR`, `zh-Hans`). Anything outside the app's eleven languages is null.
+ * a script on it (`zh-CN`, `pt_BR`, `zh-Hans`). Anything outside the app's twelve languages is null.
  */
 internal fun recognizerTagFor(appTag: String): String? {
     val primary = appTag.trim().lowercase(Locale.ROOT).split('-', '_').firstOrNull().orEmpty()

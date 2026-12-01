@@ -84,8 +84,8 @@ Questions, stuck on something, or just want to chat? Join the [Discord](https://
   sessions.
 - Make it yours. The Ink design comes in light and dark, with accent presets or a colour of your
   own, true black for OLED screens and a text size you can change.
-- Use the app in English, Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese,
-  Russian, Urdu or Thai. Right-to-left languages are supported.
+- Use the app in English, Chinese, Hindi, Spanish, French, Catalan, Arabic, Bengali,
+  Portuguese, Russian, Urdu or Thai. Right-to-left languages are supported.
 - Update the app from inside the app: it downloads the new version, checks it, and hands it to
   Android's installer.
 

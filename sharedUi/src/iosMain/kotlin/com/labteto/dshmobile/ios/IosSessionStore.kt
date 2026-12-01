@@ -27,7 +27,7 @@ import platform.Foundation.*
 /**
  * [StorePlatform] on iOS.
  *
- * The three messages come from the shared string resources, in the same 11 languages as Android. Reading one is a
+ * The three messages come from the shared string resources, in the same 12 languages as Android. Reading one is a
  * suspend call and the port's properties are not, so [loadMessages] reads them once when the app starts; iOS
  * restarts an app whose language the person changes, so once is enough. Until then they are empty, which only a
  * goal, migration or subagent action in the first moments after launch could show.

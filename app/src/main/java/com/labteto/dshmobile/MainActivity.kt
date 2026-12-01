@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
         notifications.ensureChannels()
         if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
 
-        // Apply the persisted in-app language (11 locales, incl. Thai/RTL).
+        // Apply the persisted in-app language (12 locales, incl. Thai/RTL).
         //
         // This only handles a *change* made while the app is running. Restoring the choice on
         // launch is AppCompat's job, via the `autoStoreLocales` service declared in the manifest:

@@ -23,7 +23,7 @@ class UsageLocaleParityTest {
         // The card never prints "no data": an unknown state is simply not drawn.
         assertFalse(baseline.containsKey("quota_unknown"))
         val locales=res.listFiles()!!.filter { File(it,"strings.xml").exists() }
-        assertEquals(11,locales.size)
+        assertEquals(12,locales.size)
         val argument=Regex("%[0-9]+[$][sd]")
         locales.forEach { directory ->
             val translated=strings(directory)

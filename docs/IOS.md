@@ -583,7 +583,7 @@ Each wall is a small interface or an `expect`/`actual` with its reasoning in KDo
 ### Strings
 
 The strings of a moved screen are Compose Multiplatform resources in `sharedUi/src/commonMain/composeResources/values*/strings.xml`,
-in all 11 locales, generated from the Android resources with the wording unchanged
+in all 12 locales, generated from the Android resources with the wording unchanged
 (`node tools/shared-strings/sync.mjs`; the only edit is dropping the backslash of Android's `\'`). Two string
 systems coexist for now, and the rule that keeps them honest is:
 
@@ -685,7 +685,7 @@ in Connect are probed the same way (pinned client, bearer), so they show real st
 an `AVCaptureMetadataOutput` set to QR, a preview layer in a `UIView` that Compose hosts with `UIKitView`, started off the
 main thread. It asks for the camera on arrival, and its notices are Android's, with the same strings: no camera, permission
 not given, permission refused (with a button to Settings), the session failing to start, and always "Type the code instead".
-`NSCameraUsageDescription` is in the plist and in all 11 `InfoPlist.strings`; AVFoundation is linked by `project.yml`
+`NSCameraUsageDescription` is in the plist and in all 12 `InfoPlist.strings`; AVFoundation is linked by `project.yml`
 (a static Kotlin framework does not carry its system frameworks). The sheet is forced dark, as Android's is.
 
 **What iOS does not have yet, on purpose:** no flashlight, no "choose a photo" (a QR in a screenshot needs a `PHPicker` and a
@@ -742,7 +742,7 @@ this client's protocol baseline. It shows no harness name or version because the
 `host.describe`, and the ready frame carries only the home directory (the Android details panel shows the same
 baseline).
 
-**Strings** are the Android app's own keys and text, in all 11 locales (see "Strings" under "The shared UI"). The
+**Strings** are the Android app's own keys and text, in all 12 locales (see "Strings" under "The shared UI"). The
 Info.plist permission text is translated in `iosApp/DSHMobile/<language>.lproj/InfoPlist.strings`.
 
 **Version.** `iosApp/scripts/version.sh` reads the one version this repo has, the fallback literal in
@@ -802,7 +802,7 @@ relay's TLS. Which of the two to submit is a decision for when a submission is m
 
 **The local-network prompt.** Since iOS 14 the first connection to a device on the Wi-Fi makes iOS ask whether
 the app may find and connect to devices on the local network. `NSLocalNetworkUsageDescription` is the text it
-shows, in the 11 languages. Loopback is exempt, so the simulator never shows it and CI cannot exercise it: what a
+shows, in the 12 languages. Loopback is exempt, so the simulator never shows it and CI cannot exercise it: what a
 *denied* permission looks like through `TransportFailure.ios.kt` is unverified until a phone does it.
 `NSBonjourServices` is not declared because nothing browses with Bonjour; the harness advertises nothing, and
 discovery on Android is a subnet sweep, which is part of the full Connect screen.

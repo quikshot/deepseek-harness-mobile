@@ -37,7 +37,7 @@ Questions, or stuck on something? Ask on the [Discord](https://discord.gg/KNQSuD
   back, never crash).
 - UI strings live in `values*/strings.xml` only — never hardcode. A screen that has moved to `:sharedUi` (the
   Connect screen so far) reads its strings from `sharedUi/src/commonMain/composeResources/values*/strings.xml`
-  instead, in the same 11 languages; `docs/IOS.md` ("Strings") has the rule and `tools/shared-strings/sync.mjs`.
+  instead, in the same 12 languages; `docs/IOS.md` ("Strings") has the rule and `tools/shared-strings/sync.mjs`.
 - Pull requests need CI green (unit tests + lint + assemble).
 
 ## Windows and system bars

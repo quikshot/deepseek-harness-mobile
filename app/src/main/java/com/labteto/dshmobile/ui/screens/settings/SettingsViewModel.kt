@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * App-language choices: the 11 shipped locales, plus following the system.
+ * App-language choices: the 12 shipped locales, plus following the system.
  *
  * A null [tag] clears the override. Without it the picker is a one-way door — once a language is
  * chosen there is no way back to whatever the device is set to.
@@ -44,6 +44,7 @@ val LanguageOptions = listOf(
     LanguageOption("hi", "हिन्दी"),
     LanguageOption("es", "Español"),
     LanguageOption("fr", "Français"),
+    LanguageOption("ca", "Català"),
     LanguageOption("ar", "العربية"),
     LanguageOption("bn", "বাংলা"),
     LanguageOption("pt", "Português"),

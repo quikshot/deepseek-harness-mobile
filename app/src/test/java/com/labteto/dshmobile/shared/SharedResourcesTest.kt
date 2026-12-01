@@ -12,7 +12,7 @@ import java.io.File
  * `:sharedUi` reads its strings, fonts and mascot as Compose Multiplatform resources, and the
  * Android app still reads the same ones as Android resources wherever a screen has not moved yet
  * (the strings of the unmoved screens, the splash screen's mascot). Two copies of a string are a
- * way for the 11 languages to drift apart without anyone noticing, so every pair is compared here,
+ * way for the 12 languages to drift apart without anyone noticing, so every pair is compared here,
  * in every locale, by the build that already runs for the Android app. The recipe for moving a
  * screen (docs/IOS.md, "The shared UI") relies on this test failing when a copy is missed.
  */
@@ -23,7 +23,7 @@ class SharedResourcesTest {
     private val sharedRes = File(repo, "sharedUi/src/commonMain/composeResources")
     private val sharedSrc = File(repo, "sharedUi/src")
 
-    private val locales = listOf("values", "values-ar", "values-bn", "values-es", "values-fr", "values-hi", "values-pt", "values-ru", "values-th", "values-ur", "values-zh-rCN")
+    private val locales = listOf("values", "values-ar", "values-bn", "values-ca", "values-es", "values-fr", "values-hi", "values-pt", "values-ru", "values-th", "values-ur", "values-zh-rCN")
 
     private val stringPattern = Regex("""<string name="([^"]+)"[^>]*>([\s\S]*?)</string>""")
 
@@ -48,7 +48,7 @@ class SharedResourcesTest {
             .toSet()
 
     @Test
-    fun `every string the shared code reads exists in all eleven languages`() {
+    fun `every string the shared code reads exists in all twelve languages`() {
         val keys = keysTheSharedCodeReads()
         assertTrue("no Res.string use found; the scan is looking in the wrong place", keys.isNotEmpty())
         for (locale in locales) {
@@ -121,7 +121,7 @@ class SharedResourcesTest {
             .toSet()
 
     @Test
-    fun `every plural the shared code reads exists in all eleven languages`() {
+    fun `every plural the shared code reads exists in all twelve languages`() {
         val keys = pluralKeysTheSharedCodeReads()
         for (locale in locales) {
             val have = sharedPlurals(locale).keys

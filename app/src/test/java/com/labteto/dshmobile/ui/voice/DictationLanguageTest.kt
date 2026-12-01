@@ -44,7 +44,7 @@ class DictationLanguageTest {
 
     @Test fun everyAppLanguageHasARecogniserTag() {
         val appLanguages = LanguageOptions.mapNotNull { it.tag }
-        assertEquals(11, appLanguages.size)
+        assertEquals(12, appLanguages.size)
         appLanguages.forEach { tag ->
             val resolved = resolveDictationLanguage(tag, null)
             assertTrue("$tag has no recogniser tag", resolved != null && resolved.startsWith("$tag-"))

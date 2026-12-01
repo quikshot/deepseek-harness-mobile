@@ -8,7 +8,7 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * The Add-ons strings, in all eleven languages, checked the way a reviewer would: the same keys
+ * The Add-ons strings, in all twelve languages, checked the way a reviewer would: the same keys
  * everywhere, every one filled in, the same `%1$s` arguments, and no dash used as punctuation (the
  * app's copy rule).
  */
@@ -28,7 +28,7 @@ class UiAddonsStringsTest {
 
     @Test
     fun `every language has the file in its own folder`() {
-        assertEquals(11, locales.size)
+        assertEquals(12, locales.size)
         locales.forEach { assertTrue(it.name, File(it, "strings_ui_addons.xml").isFile) }
     }
 
