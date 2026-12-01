@@ -429,7 +429,7 @@ release without a browser. Nothing is downloaded until you tap
 
 - **What is downloaded.** The release APK (`app-release.apk`) and its
   `SHA256SUMS.txt`, both attached to the latest release of
-  `sorsama/deepseek-harness-mobile`, as GitHub's own release API lists them.
+  `quikshot/deepseek-harness-mobile`, as GitHub's own release API lists them.
   Nothing else is fetched, and nothing is uploaded.
 - **From where.** HTTPS only, and only from `api.github.com`, `github.com` and
   the hosts GitHub serves release files from (`objects.githubusercontent.com`,

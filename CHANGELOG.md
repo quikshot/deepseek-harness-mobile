@@ -18,6 +18,9 @@ All notable changes to DSH Mobile are documented here. Format based on
 
 ### Changed
 
+- **Update checks point at this fork.** The in-app updater and the debug feed override now look for
+  releases in `quikshot/deepseek-harness-mobile` instead of the upstream repository, so a
+  test build published from here reaches installs on its own terms.
 - **The chat's top bar is one row, and its view tabs step aside while you read back.** The session
   title now sits over the model name, and one tap on that pair opens the model picker (a subagent's
   chat shows its model without the picker). It replaces the boxed model button on one row and the

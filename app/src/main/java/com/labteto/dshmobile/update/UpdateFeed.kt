@@ -49,7 +49,7 @@ data class UpdateFeed(
     val policy: DownloadHostPolicy,
 ) {
     companion object {
-        const val REPO = "sorsama/deepseek-harness-mobile"
+        const val REPO = "quikshot/deepseek-harness-mobile"
 
         val GitHub = UpdateFeed(
             latestReleaseUrl = "https://api.github.com/repos/$REPO/releases/latest",
