@@ -44,8 +44,21 @@ interface SpeechListener {
  * [DictationController]).
  */
 interface SpeechEngine {
-    /** Whether the phone has a recognition service at all. Constant for a given engine. */
+    /**
+     * Whether a recogniser is there at all — the phone's service, or a harness willing to
+     * transcribe. Constant for one engine; a screen that wants another engine builds a new one.
+     */
     val available: Boolean
+
+    /**
+     * How long between the end of a take and its answer is still worth waiting for.
+     *
+     * The recogniser on the phone answers in well under a second of silence after the stop, so the
+     * default is short: waiting longer would leave the person looking at "Finishing…" for nothing.
+     * A harness that runs a full model over the recording needs seconds, and the person would rather
+     * wait for the real text than be told it timed out.
+     */
+    val finishDeadlineMs: Long get() = DEFAULT_FINISH_DEADLINE_MS
 
     /**
      * Begins one take, listening for [language] (a BCP 47 tag) or for the phone's own when null.
@@ -61,6 +74,11 @@ interface SpeechEngine {
 
     /** Gives back everything held for the take: the recogniser. Nothing more is reported afterwards. */
     fun release()
+
+    companion object {
+        /** [finishDeadlineMs] for a recogniser that answers as soon as the person stops. */
+        const val DEFAULT_FINISH_DEADLINE_MS = 4_000L
+    }
 }
 
 /** A one-shot timer, so the controller's deadlines run without a real clock in a test. */

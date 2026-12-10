@@ -1002,6 +1002,33 @@ class DshApiClient(
         JsonElement.serializer(),
     )
 
+    // ------------------------------------------------------------------ speech
+
+    /**
+     * `speech/catalog` — the recognizers the harness has, its default choice, and its limits.
+     *
+     * The experimental speech Remote (`packages/experimental/api-speech-to-text`) is an optional
+     * bundle, so this is also the capability probe: without it the answer is
+     * `gateway/definition-unavailable`. Reading it never prepares a recognizer and never costs the
+     * host anything beyond the roster, which is why it belongs in the connection's probe set.
+     */
+    suspend fun speechCatalog(): RpcResult<SpeechCatalog> = callEmpty("speech/catalog")
+
+    /**
+     * `speech/transcribe` — one whole recording, transcribed without touching a Session.
+     *
+     * The host validates the bytes before any provider sees them: base64 that is not canonical, a
+     * WAV over `maxAudioBytes` (checked on the encoded length as `ceil(bytes / 3) * 4`), or a header
+     * that is not exactly 16 kHz mono PCM16 with a 44-byte canonical header comes back as
+     * `speech/invalid-audio`; anything that fails after that, including a provider that is not ready
+     * or a recording longer than `maxDurationSeconds`, comes back as `speech/transcription-failed`
+     * with the host's message in `details.reason`. Sending anything but what
+     * [com.labteto.dshmobile.core.wire.dto.SpeechTranscriptionRequest] describes is therefore a bug
+     * in this app, not a state a person can be in.
+     */
+    suspend fun speechTranscribe(request: SpeechTranscriptionRequest): RpcResult<SpeechTranscript> =
+        callRequest("speech/transcribe", request)
+
     // ------------------------------------------------------------------ downloads
 
     /**

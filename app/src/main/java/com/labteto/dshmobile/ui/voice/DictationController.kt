@@ -209,7 +209,7 @@ class DictationController(
 
     /** From here the service owes an answer; if it never comes, what was on screen is kept rather than nothing. */
     private fun awaitResult() {
-        deadline(FINISH_DEADLINE_MS) {
+        deadline(engine.finishDeadlineMs) {
             if (stateFlow.value is DictationState.Finishing) {
                 engine.cancel()
                 if (lastPartial.isBlank()) fail(DictationProblem.Timeout) else complete(lastPartial)
@@ -336,8 +336,7 @@ class DictationController(
     private companion object {
         /** A recogniser that has not said it is ready by now is not going to. */
         const val START_DEADLINE_MS = 10_000L
-
-        /** How long a stop may wait for the service's answer before the last partial is taken instead. */
-        const val FINISH_DEADLINE_MS = 4_000L
+        // How long a stop may wait for the answer is the engine's, not this constant's: a phone
+        // recogniser answers at once, a harness running a model over the recording takes seconds.
     }
 }
