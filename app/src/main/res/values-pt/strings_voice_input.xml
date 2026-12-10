@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">Escolher idioma do ditado</string>
     <string name="voice_language_follow_app">Igual ao app</string>
     <string name="voice_language_device">Padrão do telefone</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">Detecção automática</string>
 
     <string name="voice_setting_title">Botão de ditado</string>
     <string name="voice_setting_hint">Adiciona um microfone à caixa de mensagem. O serviço de voz do telefone transforma a fala em texto.</string>
     <string name="voice_unavailable_hint">Este telefone não tem serviço de reconhecimento de voz, por isso o microfone não aparece.</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">Reconhecimento de voz</string>
+    <string name="voice_engine_phone">Este telefone</string>
+    <string name="voice_engine_harness">O harness</string>
+    <string name="voice_engine_phone_hint">A fala fica no telefone, que é quem decide quais idiomas ele pode ouvir.</string>
+    <string name="voice_engine_harness_hint">A gravação é enviada ao harness, que a transforma em texto com o modelo de voz que tem, o mesmo que o app web usa para ditar.</string>
+    <string name="voice_setting_hint_harness">Adiciona um microfone à caixa de mensagem. O harness transforma a fala em texto.</string>
+
     <string name="voice_notice_title">Ditado</string>
     <string name="voice_notice_body">A fala é processada pelo serviço de voz do telefone, que pode ser um serviço on-line do fabricante. Ela não é enviada ao harness.</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">A gravação é enviada ao harness, que a transforma em texto com o seu próprio modelo de voz. Nada passa pelo serviço de voz do telefone.</string>
     <string name="voice_notice_continue">Continuar</string>
 
     <string name="voice_err_no_match">Não entendi. Tente de novo.</string>

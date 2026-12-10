@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">Elegir idioma del dictado</string>
     <string name="voice_language_follow_app">El mismo que la app</string>
     <string name="voice_language_device">Predeterminado del teléfono</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">Detección automática</string>
 
     <string name="voice_setting_title">Botón de dictado</string>
     <string name="voice_setting_hint">Añade un micrófono al cuadro de mensaje. El servicio de voz del teléfono convierte la voz en texto.</string>
     <string name="voice_unavailable_hint">Este teléfono no tiene un servicio de reconocimiento de voz, por eso no se muestra el micrófono.</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">Reconocimiento de voz</string>
+    <string name="voice_engine_phone">Este teléfono</string>
+    <string name="voice_engine_harness">El harness</string>
+    <string name="voice_engine_phone_hint">La voz se queda en el teléfono, que es quien decide qué idiomas puede oír.</string>
+    <string name="voice_engine_harness_hint">La grabación se envía al harness, que la convierte en texto con el modelo de voz que tiene, el mismo con el que se dicta desde la app web.</string>
+    <string name="voice_setting_hint_harness">Añade un micrófono al cuadro de mensaje. El harness convierte la voz en texto.</string>
+
     <string name="voice_notice_title">Dictado</string>
     <string name="voice_notice_body">El servicio de voz del teléfono procesa lo que dices, y puede ser un servicio en línea del fabricante. No se envía al harness.</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">La grabación se envía al harness, que la convierte en texto con su propio modelo de voz. No pasa nada por el servicio de voz del teléfono.</string>
     <string name="voice_notice_continue">Continuar</string>
 
     <string name="voice_err_no_match">No se entendió. Inténtalo de nuevo.</string>

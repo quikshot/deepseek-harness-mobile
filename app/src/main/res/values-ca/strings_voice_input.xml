@@ -14,15 +14,27 @@
     <string name="voice_language_hold_label">Trieu l\'idioma del dictat</string>
     <string name="voice_language_follow_app">Igual que l\'aplicació</string>
     <string name="voice_language_device">Predeterminat del telèfon</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">Detecció automàtica</string>
 
     <!-- Settings, Chat. -->
     <string name="voice_setting_title">Botó de dictat</string>
     <string name="voice_setting_hint">Afegeix un micròfon al compositor. El servei de veu del telèfon converteix la veu en text.</string>
     <string name="voice_unavailable_hint">Aquest telèfon no té cap servei de reconeixement de la veu, per això no es mostra el micròfon.</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">Reconeixement de la veu</string>
+    <string name="voice_engine_phone">El telèfon</string>
+    <string name="voice_engine_harness">El harness</string>
+    <string name="voice_engine_phone_hint">La veu es queda al telèfon, que és qui decideix quines llengües pot sentir.</string>
+    <string name="voice_engine_harness_hint">La gravació s\'envia al harness, que la converteix en text amb el model de veu que té, el mateix amb què es dicta des de l\'aplicació web.</string>
+    <string name="voice_setting_hint_harness">Afegeix un micròfon al compositor. El harness converteix la veu en text.</string>
+
     <!-- Shown once, before the first use. -->
     <string name="voice_notice_title">Dictat</string>
     <string name="voice_notice_body">La veu la processa el servei del telèfon, que pot ser un servei en línia del fabricant. No s\'envia al harness.</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">La gravació s\'envia al harness, que la converteix en text amb el seu model de veu. No passa pel servei de veu del telèfon.</string>
     <string name="voice_notice_continue">Continua</string>
 
     <!-- Short messages under the message box. None of them touch the draft. -->

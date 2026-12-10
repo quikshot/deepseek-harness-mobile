@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">اختيار لغة الإملاء</string>
     <string name="voice_language_follow_app">مثل لغة التطبيق</string>
     <string name="voice_language_device">الافتراضية في الهاتف</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">كشف تلقائي</string>
 
     <string name="voice_setting_title">زر الإملاء</string>
     <string name="voice_setting_hint">يضيف ميكروفونًا إلى مربع الرسالة. تحوّل خدمة الكلام في هاتفك الصوت إلى نص.</string>
     <string name="voice_unavailable_hint">لا توجد خدمة للتعرف على الكلام في هذا الهاتف، لذلك لا يظهر الميكروفون.</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">التعرف على الكلام</string>
+    <string name="voice_engine_phone">هذا الهاتف</string>
+    <string name="voice_engine_harness">harness</string>
+    <string name="voice_engine_phone_hint">يبقى الكلام داخل الهاتف، وهو الذي يحدد اللغات التي يستطيع سماعها.</string>
+    <string name="voice_engine_harness_hint">يُرسل التسجيل إلى harness، الذي يحوّله إلى نص باستخدام نموذج الكلام الذي لديه، وهو نفسه النموذج الذي يستخدمه تطبيق الويب في الإملاء.</string>
+    <string name="voice_setting_hint_harness">يضيف ميكروفونًا إلى مربع الرسالة. يحوّل harness الكلام إلى نص.</string>
+
     <string name="voice_notice_title">الإملاء</string>
     <string name="voice_notice_body">تعالج خدمة الكلام في هاتفك ما تقوله، وقد تكون خدمة عبر الإنترنت من الشركة المصنّعة. ولا يُرسل إلى harness.</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">يُرسل التسجيل إلى harness، الذي يحوّله إلى نص بنموذج الكلام الخاص به، ولا يمرّ شيء عبر خدمة الكلام في هاتفك.</string>
     <string name="voice_notice_continue">متابعة</string>
 
     <string name="voice_err_no_match">لم أفهم ما قلته. حاول مرة أخرى.</string>

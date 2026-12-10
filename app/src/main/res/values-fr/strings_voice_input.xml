@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">Choisir la langue de la dictée</string>
     <string name="voice_language_follow_app">Comme l’appli</string>
     <string name="voice_language_device">Langue du téléphone</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">Détection automatique</string>
 
     <string name="voice_setting_title">Bouton de dictée</string>
     <string name="voice_setting_hint">Ajoute un micro à la zone de message. Le service vocal du téléphone transforme la voix en texte.</string>
     <string name="voice_unavailable_hint">Ce téléphone n’a pas de service de reconnaissance vocale, le micro n’est donc pas affiché.</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">Reconnaissance vocale</string>
+    <string name="voice_engine_phone">Ce téléphone</string>
+    <string name="voice_engine_harness">Le harness</string>
+    <string name="voice_engine_phone_hint">La voix reste dans le téléphone, qui décide des langues qu’il peut entendre.</string>
+    <string name="voice_engine_harness_hint">L’enregistrement est envoyé au harness, qui le transforme en texte avec le modèle vocal dont il dispose, le même qu’utilise l’appli web pour dicter.</string>
+    <string name="voice_setting_hint_harness">Ajoute un micro à la zone de message. Le harness transforme la voix en texte.</string>
+
     <string name="voice_notice_title">Dictée</string>
     <string name="voice_notice_body">Votre voix est traitée par le service vocal du téléphone, qui peut être un service en ligne du fabricant. Elle n’est pas envoyée au harness.</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">L’enregistrement est envoyé au harness, qui le transforme en texte avec son propre modèle vocal. Il ne passe rien par le service vocal du téléphone.</string>
     <string name="voice_notice_continue">Continuer</string>
 
     <string name="voice_err_no_match">Je n’ai pas compris. Réessayez.</string>

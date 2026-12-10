@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">बोलकर लिखने की भाषा चुनें</string>
     <string name="voice_language_follow_app">ऐप जैसी</string>
     <string name="voice_language_device">फ़ोन की डिफ़ॉल्ट</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">स्वतः पहचान</string>
 
     <string name="voice_setting_title">बोलकर लिखने का बटन</string>
     <string name="voice_setting_hint">संदेश बॉक्स में माइक्रोफ़ोन जोड़ता है। आपके फ़ोन की स्पीच सेवा आवाज़ को टेक्स्ट में बदलती है।</string>
     <string name="voice_unavailable_hint">इस फ़ोन में स्पीच पहचान सेवा नहीं है, इसलिए माइक्रोफ़ोन नहीं दिखता।</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">स्पीच पहचान</string>
+    <string name="voice_engine_phone">यह फ़ोन</string>
+    <string name="voice_engine_harness">harness</string>
+    <string name="voice_engine_phone_hint">आवाज़ फ़ोन पर ही रहती है, और फ़ोन तय करता है कि वह कौन-सी भाषाएँ सुन सकता है।</string>
+    <string name="voice_engine_harness_hint">रिकॉर्डिंग harness को भेजी जाती है, जो उसे अपने स्पीच मॉडल से टेक्स्ट में बदलती है, यानी वही मॉडल जिससे वेब ऐप में बोलकर लिखा जाता है।</string>
+    <string name="voice_setting_hint_harness">संदेश बॉक्स में माइक्रोफ़ोन जोड़ता है। harness आवाज़ को टेक्स्ट में बदलता है।</string>
+
     <string name="voice_notice_title">बोलकर लिखना</string>
     <string name="voice_notice_body">आपकी आवाज़ को आपके फ़ोन की स्पीच सेवा प्रोसेस करती है, जो फ़ोन बनाने वाली कंपनी की ऑनलाइन सेवा भी हो सकती है। इसे harness को नहीं भेजा जाता।</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">रिकॉर्डिंग harness को भेजी जाती है, जो उसे अपने स्पीच मॉडल से टेक्स्ट में बदलती है। आपके फ़ोन की स्पीच सेवा को कुछ नहीं भेजा जाता।</string>
     <string name="voice_notice_continue">जारी रखें</string>
 
     <string name="voice_err_no_match">समझ नहीं आया। फिर से कोशिश करें।</string>

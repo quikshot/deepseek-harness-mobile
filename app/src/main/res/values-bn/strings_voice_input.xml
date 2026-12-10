@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">ডিকটেশনের ভাষা বেছে নিন</string>
     <string name="voice_language_follow_app">অ্যাপের মতো</string>
     <string name="voice_language_device">ফোনের ডিফল্ট</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">স্বয়ংক্রিয় শনাক্তকরণ</string>
 
     <string name="voice_setting_title">ডিকটেশন বোতাম</string>
     <string name="voice_setting_hint">বার্তার বক্সে একটি মাইক্রোফোন যোগ করে। আপনার ফোনের স্পিচ সার্ভিস কথাকে লেখায় বদলায়।</string>
     <string name="voice_unavailable_hint">এই ফোনে স্পিচ রিকগনিশন সার্ভিস নেই, তাই মাইক্রোফোন দেখানো হচ্ছে না।</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">স্পিচ রিকগনিশন</string>
+    <string name="voice_engine_phone">এই ফোনটি</string>
+    <string name="voice_engine_harness">harness</string>
+    <string name="voice_engine_phone_hint">কথা ফোনের মধ্যেই থাকে, আর ফোনই ঠিক করে কোন ভাষাগুলো শোনা যাবে।</string>
+    <string name="voice_engine_harness_hint">রেকর্ডিং harness-এ পাঠানো হয়, যা নিজের স্পিচ মডেল দিয়ে সেটিকে লেখায় বদলে দেয়। ওয়েব অ্যাপেও ডিকটেশন এই মডেলের মাধ্যমেই হয়।</string>
+    <string name="voice_setting_hint_harness">বার্তার বক্সে একটি মাইক্রোফোন যোগ করে। harness কথাকে লেখায় বদলায়।</string>
+
     <string name="voice_notice_title">ডিকটেশন</string>
     <string name="voice_notice_body">আপনার কথা ফোনের স্পিচ সার্ভিস প্রসেস করে, যা ফোন নির্মাতার অনলাইন সার্ভিসও হতে পারে। এটি harness-এ পাঠানো হয় না।</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">রেকর্ডিং harness-এ পাঠানো হয়, যা নিজের স্পিচ মডেল দিয়ে সেটিকে লেখায় বদলে দেয়। আপনার ফোনের স্পিচ সার্ভিসে কিছুই পাঠানো হয় না।</string>
     <string name="voice_notice_continue">চালিয়ে যান</string>
 
     <string name="voice_err_no_match">বুঝতে পারিনি। আবার চেষ্টা করুন।</string>

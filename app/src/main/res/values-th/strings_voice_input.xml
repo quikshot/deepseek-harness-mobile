@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">เลือกภาษาที่ใช้พูด</string>
     <string name="voice_language_follow_app">ตามภาษาของแอป</string>
     <string name="voice_language_device">ค่าเริ่มต้นของโทรศัพท์</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">ตรวจจับอัตโนมัติ</string>
 
     <string name="voice_setting_title">ปุ่มพูดเป็นข้อความ</string>
     <string name="voice_setting_hint">เพิ่มไมโครโฟนในช่องข้อความ บริการเสียงของโทรศัพท์จะแปลงคำพูดเป็นข้อความ</string>
     <string name="voice_unavailable_hint">โทรศัพท์เครื่องนี้ไม่มีบริการรู้จำเสียงพูด จึงไม่แสดงไมโครโฟน</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">การรู้จำเสียงพูด</string>
+    <string name="voice_engine_phone">โทรศัพท์เครื่องนี้</string>
+    <string name="voice_engine_harness">harness</string>
+    <string name="voice_engine_phone_hint">เสียงจะอยู่ในโทรศัพท์เท่านั้น และโทรศัพท์จะเป็นตัวกำหนดว่าจะฟังภาษาใดได้</string>
+    <string name="voice_engine_harness_hint">เสียงที่บันทึกจะถูกส่งไปที่ harness และแปลงเป็นข้อความด้วยโมเดลเสียงของ harness เอง ซึ่งเป็นโมเดลเดียวกับที่เว็บแอปใช้พูดเป็นข้อความ</string>
+    <string name="voice_setting_hint_harness">เพิ่มไมโครโฟนในช่องข้อความ harness จะแปลงคำพูดเป็นข้อความ</string>
+
     <string name="voice_notice_title">พูดเป็นข้อความ</string>
     <string name="voice_notice_body">บริการเสียงของโทรศัพท์จะประมวลผลคำพูดของคุณ ซึ่งอาจเป็นบริการออนไลน์ของผู้ผลิตเครื่อง และจะไม่ถูกส่งไปที่ harness</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">เสียงที่บันทึกจะถูกส่งไปที่ harness ซึ่งแปลงเป็นข้อความด้วยโมเดลเสียงของตัวเอง และจะไม่มีการส่งสิ่งใดไปยังบริการเสียงของโทรศัพท์คุณ</string>
     <string name="voice_notice_continue">ต่อไป</string>
 
     <string name="voice_err_no_match">ฟังไม่เข้าใจ ลองอีกครั้ง</string>

@@ -14,15 +14,27 @@
     <string name="voice_language_hold_label">Choose dictation language</string>
     <string name="voice_language_follow_app">Same as the app</string>
     <string name="voice_language_device">Phone default</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">Detect automatically</string>
 
     <!-- Settings, Chat. -->
     <string name="voice_setting_title">Dictation button</string>
     <string name="voice_setting_hint">Adds a microphone to the message box. Your phone’s speech service turns speech into text.</string>
     <string name="voice_unavailable_hint">This phone has no speech recognition service, so the microphone is not shown.</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">Speech recognition</string>
+    <string name="voice_engine_phone">This phone</string>
+    <string name="voice_engine_harness">The harness</string>
+    <string name="voice_engine_phone_hint">Speech stays on the phone, which decides which languages it can hear.</string>
+    <string name="voice_engine_harness_hint">The recording goes to the harness, which turns it into text with the speech model it has, the same one the web app dictates into.</string>
+    <string name="voice_setting_hint_harness">Adds a microphone to the message box. The harness turns speech into text.</string>
+
     <!-- Shown once, before the first use. -->
     <string name="voice_notice_title">Dictation</string>
     <string name="voice_notice_body">Speech is processed by your phone’s speech service, which may be an online service from your phone’s maker. It is not sent to the harness.</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">The recording is sent to the harness, which turns it into text with its own speech model. Nothing goes to your phone’s speech service.</string>
     <string name="voice_notice_continue">Continue</string>
 
     <!-- Short messages under the message box. None of them touch the draft. -->

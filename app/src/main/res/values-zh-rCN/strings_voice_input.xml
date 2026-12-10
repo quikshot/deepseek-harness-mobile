@@ -12,13 +12,25 @@
     <string name="voice_language_hold_label">选择语音输入语言</string>
     <string name="voice_language_follow_app">与应用语言相同</string>
     <string name="voice_language_device">手机默认</string>
+    <!-- Offered instead of the one above when the harness is listening: naming no language lets it detect what was spoken. -->
+    <string name="voice_language_detect">自动识别</string>
 
     <string name="voice_setting_title">语音输入按钮</string>
     <string name="voice_setting_hint">在消息框中加入麦克风，由手机的语音服务把说的话转成文字。</string>
     <string name="voice_unavailable_hint">这部手机没有语音识别服务，所以不显示麦克风。</string>
 
+    <!-- Which of the two recognisers a dictation goes to. Shown only when the harness has one. -->
+    <string name="voice_engine_title">语音识别</string>
+    <string name="voice_engine_phone">这部手机</string>
+    <string name="voice_engine_harness">harness</string>
+    <string name="voice_engine_phone_hint">语音留在手机里，由手机决定它能听懂哪些语言。</string>
+    <string name="voice_engine_harness_hint">录音会发送给 harness，由它用自带的语音模型转成文字，也就是网页应用语音输入所用的那个模型。</string>
+    <string name="voice_setting_hint_harness">在消息框中加入麦克风，由 harness 把说的话转成文字。</string>
+
     <string name="voice_notice_title">语音输入</string>
     <string name="voice_notice_body">语音由手机的语音服务处理，可能是手机厂商的在线服务，不会发送给 harness。</string>
+    <!-- Same note when the harness is the one listening, which is what the note above rules out. -->
+    <string name="voice_notice_body_harness">录音会发送给 harness，由它用自己的语音模型转成文字，不会经过手机的语音服务。</string>
     <string name="voice_notice_continue">继续</string>
 
     <string name="voice_err_no_match">没听清，请再试一次。</string>
