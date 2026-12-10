@@ -25,7 +25,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.labteto.dshmobile.R
 import com.labteto.dshmobile.connection.AppSettings
+import com.labteto.dshmobile.connection.DictationEngine
 import com.labteto.dshmobile.ui.components.DsMenu
+import com.labteto.dshmobile.ui.components.DsSegment
+import com.labteto.dshmobile.ui.components.DsSegmented
 import com.labteto.dshmobile.ui.components.MenuItem
 import com.labteto.dshmobile.ui.components.ToggleRow
 import com.labteto.dshmobile.ui.screens.main.DictationChoices
@@ -39,25 +42,76 @@ import com.labteto.dshmobile.ui.voice.isKnownDictationChoice
 import com.labteto.dshmobile.ui.voice.speechRecognitionAvailable
 
 /**
- * The dictation switch and its language, in Settings, Chat.
+ * The dictation switch, which recogniser it uses, and its language, in Settings, Chat.
  *
  * On a phone with no speech recognition service the switch is off and cannot be turned on, and the
  * line under it says why: the microphone is not in the message box, and nothing here would bring
- * it. Many phones without Google's services are like that.
+ * it. Many phones without Google's services are like that — unless the harness has a speech Remote,
+ * which is the other way to have a microphone at all, and the only way to have one that transcribes
+ * in a language the phone's service has no model for.
+ *
+ * @param harnessSpeech whether the connected harness can transcribe (`speech/catalog` answered with a
+ *   recognizer). Only then is there a choice to make; otherwise the microphone is the phone's, exactly
+ *   as it was before this row existed.
  */
 @Composable
-internal fun DictationSettingsRows(settings: AppSettings, onSet: ((AppSettings) -> AppSettings) -> Unit) {
+internal fun DictationSettingsRows(
+    settings: AppSettings,
+    harnessSpeech: Boolean,
+    onSet: ((AppSettings) -> AppSettings) -> Unit,
+) {
     val context = LocalContext.current
-    val available = remember(context) { speechRecognitionAvailable(context) }
+    val colors = DsTheme.colors
+    val phoneSpeech = remember(context) { speechRecognitionAvailable(context) }
+    val available = phoneSpeech || harnessSpeech
+    val engine = DictationEngine.normalize(settings.dictationEngine)
+    // A harness that stopped having one reads as the phone again, and the row under the switch says
+    // who is really doing the listening rather than what the setting once asked for.
+    val usingHarness = harnessSpeech && engine == DictationEngine.HARNESS
     ToggleRow(
         label = stringResource(R.string.voice_setting_title),
         checked = available && settings.dictationEnabled,
-        hint = stringResource(if (available) R.string.voice_setting_hint else R.string.voice_unavailable_hint),
+        hint = stringResource(when {
+            !available -> R.string.voice_unavailable_hint
+            usingHarness -> R.string.voice_setting_hint_harness
+            else -> R.string.voice_setting_hint
+        }),
         enabled = available,
         onChange = { onSet { it.copy(dictationEnabled = !it.dictationEnabled) } },
     )
     if (available && settings.dictationEnabled) {
-        DictationLanguageRow(settings.dictationLanguage.takeIf { isKnownDictationChoice(it) }) { choice ->
+        if (harnessSpeech) {
+            Text(
+                stringResource(R.string.voice_engine_title),
+                style = DsType.label12,
+                color = colors.labelTertiary,
+                modifier = Modifier.padding(top = DsSpacing.small),
+            )
+            DsSegmented(
+                segments = listOf(
+                    DsSegment(DictationEngine.DEVICE, stringResource(R.string.voice_engine_phone)),
+                    DsSegment(DictationEngine.HARNESS, stringResource(R.string.voice_engine_harness)),
+                ),
+                selectedKey = engine,
+                onSelect = { mode ->
+                    // The note says where the recording goes, so switching sides has to show it again.
+                    onSet { it.copy(dictationEngine = mode, dictationNoticeSeen = false) }
+                },
+                stretch = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(
+                stringResource(
+                    if (usingHarness) R.string.voice_engine_harness_hint else R.string.voice_engine_phone_hint,
+                ),
+                style = DsType.caption11,
+                color = colors.labelTertiary,
+            )
+        }
+        DictationLanguageRow(
+            settings.dictationLanguage.takeIf { isKnownDictationChoice(it) },
+            harness = usingHarness,
+        ) { choice ->
             onSet { it.copy(dictationLanguage = choice) }
         }
     }
@@ -65,9 +119,9 @@ internal fun DictationSettingsRows(settings: AppSettings, onSet: ((AppSettings) 
 
 /** The same dropdown as the app's own language row, for the language dictation listens for. */
 @Composable
-private fun DictationLanguageRow(current: String?, onSelect: (String?) -> Unit) {
+private fun DictationLanguageRow(current: String?, harness: Boolean, onSelect: (String?) -> Unit) {
     val colors = DsTheme.colors
-    val labels = DictationChoices.associateWith { dictationLanguageLabel(it) }
+    val labels = DictationChoices.associateWith { dictationLanguageLabel(it, harness) }
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = DsSpacing.small),
         verticalAlignment = Alignment.CenterVertically,

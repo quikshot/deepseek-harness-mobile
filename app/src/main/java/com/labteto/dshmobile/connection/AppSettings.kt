@@ -119,7 +119,16 @@ data class AppSettings(
      * the phone, anything else is one of the app's language codes (see `DictationLanguageChoice`).
      */
     val dictationLanguage: String? = null,
-    /** Whether the one-time note on where the speech goes (the phone's speech service, not the harness) was shown. */
+    /**
+     * Which recogniser turns the take into text: the phone's own speech service, or the harness's
+     * speech Remote — the same one the web UI dictates into. See [DictationEngine]; it only offers a
+     * choice while the connected harness has a speech Remote at all. Per device.
+     */
+    val dictationEngine: String = DictationEngine.DEVICE,
+    /**
+     * Whether the one-time note that says who turns the speech into text was shown. Cleared when
+     * [dictationEngine] changes, because the note's whole point is where the recording goes.
+     */
     val dictationNoticeSeen: Boolean = false,
     /**
      * Which currency the DeepSeek balance is also estimated in: `off` (the default), `region` (the

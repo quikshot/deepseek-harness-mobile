@@ -133,6 +133,21 @@ internal class DictationConfig(
     val toggleTick: Int,
     val onNoticeSeen: () -> Unit,
     val onLanguageChoice: (String?) -> Unit,
+    /**
+     * What the recogniser is, for everything that has to be rebuilt when it changes: the setting
+     * switches between the phone's service and the harness, and either way a different host means a
+     * different speech Remote. Two values mean "the same recogniser as before", so a take running is
+     * never ended by an unrelated recomposition.
+     */
+    val engineKey: Any? = null,
+    /**
+     * Whether the take goes to the harness. It says who the speech goes to — which decides the note
+     * shown before the first use — and what "no language named" is called: the phone's own, or
+     * whatever the recogniser makes out.
+     */
+    val harnessSpeech: Boolean = false,
+    /** The one-time note, which says where the speech goes and so differs between the two. */
+    val noticeBodyRes: Int = R.string.voice_notice_body,
     /** Replaces the phone's recogniser: tests bring a scripted one. */
     val engineFactory: ((Context) -> SpeechEngine)? = null,
 ) : ComposerVoiceSource {
@@ -199,7 +214,7 @@ internal fun rememberComposerDictation(
     // lambda on every composition must not get a new recogniser, and with it a new controller,
     // which would end a take that is running.
     val currentFactory by rememberUpdatedState(config?.engineFactory)
-    val engine = remember(context, config != null) {
+    val engine = remember(context, config != null, config?.engineKey) {
         config?.let { (currentFactory ?: { c -> AndroidSpeechEngine(c) })(context) }
     }
     val attempts = remember(config?.languageChoice, config?.appLanguage) {
@@ -315,7 +330,7 @@ internal fun rememberComposerDictation(
         DsDialog(
             title = stringResource(R.string.voice_notice_title),
             onDismiss = { noteOpen = false },
-            body = { Text(stringResource(R.string.voice_notice_body), style = DsType.std14, color = DsTheme.colors.labelSecondary) },
+            body = { Text(stringResource(config.noticeBodyRes), style = DsType.std14, color = DsTheme.colors.labelSecondary) },
             actions = {
                 DsButton(
                     text = stringResource(R.string.common_cancel),
@@ -336,6 +351,7 @@ internal fun rememberComposerDictation(
     if (languageOpen && config != null) {
         DictationLanguageSheet(
             current = config.languageChoice,
+            harness = config.harnessSpeech,
             onPick = { choice -> config.onLanguageChoice(choice) },
             onDismiss = { languageOpen = false },
         )
@@ -632,11 +648,18 @@ internal fun pendingDictationStyle(accent: Color) =
 // Language
 // ---------------------------------------------------------------------------
 
-/** The name of a stored dictation language choice, as the picker and the Settings row show it. */
+/**
+ * The name of a stored dictation language choice, as the picker and the Settings row show it.
+ *
+ * [harness] is who will do the listening. The choice that names no language is the phone's own
+ * language when the phone is the one listening; a harness with no language named runs its own
+ * detection instead, which is a different thing and is called what it is.
+ */
 @Composable
-internal fun dictationLanguageLabel(choice: String?): String = when {
+internal fun dictationLanguageLabel(choice: String?, harness: Boolean = false): String = when {
     choice == null -> stringResource(R.string.voice_language_follow_app)
-    choice == DictationLanguageChoice.DEVICE -> stringResource(R.string.voice_language_device)
+    choice == DictationLanguageChoice.DEVICE ->
+        stringResource(if (harness) R.string.voice_language_detect else R.string.voice_language_device)
     else -> LanguageOptions.firstOrNull { it.tag == choice }?.label ?: stringResource(R.string.voice_language_device)
 }
 
@@ -652,7 +675,7 @@ internal val DictationChoices: List<String?> =
  * The same choice is in Settings (Chat), which is the way to it for a keyboard.
  */
 @Composable
-private fun DictationLanguageSheet(current: String?, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
+private fun DictationLanguageSheet(current: String?, harness: Boolean, onPick: (String?) -> Unit, onDismiss: () -> Unit) {
     val colors = DsTheme.colors
     val haptics = rememberDsHaptics()
     DsBottomSheet(title = stringResource(R.string.voice_language_title), onDismiss = onDismiss) {
@@ -673,7 +696,7 @@ private fun DictationLanguageSheet(current: String?, onPick: (String?) -> Unit, 
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        dictationLanguageLabel(choice),
+                        dictationLanguageLabel(choice, harness),
                         style = DsType.rowTitle,
                         color = colors.labelPrimary,
                         modifier = Modifier.weight(1f),

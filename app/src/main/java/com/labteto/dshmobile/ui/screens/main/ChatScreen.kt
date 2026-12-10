@@ -31,6 +31,11 @@ import androidx.compose.ui.platform.LocalDensity
 import com.labteto.dshmobile.ui.adaptive.ListControl
 import com.labteto.dshmobile.ui.adaptive.TabletopSplit
 import com.labteto.dshmobile.connection.AppSettings
+import com.labteto.dshmobile.connection.DictationEngine
+import com.labteto.dshmobile.ui.voice.HarnessSpeechEngine
+import com.labteto.dshmobile.ui.voice.HarnessSpeechTranscriber
+import com.labteto.dshmobile.ui.voice.MicrophonePcmCapture
+import com.labteto.dshmobile.ui.voice.speechLimitsOf
 import com.labteto.dshmobile.ui.media.sampleSizeFor
 import com.labteto.dshmobile.ui.rememberHostsStore
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -99,6 +104,15 @@ fun ChatScreen(
     val store = LocalSessionStore.current
     val hostsStore = rememberHostsStore()
     val appSettings by hostsStore.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+    // Who turns a dictation into text. The setting asks for the harness's recogniser — the same
+    // speech Remote the web UI dictates into — and the harness answers whether it has one at all,
+    // because a speech bundle is not mounted by default. Without an answer there, or without a
+    // connection to send the recording over, the microphone stays the phone's own, which is what it
+    // has always been.
+    val speechCatalog by store.speechCatalog.collectAsStateWithLifecycle()
+    val harnessSpeech = appSettings.dictationEngine == DictationEngine.HARNESS &&
+        store.apiForHost(store.activeHostKey) != null &&
+        speechLimitsOf(speechCatalog) != null
     val scope = rememberCoroutineScope()
     val colors = DsTheme.colors
     val context = LocalContext.current
@@ -697,9 +711,10 @@ fun ChatScreen(
             } else {
                 null
             },
-            // The microphone: off by the setting, and absent where the phone has no
-            // speech service. A take belongs to the session it was started in.
+            // The microphone: off by the setting, and absent where neither the phone nor the harness
+            // has a recogniser. A take belongs to the session it was started in.
             dictation = if (appSettings.dictationEnabled) {
+                val speechApi = if (harnessSpeech) store.apiForHost(store.activeHostKey) else null
                 DictationConfig(
                     languageChoice = appSettings.dictationLanguage,
                     appLanguage = appSettings.localeOverride,
@@ -708,6 +723,23 @@ fun ChatScreen(
                     toggleTick = dictationTick,
                     onNoticeSeen = { scope.launch { hostsStore.setSetting { it.copy(dictationNoticeSeen = true) } } },
                     onLanguageChoice = { choice -> scope.launch { hostsStore.setSetting { it.copy(dictationLanguage = choice) } } },
+                    // The engine is rebuilt when this changes, so switching recogniser — or host —
+                    // takes effect on the next take instead of needing the screen to be reopened.
+                    engineKey = if (speechApi != null) "harness:${store.activeHostKey}" else "device",
+                    harnessSpeech = speechApi != null,
+                    noticeBodyRes = if (speechApi != null) R.string.voice_notice_body_harness else R.string.voice_notice_body,
+                    engineFactory = speechApi?.let { api ->
+                        { _ ->
+                            HarnessSpeechEngine(
+                                capture = MicrophonePcmCapture(),
+                                transcriber = HarnessSpeechTranscriber(api),
+                                // Read when a take starts, from the live catalog: the host's caps are
+                                // its own, and a copy taken here could be a version of them that has
+                                // since changed.
+                                limitsSource = { speechLimitsOf(store.speechCatalog.value) },
+                            )
+                        }
+                    },
                 )
             } else {
                 null

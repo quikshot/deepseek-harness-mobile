@@ -49,6 +49,7 @@ import com.labteto.dshmobile.core.wire.dto.PluginInventorySnapshot
 import com.labteto.dshmobile.core.wire.dto.PromptContentPart
 import com.labteto.dshmobile.core.wire.dto.QUESTION_CANCELLED
 import com.labteto.dshmobile.core.wire.dto.QueueAction
+import com.labteto.dshmobile.core.wire.dto.SpeechCatalog
 import com.labteto.dshmobile.core.usage.toUsageFetch
 import com.labteto.dshmobile.core.wire.dto.ModelSelection
 import com.labteto.dshmobile.core.wire.dto.ModelSelectionProjection
@@ -392,6 +393,21 @@ class SessionStore(
      * refuses the call, which leaves it unknown, and the app looks as it always did.
      */
     val uiAddonsAvailable = featureAvailability.state(HarnessFeature.UI_ADDONS)
+    /**
+     * Whether the harness can transcribe speech at all: it mounts a speech Remote, which only happens
+     * while someone has a speech-to-text bundle on. Asked on every connection, because it decides
+     * whether Settings and the composer can offer the harness as a recogniser, and whether the
+     * microphone is offered at all on a phone with no speech service of its own.
+     */
+    val speechAvailable = featureAvailability.state(HarnessFeature.SPEECH)
+    private val speechCatalogState = MutableStateFlow<SpeechCatalog?>(null)
+    /**
+     * What the harness's speech Remote offers: the recognizer it has chosen, the languages it takes,
+     * and the two caps (`maxAudioBytes`, `maxDurationSeconds`) a recording has to stay inside. Null
+     * while unknown, and while the harness has none — the composer's engine reads its limits from here
+     * rather than from a copy that could disagree with what the host enforces.
+     */
+    val speechCatalog: StateFlow<SpeechCatalog?> = speechCatalogState.asStateFlow()
     /** The live add-on page's bridge state (its item list, the page attached right now). */
     val uiAddons = com.labteto.dshmobile.core.uisync.UiSyncState()
 
@@ -522,7 +538,19 @@ class SessionStore(
         scope.launch { featureCall(HarnessFeature.PLUGIN_MANAGEMENT, api) { api.pluginBundles() } }
         // `listIndexes` never fetches an index; it only says whether the market is there.
         scope.launch { featureCall(HarnessFeature.PLUGIN_MARKET, api) { api.marketIndexes() } }
+        scope.launch { featureCall(HarnessFeature.SPEECH, api) { readSpeechCatalog(api) } }
         probeUiAddons()
+    }
+
+    /**
+     * `speech/catalog`: the call that says whether the harness has a speech Remote, and at the same
+     * time what it can do with one. The answer is kept in [speechCatalog] for the composer, which
+     * needs the recognizer's languages and the host's own caps to build a recording it will accept.
+     */
+    private suspend fun readSpeechCatalog(api: DshApiClient): RpcResult<SpeechCatalog> {
+        val result = api.speechCatalog()
+        speechCatalogState.value = (result as? RpcResult.Ok)?.value
+        return result
     }
 
     /**
@@ -546,6 +574,9 @@ class SessionStore(
         HarnessFeature.HARNESS_SETTINGS -> { api -> api.settingsDescribe() }
         // The same spelling the Account page's own port uses: a plugin that is off answers `gateway/service-unavailable`.
         HarnessFeature.ACCOUNT -> { api -> api.accountState().withAccountCapability() }
+        // The catalog is both the probe and the answer: a harness without a speech bundle refuses the
+        // call, and one with it hands over what the composer needs to stay inside the host's limits.
+        HarnessFeature.SPEECH -> { api -> readSpeechCatalog(api) }
         else -> null
     }
 
@@ -997,6 +1028,9 @@ class SessionStore(
         if (!sameHost(prev, state) ||
             (prev.phase != state.phase && (prev.phase == ConnectionPhase.CONNECTED || state.phase == ConnectionPhase.CONNECTED))) {
             featureAvailability.reset()
+            // The next host may have no speech bundle at all; a catalog from the previous one would
+            // let the composer build a recording this host was never asked to accept.
+            speechCatalogState.value = null
         }
         if (!sameHost(prev, state)) {
             questionSessions.reset()

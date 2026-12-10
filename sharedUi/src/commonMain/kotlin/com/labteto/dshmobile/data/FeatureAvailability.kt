@@ -16,10 +16,15 @@ import kotlinx.coroutines.flow.asStateFlow
  * namespace; with it, desktop web plugin items (a pet, composer buttons) are drawn over the chat. It is
  * [ambient]: the app asks on its own on every direct connection, not because someone opened a page, so a
  * failure to ask is not reported as a connection error. Nothing about the app changes while it is unknown.
+ *
+ * [SPEECH] is the harness's speech Remote (`speech/catalog`), which exists only while a speech-to-text
+ * bundle is mounted, and none is mounted by default. With it, dictation can be transcribed there instead
+ * of by the phone's own speech service; without it the microphone dictates exactly as it always did. It is
+ * [ambient] because the app asks on every connection, to decide which recogniser the microphone offers.
  */
 enum class HarnessFeature(val ambient: Boolean = false) {
     AUTOMATION, PLUGIN_MANAGEMENT, TIMED_QUESTIONS, SESSION_REFERENCES, PRESET_COMPOSITION, PLUGIN_MARKET,
-    HARNESS_SETTINGS, ACCOUNT, UI_ADDONS(ambient = true),
+    HARNESS_SETTINGS, ACCOUNT, UI_ADDONS(ambient = true), SPEECH(ambient = true),
 }
 
 /** Connection-scoped evidence: authorization failures do not imply a missing capability. */

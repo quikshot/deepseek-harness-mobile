@@ -64,6 +64,7 @@ class HostsStore @Inject constructor(
         val SHOW_UI_ADDONS = booleanPreferencesKey("show_ui_addons")
         val DICTATION_ENABLED = booleanPreferencesKey("dictation_enabled")
         val DICTATION_LANGUAGE = stringPreferencesKey("dictation_language")
+        val DICTATION_ENGINE = stringPreferencesKey("dictation_engine")
         val DICTATION_NOTICE_SEEN = booleanPreferencesKey("dictation_notice_seen")
         val BALANCE_CURRENCY = stringPreferencesKey("balance_currency")
     }
@@ -115,6 +116,7 @@ class HostsStore @Inject constructor(
             showUiAddons = prefs[Keys.SHOW_UI_ADDONS],
             dictationEnabled = prefs[Keys.DICTATION_ENABLED] ?: true,
             dictationLanguage = prefs[Keys.DICTATION_LANGUAGE],
+            dictationEngine = DictationEngine.normalize(prefs[Keys.DICTATION_ENGINE]),
             dictationNoticeSeen = prefs[Keys.DICTATION_NOTICE_SEEN] ?: false,
             balanceCurrency = BalanceCurrency.normalize(prefs[Keys.BALANCE_CURRENCY]),
         )
@@ -328,6 +330,7 @@ class HostsStore @Inject constructor(
             next.showUiAddons?.let { prefs[Keys.SHOW_UI_ADDONS] = it } ?: prefs.remove(Keys.SHOW_UI_ADDONS)
             prefs[Keys.DICTATION_ENABLED] = next.dictationEnabled
             next.dictationLanguage?.let { prefs[Keys.DICTATION_LANGUAGE] = it } ?: prefs.remove(Keys.DICTATION_LANGUAGE)
+            prefs[Keys.DICTATION_ENGINE] = DictationEngine.normalize(next.dictationEngine)
             prefs[Keys.DICTATION_NOTICE_SEEN] = next.dictationNoticeSeen
             prefs[Keys.BALANCE_CURRENCY] = BalanceCurrency.normalize(next.balanceCurrency)
             next.localeOverride?.let { prefs[Keys.LOCALE] = it } ?: prefs.remove(Keys.LOCALE)

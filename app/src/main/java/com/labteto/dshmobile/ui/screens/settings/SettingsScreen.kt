@@ -90,6 +90,7 @@ import com.labteto.dshmobile.ui.screens.connect.harnessFailureCommand
 import com.labteto.dshmobile.ui.screens.connect.harnessFailureMessage
 import com.labteto.dshmobile.ui.screens.connect.loopbackStatusText
 import com.labteto.dshmobile.ui.screens.main.ConfirmDialog
+import com.labteto.dshmobile.ui.voice.speechLimitsOf
 import com.labteto.dshmobile.ui.components.DisclosureRow
 import com.labteto.dshmobile.ui.components.DsBottomSheet
 import com.labteto.dshmobile.ui.components.DsButton
@@ -157,6 +158,10 @@ fun SettingsScreen(onClose: () -> Unit, viewModel: SettingsViewModel = hiltViewM
     // Saveable for the same reason. Offered only while the harness has the dsh-ui-sync companion.
     var addonsOpen by rememberSaveable { mutableStateOf(false) }
     val uiAddonsAvailable by store.uiAddonsAvailable.collectAsStateWithLifecycle()
+    // Whether the harness can transcribe a dictation at all. The catalog is what says so, and it
+    // carries the caps the app has to respect: a recogniser with no model for the phone's language
+    // would be worse than no recogniser at all.
+    val speechCatalog by store.speechCatalog.collectAsStateWithLifecycle()
     // Settings and the archive are two different jobs: one is configuration, the other is a list to
     // search and restore from. A tab each keeps the settings reachable without scrolling past a
     // list that can be long, and the archive gets the whole height to be scrolled in.
@@ -293,7 +298,10 @@ fun SettingsScreen(onClose: () -> Unit, viewModel: SettingsViewModel = hiltViewM
                     AutoTranslateReasoningRow(settings.autoTranslateReasoning) {
                         viewModel.set { it.copy(autoTranslateReasoning = !it.autoTranslateReasoning) }
                     }
-                    DictationSettingsRows(settings) { transform -> viewModel.set(transform) }
+                    DictationSettingsRows(
+                        settings,
+                        harnessSpeech = speechLimitsOf(speechCatalog) != null,
+                    ) { transform -> viewModel.set(transform) }
                 }
 
                 SettingsCard(stringResource(R.string.settings_connection)) {
