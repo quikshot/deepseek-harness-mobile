@@ -42,10 +42,17 @@ private class FakeCapture : PcmCapture {
      * well inside the band the engine reads as speech. [at] is the sample offset, so consecutive
      * frames do not click into each other.
      */
-    fun voiceFrame(bytes: Int = 3_200, at: Int = 0) {
+    fun voiceFrame(bytes: Int = 3_200, at: Int = 0) = toneFrame(12_000.0, bytes, at)
+
+    /**
+     * [bytes] of a 1 kHz tone of [amplitude], at sample offset [at]. The way to draw a level the
+     * engine can be asked about: full scale is 0 dBFS, and a sine of this amplitude reads
+     * `20·log10(amplitude/√2/32768)` points below it, before the engine's own offset.
+     */
+    fun toneFrame(amplitude: Double, bytes: Int = 3_200, at: Int = 0) {
         val buffer = ByteArray(bytes)
         for (index in 0 until bytes / 2) {
-            val sample = (12_000.0 * sin(2.0 * PI * 1_000.0 * (at + index) / 16_000.0)).toInt().toShort()
+            val sample = (amplitude * sin(2.0 * PI * 1_000.0 * (at + index) / 16_000.0)).toInt().toShort()
             buffer[2 * index] = (sample.toInt() and 0xFF).toByte()
             buffer[2 * index + 1] = ((sample.toInt() shr 8) and 0xFF).toByte()
         }
@@ -74,17 +81,30 @@ private class RecordingListener : SpeechListener {
 private class StepPoster : MainPoster {
     private val queued = ArrayDeque<() -> Unit>()
 
-    override fun post(action: () -> Unit) { queued.add(action) }
+    // The engine's worker hands work over from its own thread while the test is draining it, and a real
+    // looper accepts that from anywhere, so the queue has to be taken as one step: reading it first and
+    // taking from it afterwards loses an item — or, with an empty one, throws — exactly when the engine
+    // finishes a take on its own.
+    private fun take(): (() -> Unit)? = synchronized(queued) { queued.removeFirstOrNull() }
+
+    private fun empty(): Boolean = synchronized(queued) { queued.isEmpty() }
+
+    override fun post(action: () -> Unit) {
+        synchronized(queued) { queued.add(action) }
+    }
 
     fun drain() {
-        while (queued.isNotEmpty()) queued.removeFirst().invoke()
+        while (true) {
+            val action = take() ?: break
+            action.invoke()
+        }
     }
 
     /** Runs what is queued, waiting for the engine's worker to catch up, until two passes are idle. */
     fun settle() {
         var idle = 0
         while (idle < 2) {
-            if (queued.isEmpty()) {
+            if (empty()) {
                 Thread.sleep(20)
                 idle++
             } else {
@@ -191,7 +211,12 @@ class HarnessSpeechEngineTest {
     // ---- what a take becomes ----
 
     @Test fun theTakeGoesAsOneCanonicalWavAndTheHostsOwnLanguageCode() {
-        val (engine, transcriber) = engine(transcriber = FakeTranscriber(answer = RpcResult.Ok("hola món")))
+        val (engine, transcriber) = engine(
+            // A code the recognizer listed is the only one worth naming; the roster is the same one the
+            // host checks the take against.
+            limits = SpeechLimits(120.0, 4L * 1024 * 1024, listOf("ca", "es")),
+            transcriber = FakeTranscriber(answer = RpcResult.Ok("hola món")),
+        )
         engine.start("ca-ES", listener)
         poster.drain()
         repeat(2) { capture.frame(3_200) }
@@ -299,6 +324,24 @@ class HarnessSpeechEngineTest {
         assertEquals(1, transcriber.sent.size)
         // Five frames of voice and the twenty-five that prove it stopped: nothing after that is sent,
         // so neither the link nor the model pays for the room being quiet.
+        assertEquals(96_000, int32(wavBytes(transcriber.sent.single()), 40))
+    }
+
+    @Test fun aVoiceTooQuietForTheBandStillEndsItsOwnTake() {
+        val (engine, transcriber) = engine()
+        engine.start("ca", listener)
+        // An amplitude of 900 reads a little under the band's floor and 130 a room that is genuinely
+        // quiet, so nothing here crosses SILENCE_LEVEL: the only thing that says a voice was heard is
+        // the 17 dB the take itself swings over. A phone carried at arm's length, or one whose own gain
+        // is low, records a whole sentence like this.
+        repeat(5) { index -> capture.toneFrame(900.0, at = index * 1_600) }
+        repeat(30) { capture.toneFrame(130.0) }
+        poster.drain()
+        assertTrue(transcriber.called.await(2, TimeUnit.SECONDS))
+        poster.settle()
+
+        assertTrue("a quiet voice gets its own pause read as an end", listener.events.contains("end"))
+        assertEquals(1, transcriber.sent.size)
         assertEquals(96_000, int32(wavBytes(transcriber.sent.single()), 40))
     }
 

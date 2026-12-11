@@ -126,8 +126,12 @@ class SpeechLimitsTest {
         assertEquals("", speechLanguageCode(""))
     }
 
-    @Test fun anUndeclaredRosterAcceptsWhateverTheAppAsksFor() {
-        assertEquals("cy", speechLanguageAsk(emptyList(), "cy"))
+    @Test fun anUndeclaredRosterNamesNoLanguageRatherThanAnUnconfirmedOne() {
+        // The catalog publishes the same roster the host checks a take against, so an empty one is not
+        // an open invitation: it is a recognizer that has told us nothing, and a code it cannot find is
+        // the one thing the host refuses outright, after the recording is already made. The take goes
+        // ahead naming nothing, which leaves the host's own configured language in charge.
+        assertNull(speechLanguageAsk(emptyList(), "cy"))
         assertTrue(speechCanAskFor(emptyList(), "cy"))
     }
 

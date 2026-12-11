@@ -71,13 +71,17 @@ private fun wantedCode(tag: String?): String? = tag?.let(::speechLanguageCode)?.
  * The code to name in a take's `language` field, from the [tag] a person asked for and the [roster]
  * of codes the recognizer the harness has chosen declares.
  *
- * The host checks that field against the same roster and refuses a take that is not in it, and an
- * empty string is not a code, so naming one that was asked for by mistake — or naming nothing in the
- * hope of detection — costs the person the recording they already made. Hence:
- *  - the wanted code, when the roster has it, or states no roster at all;
+ * The host checks that field against the same roster the catalog published — `snapshot()` hands out
+ * the provider's own `info.languages`, and `transcribe` refuses a take over a code that is not in it
+ * — and an empty string is not a code, so naming one that was asked for by mistake, or naming nothing
+ * in the hope of detection, costs the person the recording they already made. Hence:
+ *  - the wanted code, only when the roster has it;
  *  - otherwise the roster's own `auto`, because a recognizer that looks for any language usually gets
  *    the one that was asked for, while the host's configured default would force another one on it;
  *  - otherwise null: name nothing and let the host answer with the language it is configured for.
+ *
+ * A roster that is empty confirms nothing, which is not the same as permitting anything: the host
+ * would refuse a name it cannot find, so the safe reading is to name nothing.
  *
  * An empty or blank [tag] counts as naming nothing, never as a code: a `language` field holding an
  * empty string is a language the host has never heard of, and refusing it costs the recording.
@@ -85,7 +89,7 @@ private fun wantedCode(tag: String?): String? = tag?.let(::speechLanguageCode)?.
 fun speechLanguageAsk(roster: List<String>, tag: String?): String? {
     val codes = roster.map { it.lowercase(Locale.ROOT) }
     val wanted = wantedCode(tag)
-    if (wanted != null && (codes.isEmpty() || wanted in codes)) return wanted
+    if (wanted != null && wanted in codes) return wanted
     return if (SPEECH_ROSTER_AUTO in codes) SPEECH_ROSTER_AUTO else null
 }
 
@@ -93,10 +97,15 @@ fun speechLanguageAsk(roster: List<String>, tag: String?): String? {
  * Whether a take can be asked for [tag] at all.
  *
  * Only false when the recognizer states a roster that has neither the wanted language nor its own
- * detection: then nothing the app sends would be honoured, so the take should not be recorded.
+ * detection: then nothing the app sends would be honoured, so the take should not be recorded. An
+ * empty roster states nothing, so it cannot refuse either — the take goes ahead naming no language.
  */
-fun speechCanAskFor(roster: List<String>, tag: String?): Boolean =
-    wantedCode(tag) == null || speechLanguageAsk(roster, tag) != null
+fun speechCanAskFor(roster: List<String>, tag: String?): Boolean {
+    val codes = roster.map { it.lowercase(Locale.ROOT) }
+    if (codes.isEmpty()) return true
+    val wanted = wantedCode(tag) ?: return true
+    return wanted in codes || SPEECH_ROSTER_AUTO in codes
+}
 
 /** How long the app waits for a take it already sent, and what it sends when the host says nothing. */
 private const val DEFAULT_MAX_DURATION_SECONDS = 120.0

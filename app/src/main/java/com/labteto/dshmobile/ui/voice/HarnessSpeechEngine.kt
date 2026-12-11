@@ -225,6 +225,10 @@ class HarnessSpeechEngine internal constructor(
         /** Whether this take has heard anything worth transcribing yet. */
         private var heardSpeech = false
 
+        /** Loudest and quietest levels this take has itself produced, the yardsticks of its own voice. */
+        private var peakLevel = Float.NEGATIVE_INFINITY
+        private var floorLevel = Float.POSITIVE_INFINITY
+
         override fun onFrame(buffer: ByteArray, size: Int) {
             if (!capturing || id != session) return
             var filled = false
@@ -239,14 +243,26 @@ class HarnessSpeechEngine internal constructor(
             var ended = false
             if (capturing) {
                 val level = levelOf(buffer, size)
+                if (level.isFinite()) {
+                    if (level > peakLevel) peakLevel = level
+                    if (level < floorLevel) floorLevel = level
+                }
+                // A voice is either loud on the band the indicator uses, or a take that has itself
+                // swung from a room tone to something over it: the second reading is what a
+                // microphone carrying a quiet speaker never reaches on the band alone.
+                val voice = heardSpeech || (peakLevel.isFinite() && floorLevel.isFinite() &&
+                    peakLevel > floorLevel + SPEECH_RISE)
                 if (level > SILENCE_LEVEL) {
                     heardSpeech = true
                     quietFor = 0L
-                } else if (heardSpeech) {
+                } else if (voice && (level < SILENCE_LEVEL || level < peakLevel - SILENCE_DROP)) {
                     // Silence is measured in the bytes of the frame, not in frames: the reader's frames
                     // are whole only until the microphone runs out of buffered samples.
                     quietFor += size * 1000L / PcmWav.BYTES_PER_SECOND
                     if (quietFor >= SILENCE_MILLIS) ended = true
+                } else {
+                    // Neither a voice nor the end of one: what had been counted as quiet is not a pause.
+                    quietFor = 0L
                 }
                 post(id) { it.onLevel(level) }
             }
@@ -418,13 +434,36 @@ private fun levelOf(buffer: ByteArray, size: Int): Float {
 private const val LEVEL_OFFSET = 26.0f
 
 /**
- * A frame at or below this level counts as silence, in the same band the listening indicator uses.
+ * A frame above this level is a voice on its own, in the band the listening indicator uses.
  *
- * The band's own floor is -2, and a voice at arm's length lands several points above it, so the gate
- * sits a little under the floor on purpose: a room that is noisy enough to keep the level up never
- * ends a take by itself, which is the failure worth avoiding — a person cut off mid-sentence.
+ * The band's own floor is -2 and a voice at a normal distance lands several points above it, so the
+ * gate sits a little under the floor on purpose. It is only one of the two ways a take reads its own
+ * voice: see [SPEECH_RISE] for a microphone that carries less than this band asks for.
  */
 private const val SILENCE_LEVEL = -4.0f
+
+/**
+ * How far a take has to swing from its own quietest frame to its loudest one to count as having held
+ * a voice, even where neither end of the swing reaches the band [SILENCE_LEVEL] measures on.
+ *
+ * A person holding the phone at arm's length, or a device whose own gain is low, never crosses that
+ * band with a whole sentence, and then no pause ends anything: the take runs to the host's cap and the
+ * person has to tap the microphone, which is the thing this reading exists to avoid. It is measured
+ * inside one take, so a room tone that never changes — which [SILENCE_LEVEL] already calls silence on
+ * its own — is not read as a voice here either. What it costs is a room whose noise swings by more
+ * than this much by itself, which can end a take nobody has spoken into; the platform's recogniser
+ * does the same with any sound it hears.
+ */
+private const val SPEECH_RISE = 10.0f
+
+/**
+ * How far below this take's loudest frame a level has to be to count as the voice having stopped.
+ *
+ * A pause inside a sentence drops a little; the end of one drops by far more. Against the peak of a
+ * quiet take this is the line that can be reached at all, so it is read alongside [SILENCE_LEVEL]
+ * rather than instead of it.
+ */
+private const val SILENCE_DROP = 8.0f
 
 /**
  * How long the microphone keeps listening after the voice stops.
