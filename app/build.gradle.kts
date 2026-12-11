@@ -29,6 +29,27 @@ val dshVersionCode: Int = dshVersionName
     }
     .coerceAtLeast(1)
 
+/**
+ * The commit a debug build was made from, so that two debug builds can be told apart from the phone.
+ *
+ * The version in Settings read `0.25.0-debug` for every debug build, which left a person who had just
+ * installed a fix with nothing to check the installed copy against — and a build that had not landed
+ * looked exactly like one that had. The commit being built is the one thing about a debug build that
+ * is already different. It sits after a `+`, which [isNewerVersion] cuts away along with everything
+ * after the `-`, so no update check ever reads it. A checkout without git keeps the older suffix, and
+ * a checkout holding changes that are not committed yet is marked with a `~`, because its hash
+ * describes the commit it started from rather than the code inside the APK.
+ */
+val debugBuildStamp: String = runCatching {
+    val rev = providers.exec { commandLine("git", "-C", projectDir.path, "rev-parse", "--short", "HEAD") }
+        .standardOutput.asText.get().trim()
+    if (rev.isEmpty()) null else {
+        val dirty = providers.exec { commandLine("git", "-C", projectDir.path, "status", "--porcelain") }
+            .standardOutput.asText.get().isNotBlank()
+        "+$rev${if (dirty) "~" else ""}"
+    }
+}.getOrNull().orEmpty()
+
 android {
     namespace = "com.labteto.dshmobile"
     compileSdk = 35
@@ -50,7 +71,7 @@ android {
             // icon, and both used to report the same version in Settings, so a person installing a
             // fix had no way to tell the copy they were reading from. The suffix costs nothing —
             // [isNewerVersion] ignores everything after `-` — and makes the two tellable apart.
-            versionNameSuffix = "-debug"
+            versionNameSuffix = "-debug$debugBuildStamp"
         }
         release {
             isMinifyEnabled = false
