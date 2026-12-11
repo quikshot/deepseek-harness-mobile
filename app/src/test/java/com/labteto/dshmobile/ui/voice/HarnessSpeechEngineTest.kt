@@ -11,6 +11,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.PI
+import kotlin.math.sin
 
 /** A microphone a test drives frame by frame, and can refuse to open. */
 private class FakeCapture : PcmCapture {
@@ -30,9 +32,24 @@ private class FakeCapture : PcmCapture {
 
     override fun release() { released++ }
 
-    /** [bytes] of silence, as the reader thread would hand them over. */
+    /** [bytes] of near-silence, as the reader thread would hand them over. */
     fun frame(bytes: Int = 3_200) {
         sink?.onFrame(ByteArray(bytes) { (it % 7).toByte() }, bytes)
+    }
+
+    /**
+     * [bytes] of a voice: a 1 kHz tone at the level a microphone at arm's length carries, which is
+     * well inside the band the engine reads as speech. [at] is the sample offset, so consecutive
+     * frames do not click into each other.
+     */
+    fun voiceFrame(bytes: Int = 3_200, at: Int = 0) {
+        val buffer = ByteArray(bytes)
+        for (index in 0 until bytes / 2) {
+            val sample = (12_000.0 * sin(2.0 * PI * 1_000.0 * (at + index) / 16_000.0)).toInt().toShort()
+            buffer[2 * index] = (sample.toInt() and 0xFF).toByte()
+            buffer[2 * index + 1] = ((sample.toInt() shr 8) and 0xFF).toByte()
+        }
+        sink?.onFrame(buffer, bytes)
     }
 }
 
@@ -86,10 +103,10 @@ private class FakeTranscriber(
     private val gate: CountDownLatch? = null,
 ) : SpeechTranscriber {
     val sent = mutableListOf<String>()
-    val asked = mutableListOf<String>()
+    val asked = mutableListOf<String?>()
     val called = CountDownLatch(1)
 
-    override suspend fun transcribe(audioBase64: String, language: String): RpcResult<String> {
+    override suspend fun transcribe(audioBase64: String, language: String?): RpcResult<String> {
         sent += audioBase64
         asked += language
         called.countDown()
@@ -166,7 +183,9 @@ class HarnessSpeechEngineTest {
 
     @Test fun aHarnessModelIsGivenFarLongerToAnswerThanThePhone() {
         val (engine, _) = engine()
-        assertEquals(25_000L, engine.finishDeadlineMs)
+        // The ceiling a provider puts on itself, so the explanation that arrives is the host's and not
+        // this app's; the carrier is told to give the route room for it.
+        assertEquals(60_000L, engine.finishDeadlineMs)
     }
 
     // ---- what a take becomes ----
@@ -189,14 +208,42 @@ class HarnessSpeechEngineTest {
         assertEquals(listOf("ready", "level", "level", "results:hola món"), listener.events)
     }
 
-    @Test fun anAskingWithNoLanguageLetsTheModelDetectIt() {
+    @Test fun anAskingWithNoLanguageAndNoRosterNamesNoLanguage() {
         val (engine, transcriber) = engine()
         engine.start(null, listener)
         repeat(4) { capture.frame(3_200) }
         engine.stopListening()
         assertTrue(transcriber.called.await(2, TimeUnit.SECONDS))
         poster.settle()
-        assertEquals(listOf(SPEECH_LANGUAGE_AUTO), transcriber.asked)
+        // Nothing named at all, so the host answers in the language it was configured for. What must
+        // never go over the line is an empty string: the host reads that as a language it has never
+        // heard of and refuses the recording the person already made.
+        assertEquals(listOf<String?>(null), transcriber.asked)
+    }
+
+    @Test fun detectionIsAskedForInTheWordsTheRosterItselfUses() {
+        val limits = SpeechLimits(120.0, 4L * 1024 * 1024, listOf("auto", "ca", "es"))
+        val (engine, transcriber) = engine(limits = limits)
+        engine.start(null, listener)
+        repeat(4) { capture.frame(3_200) }
+        engine.stopListening()
+        assertTrue(transcriber.called.await(2, TimeUnit.SECONDS))
+        poster.settle()
+        assertEquals(listOf<String?>("auto"), transcriber.asked)
+    }
+
+    @Test fun aLanguageTheRosterLacksGoesToItsDetectionInsteadOfBeingRefused() {
+        val limits = SpeechLimits(120.0, 4L * 1024 * 1024, listOf("auto", "ca"))
+        val (engine, transcriber) = engine(limits = limits)
+        engine.start("ja-JP", listener)
+        assertEquals(listOf("ready"), listener.events)
+        repeat(4) { capture.frame(3_200) }
+        engine.stopListening()
+        assertTrue(transcriber.called.await(2, TimeUnit.SECONDS))
+        poster.settle()
+        // A recognizer that looks for any language has a better chance at Japanese than the host's
+        // configured Catalan does, so the take is kept and the language is not.
+        assertEquals(listOf<String?>("auto"), transcriber.asked)
     }
 
     @Test fun aTakeTooShortToBeAPhraseIsNeverSent() {
@@ -234,6 +281,64 @@ class HarnessSpeechEngineTest {
         assertEquals(1, transcriber.sent.size)
         // Exactly the allowance, not one frame more.
         assertEquals(32_000, int32(wavBytes(transcriber.sent.single()), 40))
+    }
+
+    @Test fun apauseOfItsOwnEndsTheTakeLikeThePhoneEngineDoes() {
+        val (engine, transcriber) = engine()
+        engine.start("ca", listener)
+        // Half a second of voice, then three seconds of an empty room.
+        repeat(5) { index -> capture.voiceFrame(3_200, at = index * 1_600) }
+        repeat(30) { capture.frame(3_200) }
+        // No tap: the engine's own reading of the level closes the take, and the queue has to run for
+        // that report to be what submits it.
+        poster.drain()
+        assertTrue(transcriber.called.await(2, TimeUnit.SECONDS))
+        poster.settle()
+
+        assertTrue("a pause reports the take as over", listener.events.contains("end"))
+        assertEquals(1, transcriber.sent.size)
+        // Five frames of voice and the twenty-five that prove it stopped: nothing after that is sent,
+        // so neither the link nor the model pays for the room being quiet.
+        assertEquals(96_000, int32(wavBytes(transcriber.sent.single()), 40))
+    }
+
+    @Test fun stoppingAMicrophoneThatIsAlreadyDownSendsNothingAndBuriesNothing() {
+        val (engine, transcriber) = engine()
+        engine.start("ca", listener)
+        repeat(5) { index -> capture.voiceFrame(3_200, at = index * 1_600) }
+        repeat(30) { capture.frame(3_200) }
+        poster.drain()
+        assertTrue(transcriber.called.await(2, TimeUnit.SECONDS))
+        // A moment later the person taps the microphone anyway, not knowing the take ended itself. What
+        // that tap would hand over now is an empty take, and its "nothing recognized" would arrive
+        // before the text the harness is still working out.
+        engine.stopListening()
+        poster.settle()
+        assertEquals(1, transcriber.sent.size)
+        assertEquals(1, listener.events.count { it.startsWith("results:") })
+        assertEquals("results:hola món", listener.events.last())
+    }
+
+    @Test fun anEmptyRoomBeforeAnyVoiceNeverEndsATake() {
+        val (engine, transcriber) = engine()
+        engine.start("ca", listener)
+        // Four seconds with nobody speaking: a take that has not started cannot be ended by silence.
+        repeat(40) { capture.frame(3_200) }
+        poster.drain()
+        assertEquals(0, transcriber.sent.size)
+        assertFalse(listener.events.contains("end"))
+    }
+
+    @Test fun abroadPauseInTheMiddleOfASentenceIsNotTheEndOfOne() {
+        val (engine, transcriber) = engine()
+        engine.start("ca", listener)
+        // Two and a quarter seconds of voice, a pause just short of the gate, and voice again.
+        repeat(10) { index -> capture.voiceFrame(3_200, at = index * 1_600) }
+        repeat(22) { capture.frame(3_200) }
+        repeat(3) { index -> capture.voiceFrame(3_200, at = index * 1_600) }
+        poster.drain()
+        assertEquals(0, transcriber.sent.size)
+        assertFalse(listener.events.contains("end"))
     }
 
     // ---- takes that end before the answer ----

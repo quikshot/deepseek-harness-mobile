@@ -127,19 +127,49 @@ class SpeechLimitsTest {
     }
 
     @Test fun anUndeclaredRosterAcceptsWhateverTheAppAsksFor() {
-        assertTrue(supportsSpeechLanguage(emptyList(), "cy"))
+        assertEquals("cy", speechLanguageAsk(emptyList(), "cy"))
+        assertTrue(speechCanAskFor(emptyList(), "cy"))
     }
 
-    @Test fun aProviderCanBeAskedForALanguageItListedUnderAnyTag() {
+    @Test fun aProviderIsAskedForALanguageItListedUnderAnyTag() {
         val roster = listOf("ca", "es", "en")
-        assertTrue(supportsSpeechLanguage(roster, "ca-ES"))
-        assertTrue(supportsSpeechLanguage(roster, "ES"))
-        assertFalse(supportsSpeechLanguage(roster, "de-DE"))
+        assertEquals("ca", speechLanguageAsk(roster, "ca-ES"))
+        assertEquals("es", speechLanguageAsk(roster, "ES"))
     }
 
-    @Test fun autoInARosterIsDetectionAndNotALicenceForEverything() {
+    @Test fun detectionIsAskedForInTheWordsTheRosterItselfUses() {
+        // An empty `language` is not detection: the host reads it as a language it has never heard of
+        // and refuses the recording. The roster's own token is the only way to ask.
+        assertEquals("auto", speechLanguageAsk(listOf("auto", "ca", "es"), null))
+    }
+
+    @Test fun aLanguageTheProviderDoesNotListGoesToItsOwnDetection() {
         val roster = listOf("auto", "ca")
-        assertTrue(supportsSpeechLanguage(roster, "ca"))
-        assertFalse(supportsSpeechLanguage(roster, "de"))
+        assertEquals("auto", speechLanguageAsk(roster, "de-DE"))
+        assertTrue(speechCanAskFor(roster, "de-DE"))
+    }
+
+    @Test fun aRosterWithNeitherTheLanguageNorDetectionIsRefusedBeforeRecording() {
+        val roster = listOf("ca", "es")
+        assertNull(speechLanguageAsk(roster, "de-DE"))
+        assertFalse(speechCanAskFor(roster, "de-DE"))
+        // Naming nothing is still open, and the host answers in the language it was configured for.
+        assertTrue(speechCanAskFor(roster, null))
+    }
+
+    @Test fun namingNothingToAProviderWithNoDetectionNamesNothing() {
+        assertNull(speechLanguageAsk(listOf("ca", "es"), null))
+        assertNull(speechLanguageAsk(emptyList(), null))
+    }
+
+    @Test fun aBlankChoiceNeverBecomesAnEmptyLanguage() {
+        assertNull(speechLanguageAsk(listOf("ca"), ""))
+        assertNull(speechLanguageAsk(listOf("ca"), "   "))
+        assertTrue(speechCanAskFor(listOf("ca"), "   "))
+    }
+
+    @Test fun aRosterWrittenInAnyCaseStillMatches() {
+        assertEquals("ca", speechLanguageAsk(listOf("CA"), "ca-ES"))
+        assertEquals("auto", speechLanguageAsk(listOf("AUTO", "ca"), "de"))
     }
 }

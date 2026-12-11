@@ -86,14 +86,34 @@ class SpeechProblemTest {
         assertEquals(DictationProblem.Language, dictationProblemForSpeech(speech("speech/transcription-failed", reason = "bad language")))
     }
 
+    @Test fun theHostsOwnSentenceAboutALanguageIsNotBlamedOnThePerson() {
+        // Word for word what the host's speech service throws over a `language` its provider does not
+        // declare — including the empty one this app used to send for "detect it". The name of the
+        // provider is in the sentence too, and it must still read as a language and not as a service.
+        val sentence = "Speech provider whisper-local does not support language: "
+        assertEquals(
+            DictationProblem.Language,
+            dictationProblemForSpeech(speech("speech/transcription-failed", sentence, sentence)),
+        )
+    }
+
     @Test fun amissingOrUnfinishedModelIsSomethingToFixInTheHarness() {
         for (message in listOf("the model is not prepared", "model download failed", "no model for that provider")) {
             assertEquals(message, DictationProblem.Service, dictationProblemForSpeech(speech("speech/transcription-failed", message)))
         }
+        assertEquals(
+            DictationProblem.Service,
+            dictationProblemForSpeech(speech("speech/transcription-failed", "No speech provider is prepared")),
+        )
     }
 
     @Test fun aModelWhoseOwnUpstreamFailedIsANetworkProblem() {
         for (message in listOf("connect timeout", "ECONNREFUSED", "network unreachable while loading")) {
+            assertEquals(message, DictationProblem.Network, dictationProblemForSpeech(speech("speech/transcription-failed", message)))
+        }
+        // How Node spells a request that never got an answer, which is what a Whisper endpoint that
+        // is asleep or gone reads as.
+        for (message in listOf("fetch failed", "socket hang up", "ETIMEDOUT talking to the endpoint")) {
             assertEquals(message, DictationProblem.Network, dictationProblemForSpeech(speech("speech/transcription-failed", message)))
         }
     }

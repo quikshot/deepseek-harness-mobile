@@ -54,6 +54,24 @@ internal fun isMultipartContentType(contentType: String?): Boolean =
     contentType?.trimStart()?.startsWith("multipart/", ignoreCase = true) == true
 
 /**
+ * The `/api` routes whose answer is the host finishing something, not the network being slow.
+ *
+ * A read deadline exists to stop the app waiting on a stalled connection; on these routes the host is
+ * working (installing a package, running a command, running a model over a recording) and the caller
+ * already has its own deadline, or a cancellation, for how long a person will wait. Both carriers read
+ * this list so an exempt route cannot be exempt on one platform and cut at 30 s on the other.
+ */
+internal val UNBOUNDED_READ_PATHS: Set<String> = setOf(
+    "/api/pluginManager/installBundle",
+    "/api/pluginManager/waitForInstall",
+    "/api/commands/execute",
+    // A recognizer on the host's hardware can take longer over a recording than the 60 s a provider
+    // allows itself; `HarnessSpeechEngine.finishDeadlineMs` is what ends the wait, and cancelling the
+    // caller cancels the request, so nothing is left hanging.
+    "/api/speech/transcribe",
+)
+
+/**
  * Carrier-layer failure text; 403 names the trust fence because that is the usual cause.
  *
  * Shared so the WebSocket path can wrap a failed upgrade in the same shape as a failed POST — a

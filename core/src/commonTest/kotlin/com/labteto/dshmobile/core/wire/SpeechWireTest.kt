@@ -118,12 +118,26 @@ class SpeechWireTest {
     fun aTranscriptionRequestCarriesTheAudioAndOmitsWhatItIsNotAskingFor() {
         val json = WireJson.encodeToString(
             SpeechTranscriptionRequest.serializer(),
-            SpeechTranscriptionRequest(audioBase64 = "UklGRg==", language = ""),
+            SpeechTranscriptionRequest(audioBase64 = "UklGRg=="),
         )
         assertTrue(json.contains("\"audioBase64\":\"UklGRg==\""))
-        // An empty language is a real request for detection and must survive; an unset provider must
-        // not, because the host picks its selected recognizer when the key is absent.
-        assertTrue(json.contains("\"language\":\"\""))
+        // A `language` key that is absent leaves the host's configured language in charge. An empty
+        // string must never go out as one: the host holds the field to the provider's roster, reads
+        // `""` as a language it has never heard of, and refuses the recording over it. An unset
+        // provider is omitted too, because the host then uses the recognizer it selected itself.
+        assertTrue(!json.contains("language"))
         assertTrue(!json.contains("providerId"))
+    }
+
+    @Test
+    fun aLanguageAskedForGoesOverTheLineAsTheRosterSpellsIt() {
+        val json = WireJson.encodeToString(
+            SpeechTranscriptionRequest.serializer(),
+            SpeechTranscriptionRequest(audioBase64 = "UklGRg==", providerId = "whisper-local", language = "auto"),
+        )
+        // `auto` is how a roster writes detection, which is why detection is spelled that way and not
+        // by sending nothing at all — the provider behind it drops it before its own model sees one.
+        assertTrue(json.contains("\"language\":\"auto\""))
+        assertTrue(json.contains("\"providerId\":\"whisper-local\""))
     }
 }

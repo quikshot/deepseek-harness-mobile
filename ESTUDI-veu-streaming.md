@@ -170,8 +170,9 @@ acord local).
 | Text final i pla B | `DictationText.kt#L124` (`chooseFinalText`) | Si el resultat final és pitjor que l'últim parcial, es conserva l'últim parcial |
 | Connexió del flux | `DictationController.kt#L297` (`onPartial`) i `#L316` (`complete(chooseFinalText(...))`) | Ja hi ha un circuit `parcial → parcial → final` |
 | Resistència als temps d'espera exhaurits | `DictationController.kt#L215` i `#L329-L330` | Si no hi ha coincidència o expira el termini, es conserva el parcial en lloc de perdre el text |
-| Criteri d'acabament actual | `AndroidSpeechEngine.kt#L84-L85` | 2.000 ms i 2.500 ms de silenci: **aquesta és la latència dominant avui** |
+| Criteri d'acabament actual | `AndroidSpeechEngine.kt#L84-L85` i `HarnessSpeechEngine.kt` (`SILENCE_LEVEL`, `SILENCE_MILLIS`) | 2.000 ms i 2.500 ms de silenci al reconeixedor del telèfon; el motor del harness es tanca al cap del mateix marge (2.500 ms) de silenci, mesurant ell mateix el nivell, perquè un fitxer sencer no diu on acaba la veu: **aquesta és la latència dominant avui** |
 | Idiomes | `DictationLanguage.kt#L28` | Dotze entrades, inclosa `ca → ca-ES` |
+| Codi d'idioma que rep el harness | `SpeechLimits.kt` (`speechLanguageAsk`) | El que declara la llista d'idiomes del proveïdor; si no hi és, el seu `auto`; si aquest tampoc no hi és, no se'n diu cap i llavors mana la configuració de l'harness. Mai una cadena buida: l'harness la llegeix com un idioma desconegut i refusa la gravació |
 
 Per tant, l'opció A és **canviar el motor que omple `stable` i `unstable`**, no refer la interfície.
 

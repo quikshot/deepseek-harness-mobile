@@ -39,9 +39,6 @@ import kotlinx.io.buffered
 /** `application/json; charset=utf-8`, spelled as OkHttp writes it on the wire. */
 private val JSON_CONTENT_TYPE: ContentType = ContentType.parse("application/json; charset=utf-8")
 
-/** Package operations are host-owned and may outlive the ordinary RPC read budget. */
-private val UNBOUNDED_READ_PATHS = setOf("/api/pluginManager/installBundle", "/api/pluginManager/waitForInstall", "/api/commands/execute")
-
 /**
  * A multiplatform [RpcTransport] on Ktor: the iOS carrier, and a second, independent implementation
  * of the seam `OkHttpRpcTransport` sits behind.
@@ -56,10 +53,12 @@ private val UNBOUNDED_READ_PATHS = setOf("/api/pluginManager/installBundle", "/a
  * - `Host` is written by hand with [hostHeaderFor]'s rule, `Content-Type` is
  *   `application/json; charset=utf-8` for a unary POST, and `Authorization` / `Cookie` are set
  *   only when given.
- * - [connectTimeoutMs] / [readTimeoutMs] default to 30s. Package operations
- *   (`pluginManager/installBundle`, `waitForInstall`) get no read deadline; downloads and uploads
- *   get a ten-minute one, since a session-log ZIP is compressed on the fly and an upload is bounded
- *   by the link. A value of 0 means no deadline, as it does for OkHttp.
+ * - [connectTimeoutMs] / [readTimeoutMs] default to 30s. The routes in [UNBOUNDED_READ_PATHS] —
+ *   installing or waiting for a package, running a command, and transcribing a take of dictation —
+ *   get no read deadline, because the caller owns how long it will wait for those and cancels them
+ *   when it is done waiting; downloads and uploads get a ten-minute one, since a session-log ZIP is
+ *   compressed on the fly and an upload is bounded by the link. A value of 0 means no deadline, as it
+ *   does for OkHttp.
  * - A non-2xx answer throws [RpcTransportException] with [carrierMessage]'s text, the status, and
  *   a 429's `Retry-After`; a network failure throws it with status 0 and the cause attached, which
  *   is what [TransportFailures.classify] reads.

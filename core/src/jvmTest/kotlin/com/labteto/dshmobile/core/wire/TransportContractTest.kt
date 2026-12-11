@@ -231,6 +231,17 @@ class TransportContractTest(private val kind: TransportKind) {
     }
 
     @Test
+    fun `a transcription is exempt from the read deadline`() = runBlocking {
+        RecordingServer().route("/api/") { ex, _ -> Thread.sleep(700); ex.reply(200, "{}", json) }.start().use { server ->
+            val transport = kind.rpc(server.baseUrl, readTimeoutMs = 200)
+            // A recognizer on the host's hardware runs over a take for as long as it runs. The caller
+            // owns that wait — the dictation engine has its own deadline, and cancelling it cancels
+            // this request — so the carrier must not answer first with a socket timeout.
+            assertEquals(200, transport.post("/api/speech/transcribe", "{}").status)
+        }
+    }
+
+    @Test
     fun `cancelling the caller cancels the call and is not a transport failure`() = runBlocking {
         RecordingServer().route("/api/") { ex, _ -> Thread.sleep(3_000); ex.reply(200, "{}", json) }.start().use { server ->
             val seenByCaller = AtomicReference<Throwable?>()

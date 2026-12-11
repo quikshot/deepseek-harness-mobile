@@ -30,15 +30,17 @@ import kotlin.math.sqrt
 internal interface SpeechTranscriber {
     /**
      * @param audioBase64 the whole recording, base64 of a canonical WAV as [PcmWav] writes it.
-     * @param language the code to transcribe in, or [SPEECH_LANGUAGE_AUTO] to let the recognizer detect it.
+     * @param language the code to transcribe in, as the recognizer's roster spells it, or null to name
+     *   no language at all and leave the host's configured one in charge. An empty string is not a
+     *   language and the host refuses a take that names one, so it is never sent.
      * @return the text — blank means the recording held no speech — or the harness's own error.
      */
-    suspend fun transcribe(audioBase64: String, language: String): RpcResult<String>
+    suspend fun transcribe(audioBase64: String, language: String?): RpcResult<String>
 }
 
 /** `speech/transcribe` against one connected harness. */
 internal class HarnessSpeechTranscriber(private val api: DshApiClient) : SpeechTranscriber {
-    override suspend fun transcribe(audioBase64: String, language: String): RpcResult<String> =
+    override suspend fun transcribe(audioBase64: String, language: String?): RpcResult<String> =
         when (val result = api.speechTranscribe(
             SpeechTranscriptionRequest(audioBase64 = audioBase64, language = language),
         )) {
@@ -86,6 +88,11 @@ private class HandlerPoster(private val handler: Handler) : MainPoster {
  * over the line to be refused. The one thing a person should not be able to do here is speak for two
  * minutes and then be told the harness wanted fewer bytes.
  *
+ * And because the words come back only at the end, a take ends itself [SILENCE_MILLIS] after the voice
+ * stops: the host has no idea where the speech stopped in a whole recording, so the pause is watched
+ * here, in the same level band the listening indicator is drawn from. What crosses the link and what
+ * the model runs over are then only as long as what was said.
+ *
  * Threading: samples arrive on [MicrophonePcmCapture]'s reader thread, the transcript arrives on a
  * coroutine, and everything reaches [SpeechListener] on the main thread, like every other engine.
  */
@@ -105,8 +112,8 @@ class HarnessSpeechEngine internal constructor(
     /** Bumped whenever a take ends, so a late transcript from the harness finds itself out of date. */
     private var session = 0
 
-    /** The code to send for the running take; [SPEECH_LANGUAGE_AUTO] asks the recognizer to detect it. */
-    private var language = SPEECH_LANGUAGE_AUTO
+    /** The code sent for the running take; null names no language and leaves it to the host. */
+    private var language: String? = null
 
     /** Cleared when the take ends; the reader thread tests it before delivering each frame. */
     @Volatile private var capturing = false
@@ -117,6 +124,14 @@ class HarnessSpeechEngine internal constructor(
     /** Where this take stops, decided from the catalog when it starts and not re-read after. */
     private var maxPcmBytes = 0
 
+    /**
+     * Which take has already been handed to the harness, so a second stop of the same take sends
+     * nothing. A take that ended on its own — the host's cap, or the pause described above — leaves the
+     * person tapping a microphone that is already down, and the empty take that second tap would report
+     * would bury the transcript that is on its way.
+     */
+    private var submittedFor = -1
+
     private var disposed = false
 
     /**
@@ -126,11 +141,16 @@ class HarnessSpeechEngine internal constructor(
     override val available: Boolean get() = limitsSource() != null
 
     /**
-     * Long enough for a model to run over a couple of minutes of audio, and shorter than the 30 s the
-     * carrier itself allows a read to take — past that the app would be waiting for an answer the
-     * connection has already given up on.
+     * How long a finished take may wait for its text.
+     *
+     * A recognizer on the host's hardware can take longer over a long recording than a phone's own
+     * service ever does, so this is the ceiling the host itself puts on one provider request — the
+     * `timeoutMs` of a Whisper-style endpoint, 60 s by default — and [SpeechLimits]'s cap on the
+     * recording is what keeps the wait short in practice. The carrier is told to give
+     * `speech/transcribe` room for it (see `UNBOUNDED_READ_PATHS`); waiting past the host's own
+     * deadline would only replace its explanation with this app's.
      */
-    override val finishDeadlineMs: Long get() = 25_000L
+    override val finishDeadlineMs: Long get() = 60_000L
 
     override fun start(language: String?, listener: SpeechListener) {
         endTake()
@@ -140,14 +160,17 @@ class HarnessSpeechEngine internal constructor(
             listener.onProblem(DictationProblem.Service)
             return
         }
-        // A recognizer with nothing for this language would take the audio and give back either
-        // nothing or a transcription in whatever it guessed. The controller retries the same take
-        // with no language, which here means "detect it" rather than the phone's default.
-        if (language != null && !supportsSpeechLanguage(limits.languages, language)) {
+        // The host holds the take's `language` to the same roster the catalog states and refuses the
+        // bytes if the code is not in it, so the code is chosen here and not hoped for later. A
+        // language the recognizer does not list goes to its own detection when it offers that; only a
+        // roster with neither the language nor detection is a dead end, and that reads as a language
+        // error so the controller can retry the take naming nothing — which the host answers in its
+        // own configured language rather than not at all.
+        if (!speechCanAskFor(limits.languages, language)) {
             listener.onProblem(DictationProblem.Language)
             return
         }
-        this.language = language?.let { speechLanguageCode(it) } ?: SPEECH_LANGUAGE_AUTO
+        this.language = speechLanguageAsk(limits.languages, language)
         // A host configured with no room for a take is not a person's mistake to discover halfway
         // through speaking, so it is reported as the unusable recognizer it is.
         if (limits.maxPcmBytes < MIN_TAKE_BYTES) {
@@ -195,6 +218,13 @@ class HarnessSpeechEngine internal constructor(
 
     /** Samples for one take. A frame from a take that has ended is dropped. */
     private inner class Frames(private val id: Int) : PcmSink {
+
+        /** Milliseconds of quiet since the voice stopped; ignored until there was a voice. */
+        private var quietFor = 0L
+
+        /** Whether this take has heard anything worth transcribing yet. */
+        private var heardSpeech = false
+
         override fun onFrame(buffer: ByteArray, size: Int) {
             if (!capturing || id != session) return
             var filled = false
@@ -206,13 +236,23 @@ class HarnessSpeechEngine internal constructor(
                     filled = true
                 } else pcm.write(buffer, 0, size)
             }
+            var ended = false
             if (capturing) {
                 val level = levelOf(buffer, size)
+                if (level > SILENCE_LEVEL) {
+                    heardSpeech = true
+                    quietFor = 0L
+                } else if (heardSpeech) {
+                    // Silence is measured in the bytes of the frame, not in frames: the reader's frames
+                    // are whole only until the microphone runs out of buffered samples.
+                    quietFor += size * 1000L / PcmWav.BYTES_PER_SECOND
+                    if (quietFor >= SILENCE_MILLIS) ended = true
+                }
                 post(id) { it.onLevel(level) }
             }
-            if (filled) {
-                // The host's cap, not a silence timer: the take is over whether or not the person is
-                // still talking, and this is exactly where a tap on the microphone would lead.
+            if (filled || ended) {
+                // Either the host's cap or a stop of one's own accord: the take is over, and this is
+                // exactly where a tap on the microphone would lead.
                 capturing = false
                 post(id) {
                     if (id != session) return@post
@@ -242,6 +282,8 @@ class HarnessSpeechEngine internal constructor(
             capture.stop()
             if (disposed || id != session) return@launch
             val samples = synchronized(pcm) {
+                if (submittedFor == id) return@launch
+                submittedFor = id
                 val bytes = pcm.toByteArray()
                 pcm.reset()
                 bytes
@@ -320,15 +362,22 @@ internal fun dictationProblemForSpeech(error: RpcError): DictationProblem {
     return when (error.code) {
         "capability-unavailable" -> DictationProblem.Service
         "speech/invalid-audio" -> DictationProblem.Failed
-        "speech/transcription-failed" -> when {
-            speechReason(error).contains("language") -> DictationProblem.Language
-            speechReason(error).contains("prepared") || speechReason(error).contains("model") ||
-                speechReason(error).contains("download") -> DictationProblem.Service
-            speechReason(error).contains("timeout") || speechReason(error).contains("network") ||
-                speechReason(error).contains("refused") || speechReason(error).contains("econn") ->
-                DictationProblem.Network
+        "speech/transcription-failed" -> {
+            // The host wraps whatever the provider threw, so its words are the only taxonomy there
+            // is. Order matters: the refusal a language produces names the provider too, and a
+            // provider that is not up yet is not a person's choice of language.
+            val reason = speechReason(error)
+            when {
+                "language" in reason -> DictationProblem.Language
+                "prepared" in reason || "model" in reason || "download" in reason ||
+                    "provider" in reason -> DictationProblem.Service
 
-            else -> DictationProblem.Failed
+                "timeout" in reason || "etimedout" in reason || "network" in reason ||
+                    "refused" in reason || "econn" in reason || "fetch failed" in reason ||
+                    "hang up" in reason || "dns" in reason -> DictationProblem.Network
+
+                else -> DictationProblem.Failed
+            }
         }
 
         else -> DictationProblem.Failed
@@ -367,6 +416,25 @@ private fun levelOf(buffer: ByteArray, size: Int): Float {
 
 /** Moves a dBFS reading into the band [normalizeRms] reads, where a speaking voice is around 6. */
 private const val LEVEL_OFFSET = 26.0f
+
+/**
+ * A frame at or below this level counts as silence, in the same band the listening indicator uses.
+ *
+ * The band's own floor is -2, and a voice at arm's length lands several points above it, so the gate
+ * sits a little under the floor on purpose: a room that is noisy enough to keep the level up never
+ * ends a take by itself, which is the failure worth avoiding — a person cut off mid-sentence.
+ */
+private const val SILENCE_LEVEL = -4.0f
+
+/**
+ * How long the microphone keeps listening after the voice stops.
+ *
+ * The platform recogniser is asked for 2.0-2.5 s of the same thing (see `AndroidSpeechEngine`), so a
+ * take to the harness ends on the pause a person already knows. It matters more here than there:
+ * everything after the pause is bytes that cross the link and bytes the model has to run over, and
+ * the answer only comes at the end either way.
+ */
+private const val SILENCE_MILLIS = 2_500L
 
 /** Shorter than this and there is no phrase in it: 0.2 s of [PcmWav.SAMPLE_RATE] mono PCM16. */
 private const val MIN_TAKE_BYTES = 6_400
