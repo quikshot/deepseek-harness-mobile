@@ -5,6 +5,9 @@ ja sap? O Whisper no ho fa? I després un mode assistent per veu: parlo, ho tran
 van passant al processament com en un flux, així ja surt text, pot funcionar la síntesi de veu i la
 resposta és més ràpida.*
 
+**Actualització 2026-12-11:** el pla per executar-ho, fase per fase i començant per la web, és
+a [`PLA-veu-directe.md`](PLA-veu-directe.md). Aquí hi resta l'estudi, els models i les mesures.
+
 Abast: micròfon d'Android → servidor (un servidor compatible amb Whisper o el harness DSH) → agent
 LLM → (síntesi de veu) → reproducció. DSH Mobile es connecta per **xarxa local, `Relay`, `Termux` o el
 harness integrat a l'app** (`README.md#L101`).
