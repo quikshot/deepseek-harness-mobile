@@ -247,15 +247,19 @@ class HarnessSpeechEngine internal constructor(
                     if (level > peakLevel) peakLevel = level
                     if (level < floorLevel) floorLevel = level
                 }
-                // A voice is either loud on the band the indicator uses, or a take that has itself
-                // swung from a room tone to something over it: the second reading is what a
+                // A voice is either loud on the band the indicator uses, or a level this take has
+                // itself lifted over the room tone it recorded: the second reading is what a
                 // microphone carrying a quiet speaker never reaches on the band alone.
-                val voice = heardSpeech || (peakLevel.isFinite() && floorLevel.isFinite() &&
-                    peakLevel > floorLevel + SPEECH_RISE)
-                if (level > SILENCE_LEVEL) {
+                val lifted = floorLevel.isFinite() && level > floorLevel + SPEECH_RISE
+                val voice = heardSpeech ||
+                    (peakLevel.isFinite() && floorLevel.isFinite() &&
+                        peakLevel > floorLevel + SPEECH_RISE)
+                if (level > SILENCE_LEVEL || lifted) {
                     heardSpeech = true
                     quietFor = 0L
-                } else if (voice && (level < SILENCE_LEVEL || level < peakLevel - SILENCE_DROP)) {
+                } else if (voice && level < SILENCE_LEVEL &&
+                    (!floorLevel.isFinite() || level < floorLevel + SPEECH_HANG)
+                ) {
                     // Silence is measured in the bytes of the frame, not in frames: the reader's frames
                     // are whole only until the microphone runs out of buffered samples.
                     quietFor += size * 1000L / PcmWav.BYTES_PER_SECOND
@@ -434,36 +438,39 @@ private fun levelOf(buffer: ByteArray, size: Int): Float {
 private const val LEVEL_OFFSET = 26.0f
 
 /**
- * A frame above this level is a voice on its own, in the band the listening indicator uses.
+ * A level above this is a voice on its own, in the band the listening indicator uses.
  *
  * The band's own floor is -2 and a voice at a normal distance lands several points above it, so the
- * gate sits a little under the floor on purpose. It is only one of the two ways a take reads its own
- * voice: see [SPEECH_RISE] for a microphone that carries less than this band asks for.
+ * line sits a little under the floor on purpose. It is read with two others, [SPEECH_RISE] and
+ * [SPEECH_HANG], because a microphone carrying less than this band asks for hears a whole sentence
+ * underneath it.
  */
 private const val SILENCE_LEVEL = -4.0f
 
 /**
- * How far a take has to swing from its own quietest frame to its loudest one to count as having held
- * a voice, even where neither end of the swing reaches the band [SILENCE_LEVEL] measures on.
+ * How far above the quietest frame of a take a level has to be to count as a voice there — and, taken
+ * between the quietest and the loudest frame, how far that take has to swing to have held one at all.
  *
- * A person holding the phone at arm's length, or a device whose own gain is low, never crosses that
- * band with a whole sentence, and then no pause ends anything: the take runs to the host's cap and the
- * person has to tap the microphone, which is the thing this reading exists to avoid. It is measured
- * inside one take, so a room tone that never changes — which [SILENCE_LEVEL] already calls silence on
- * its own — is not read as a voice here either. What it costs is a room whose noise swings by more
- * than this much by itself, which can end a take nobody has spoken into; the platform's recogniser
- * does the same with any sound it hears.
+ * A person holding the phone at arm's length, or a device whose own gain is low, never crosses
+ * [SILENCE_LEVEL] with a sentence, and then nothing ends the take: it runs to the host's cap and the
+ * person has to tap the microphone, which is what this reading exists to avoid. It is measured inside
+ * one take against the room tone that take itself recorded, so a room tone that never changes — which
+ * [SILENCE_LEVEL] already calls silence — is not read as a voice by this one either.
  */
 private const val SPEECH_RISE = 10.0f
 
 /**
- * How far below this take's loudest frame a level has to be to count as the voice having stopped.
+ * How far above that same room tone a level still counts as a voice going on, and so where a pause
+ * begins.
  *
- * A pause inside a sentence drops a little; the end of one drops by far more. Against the peak of a
- * quiet take this is the line that can be reached at all, so it is read alongside [SILENCE_LEVEL]
- * rather than instead of it.
+ * It sits under [SPEECH_RISE] on purpose, which is the ordinary hysteresis: the level has to climb
+ * further to be heard than to be still going. Reading the pause from the peak instead — from a drop of
+ * a few decibels below the loudest frame — cuts a sentence apart, because the loudest frame of a
+ * sentence is one syllable and the words after it are quieter than it. What is paid for the pair is
+ * that a room whose noise sinks by itself for long enough ends a take nobody has spoken into, and the
+ * platform's recogniser pays the same with any sound it hears.
  */
-private const val SILENCE_DROP = 8.0f
+private const val SPEECH_HANG = 5.0f
 
 /**
  * How long the microphone keeps listening after the voice stops.

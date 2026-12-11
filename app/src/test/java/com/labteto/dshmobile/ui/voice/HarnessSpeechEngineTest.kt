@@ -345,6 +345,23 @@ class HarnessSpeechEngineTest {
         assertEquals(96_000, int32(wavBytes(transcriber.sent.single()), 40))
     }
 
+    @Test fun asoftsentencegoingondoesnotcutthetake() {
+        val (engine, transcriber) = engine()
+        engine.start("ca", listener)
+        // The room first, so the take learns what its own silence sounds like, and then two and a half
+        // seconds of a voice at arm's length: not one frame of it reaches the band's line, and every
+        // frame of it stands well over the room tone of the same take. Reading the pause as a drop from
+        // the loudest syllable cut exactly this in half, because the words that follow a loud one are
+        // quieter than it.
+        repeat(2) { index -> capture.toneFrame(130.0, at = index * 1_600) }
+        repeat(25) { index ->
+            capture.toneFrame(if (index % 2 == 0) 900.0 else 700.0, at = (index + 2) * 1_600)
+        }
+        poster.drain()
+        assertEquals(0, transcriber.sent.size)
+        assertFalse(listener.events.contains("end"))
+    }
+
     @Test fun stoppingAMicrophoneThatIsAlreadyDownSendsNothingAndBuriesNothing() {
         val (engine, transcriber) = engine()
         engine.start("ca", listener)
