@@ -46,6 +46,11 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
+            // A debug build and a release one install side by side under the same name and the same
+            // icon, and both used to report the same version in Settings, so a person installing a
+            // fix had no way to tell the copy they were reading from. The suffix costs nothing —
+            // [isNewerVersion] ignores everything after `-` — and makes the two tellable apart.
+            versionNameSuffix = "-debug"
         }
         release {
             isMinifyEnabled = false
