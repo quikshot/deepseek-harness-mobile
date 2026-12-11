@@ -44,8 +44,9 @@ val debugBuildStamp: String = runCatching {
     val rev = providers.exec { commandLine("git", "-C", projectDir.path, "rev-parse", "--short", "HEAD") }
         .standardOutput.asText.get().trim()
     if (rev.isEmpty()) null else {
-        val dirty = providers.exec { commandLine("git", "-C", projectDir.path, "status", "--porcelain") }
-            .standardOutput.asText.get().isNotBlank()
+        val dirty = providers.exec {
+            commandLine("git", "-C", projectDir.path, "status", "--porcelain", "--untracked-files=no")
+        }.standardOutput.asText.get().isNotBlank()
         "+$rev${if (dirty) "~" else ""}"
     }
 }.getOrNull().orEmpty()
