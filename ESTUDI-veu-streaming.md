@@ -107,6 +107,12 @@ Conclusió operativa: si l'usuari té un servidor `/v1/audio/transcriptions` est
 fragment intermedi**. Tot el que es pugui mostrar en directe l'haurà de produir el client (secció 2) o
 caldrà un endpoint nou (opció B).
 
+**Comprovat el 2026-12-12** contra el servidor de l'usuari (`whisper.cpp`, rerefons Vulkan, darrere
+d'un adaptador propi): `stream: true` s'accepta però la resposta torna sencera, i
+`response_format: verbose_json` respon només amb el text, sense marques de temps. El servidor aguanta
+peticions curtes i repetides en menys d'un segon, però una petició de 120 s li fa perdre la GPU
+(`ErrorDeviceLost`). Les xifres i el que se'n segueix són a `PLA-veu-directe.md`, seccions 4.1 i 4.6.
+
 ### 1.3 Per què Whisper no pot ser de flux continu
 
 - L'entrada sempre es redimensiona a una **finestra de 30 s**; si el tros és curt, la resta s'omple de
