@@ -264,6 +264,20 @@ tornar-lo a arrencar (`~/llama-run.sh`). Conseqüències per al pla:
 - Per a la veu en directe, amb torns curts (el que es parla en una frase), el teu servidor va sobrat:
   0,7-0,9 s per finestra.
 
+**Arrencat de nou el 2026-12-12, només amb la CPU** (a petició meva i amb el teu vist i plau), amb la
+mateixa comanda del teu `~/llama-run.sh` i amb `-ng`. Aguanta els 65 s d'àudio sense morir, però surt
+cara per a l'ús en directe:
+
+| Durada de la gravació | GPU (abans de morir) | CPU (d'avui) |
+|---|---|---|
+| 2 s | 0,66 s | ~15-20 s |
+| 10 s | 0,85 s | 15,2 s |
+| 65 s | mor (`ErrorDeviceLost`) | 38,2 s |
+
+La CPU no té un sostre tan baix, però arrossega uns 15 s que no depenen de la durada: per a un torn de
+veu, això no serveix. Abans de plantar cap botó nou cal tornar a la GPU amb prou memòria — o bé fer
+les finestres de 3-4 s, que és el que de tota manera proposa la fase 1.
+
 ---
 
 ## 5. El paquet propi, com el plantejo
@@ -473,7 +487,7 @@ mòbil és una traducció posterior del mateix pla, no un projecte a part.
 | Fins on aguanta el Whisper una gravació llarga | **resolt, i és una mala notícia**: 120 s li fan perdre la GPU i se'n va el procés (secció 4.6) |
 | Primer token del teu LLM, mesurat en sec | **obert**. Amb la càrrega al damunt hem vist 6-11 s per a una resposta de 24 tokens; caldrà mesurar-ho amb la màquina parada, perquè és el número que mana a la fase 4 |
 | Quin model de flux aguanta el català | **obert** (estudi, secció 3.6). Si no n'aguanta cap, la fase 3 es queda en una fase 1 amb finestres i no passa res: la fase 4 funciona igualment |
-| Si el servidor Whisper de la VM es recupera sol | **obert**: cal tornar-lo a arrencar (`~/llama-run.sh` a `192.168.122.94`) i comprovar si la GPU aguanta una gravació de 90-120 s o si cal deixar el rerefons a la CPU |
+| Si la GPU aguanta una gravació de 90-120 s | **obert**: avui la VM corre amb la CPU (`-ng`), que no mor però triga uns 15 s per torn. Cal tornar-hi amb memòria de sobres |
 
 ---
 
