@@ -14,7 +14,7 @@ Les referències a DSH són a la còpia de treball
 
 ---
 
-## 0. Les quatre preguntes
+## 0. Les preguntes
 
 1. Com fem streaming, de veritat, en comptes d'esperar un fitxer sencer?
 2. El límit de temps de dos minuts hi ha de ser, o es pot fer més gran?
